@@ -1,4 +1,16 @@
-# Big Data & Cloud-Based Machine Learning (Subject 603)
+<div align="center">
+
+<img src="assets/course_banner.jpg" alt="Subject 603: Big Data and Cloud-Based Machine Learning — CloudML Learning Lab Banner" width="100%" />
+
+### **Big Data & Cloud-Based Machine Learning (Subject 603)**
+*T.Y. B.Sc. (Data Science and Analytics) · Semester VI · Veer Narmad South Gujarat University (VNSGU), Surat*
+
+[![Live Website](https://img.shields.io/badge/Live_Learning_Lab-CloudML_Lab-0284c7?style=for-the-badge)](https://sbccas.github.io/Big-Data-and-Cloud-Based-Machine-Learning/)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-059669?style=for-the-badge)](https://github.com/sbccas/Big-Data-and-Cloud-Based-Machine-Learning/releases/tag/v1.0.0)
+[![Code License: MIT](https://img.shields.io/badge/Code_License-MIT-slate?style=for-the-badge)](./LICENSE)
+[![Content License: CC BY-NC-SA 4.0](https://img.shields.io/badge/Content-CC_BY--NC--SA_4.0-4338ca?style=for-the-badge)](./LICENSE-CONTENT.md)
+
+</div>
 
 **CloudML Learning Lab** — Comprehensive academic repository and interactive learning platform for **Subject 603: Big Data and Cloud-Based Machine Learning**, T.Y. B.Sc. (Data Science and Analytics), Semester VI, Veer Narmad South Gujarat University (VNSGU), Surat.
 
@@ -7,7 +19,7 @@
 - **Academic Year:** 2026–2027 (w.e.f. June 2026–2027)
 - **Credits:** 4 Credits | **NCrF Credit Level:** 5.5
 - **Theory Code:** `2611001306022001` | **Practical Code:** `2611001306022002`
-- **Current Build Status:** **Development Closed (`Batches A–D`) · Faculty Approved (`Gate 4`) · Gates `1–5` Cleared · Sanitized Public Candidate Validated (`v1.0.0`) · External `sbccas` GitHub/Pages Publication Pending Authorized Account** (`npm run validate:candidate` passes; `npm run build:prod` awaits Gates 6–7)
+- **Current Build Status:** **Version `1.0.0` Released (`Gates 1–7` Cleared)** — [Public GitHub Repository](https://github.com/sbccas/Big-Data-and-Cloud-Based-Machine-Learning) · [Live CloudML Lab Website](https://sbccas.github.io/Big-Data-and-Cloud-Based-Machine-Learning/) · [Release `v1.0.0`](https://github.com/sbccas/Big-Data-and-Cloud-Based-Machine-Learning/releases/tag/v1.0.0) *(this master archive remains private offline)*
 - **Licensing:** Original code under [MIT License](./LICENSE); original instructional content under [CC BY-NC-SA 4.0](./LICENSE-CONTENT.md); third-party datasets, packages & VNSGU syllabus PDF exclusions in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
 
 ---

@@ -35,6 +35,15 @@ const totalMcqs =
 <BaseLayout title="Home">
   <!-- Hero Section -->
   <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm sm:p-8">
+    <div class="mb-5 overflow-hidden rounded-xl border border-[var(--border-subtle)]">
+      <img
+        src={withBase("share/course-banner.jpg")}
+        alt="Subject 603: Big Data and Cloud-Based Machine Learning — CloudML Learning Lab (SBCCAS, VNSGU)"
+        width="1280"
+        height="420"
+        class="block h-auto w-full object-cover"
+      />
+    </div>
     <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
       <span class="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[var(--accent-primary)]">
         Subject {syllabus.course.code} · {syllabus.course.semester} Semester

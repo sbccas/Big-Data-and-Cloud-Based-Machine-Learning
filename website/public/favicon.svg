@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="55%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+  <!-- Cloud + ML node glyph -->
+  <path d="M21 26.5a6.5 6.5 0 0 1 6.1-6.5 8 8 0 0 1 15.1 2.2 5.2 5.2 0 0 1-.4 10.3H22.2A5.2 5.2 0 0 1 21 26.5z" fill="none" stroke="url(#accent)" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="24" cy="26" r="2.2" fill="#38bdf8"/>
+  <circle cx="33" cy="22" r="2.2" fill="#7dd3fc"/>
+  <circle cx="41" cy="26.5" r="2.2" fill="#34d399"/>
+  <line x1="25.8" y1="25" x2="31.2" y2="22.8" stroke="#7dd3fc" stroke-width="1.5"/>
+  <line x1="34.8" y1="22.8" x2="39.2" y2="25.6" stroke="#34d399" stroke-width="1.5"/>
+  <text x="32" y="50" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-weight="800" font-size="16" letter-spacing="0.5" fill="#ffffff">603</text>
+</svg>

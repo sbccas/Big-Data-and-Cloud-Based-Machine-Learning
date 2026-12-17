@@ -57,6 +57,46 @@ if (!fs.existsSync(pagefindJs)) {
   errors.push("Missing Pagefind index: dist/pagefind/pagefind.js");
 }
 
+for (const brandRel of [
+  "favicon.svg",
+  "manifest.webmanifest",
+  "icons/apple-touch-icon.png",
+  "icons/icon-192.png",
+  "share/social-banner.jpg",
+  "share/course-banner.jpg",
+]) {
+  if (!fs.existsSync(path.join(DIST_DIR, brandRel))) {
+    errors.push(`Missing brand/social asset: dist/${brandRel}`);
+  }
+}
+
+const socialBannerPath = path.join(DIST_DIR, "share", "social-banner.jpg");
+if (
+  fs.existsSync(socialBannerPath) &&
+  fs.statSync(socialBannerPath).size > 307_200
+) {
+  errors.push(
+    `Social preview image exceeds 300 KB WhatsApp limit: ${fs.statSync(socialBannerPath).size} bytes`,
+  );
+}
+
+const rootIndexPath = path.join(DIST_DIR, "index.html");
+if (fs.existsSync(rootIndexPath)) {
+  const indexRaw = fs.readFileSync(rootIndexPath, "utf8");
+  for (const requiredTag of [
+    'property="og:image"',
+    'property="og:title"',
+    'property="og:description"',
+    'name="twitter:image"',
+    'rel="icon"',
+    'rel="apple-touch-icon"',
+  ]) {
+    if (!indexRaw.includes(requiredTag)) {
+      errors.push(`dist/index.html missing required metadata: ${requiredTag}`);
+    }
+  }
+}
+
 function walkFiles(dir) {
   const out = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

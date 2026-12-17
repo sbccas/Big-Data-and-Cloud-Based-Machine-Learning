@@ -59,6 +59,25 @@ console.log(
   `[build] Synced ${syncResult.copiedCount} downloadable resource(s) for '${mode}' mode.`,
 );
 
+if (process.env.CLOUDML_PUBLIC_DIR) {
+  const defaultPublicDir = path.join(process.cwd(), "public");
+  const customPublicDir = path.resolve(process.env.CLOUDML_PUBLIC_DIR);
+  if (customPublicDir !== defaultPublicDir) {
+    for (const staticRel of [
+      "favicon.svg",
+      "manifest.webmanifest",
+      "icons",
+      "share",
+    ]) {
+      const srcPath = path.join(defaultPublicDir, staticRel);
+      const destPath = path.join(customPublicDir, staticRel);
+      if (fs.existsSync(srcPath)) {
+        fs.cpSync(srcPath, destPath, { recursive: true });
+      }
+    }
+  }
+}
+
 const env = {
   ...process.env,
   BUILD_MODE: mode,
