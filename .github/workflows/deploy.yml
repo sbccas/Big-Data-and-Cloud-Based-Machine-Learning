@@ -49,6 +49,8 @@ jobs:
           CLOUDML_GENERATE_EBOOK: "1"
       - run: npm run check:dist
         working-directory: website
+        env:
+          BUILD_MODE: production
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

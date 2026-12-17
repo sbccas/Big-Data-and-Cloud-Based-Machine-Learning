@@ -45,3 +45,6 @@ jobs:
       - run: npm test
       - run: npm run validate:candidate
       - run: npm run check:dist
+        env:
+          BUILD_MODE: candidate
+          CLOUDML_DIST_DIR: dist-candidate
