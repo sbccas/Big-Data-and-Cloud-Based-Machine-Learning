@@ -483,7 +483,7 @@ describe("B-02: isolated positive and negative publication eligibility verificat
           cwd: WEBSITE_DIR,
           env: {
             ...process.env,
-            CLOUDML_REPO_ROOT: REAL_REPO_ROOT,
+            CLOUDML_REPO_ROOT: tmpRepo,
             CLOUDML_DIST_DIR: staleDist,
             CLOUDML_PUBLIC_DIR: path.join(tmpRoot, "stale_pub"),
           },
