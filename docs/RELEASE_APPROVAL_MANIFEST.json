@@ -32,8 +32,8 @@
     },
     "gate6_githubPublicationAuth": {
       "label": "Gate 6 — GitHub Publication Authorization",
-      "cleared": false,
-      "status": "locked_requires_explicit_owner_permission"
+      "cleared": true,
+      "status": "cleared_authorized_sbccas_publication_2026_12_17"
     },
     "gate7_websiteDeploymentAuth": {
       "label": "Gate 7 — Website Deployment Authorization",
