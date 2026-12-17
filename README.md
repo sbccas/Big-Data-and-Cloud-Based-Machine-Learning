@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/course_banner.jpg" alt="Subject 603: Big Data and Cloud-Based Machine Learning — CloudML Learning Lab Banner" width="100%" />
+<img src="assets/social_banner.jpg" alt="Subject 603: Big Data and Cloud-Based Machine Learning — By Asst. Prof. Hitesh P. Patel" width="100%" />
 
 ### **Big Data & Cloud-Based Machine Learning (Subject 603)**
 *T.Y. B.Sc. (Data Science and Analytics) · Semester VI · Veer Narmad South Gujarat University (VNSGU), Surat*
