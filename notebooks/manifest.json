@@ -15,7 +15,7 @@
       "externalCellsNote": "None (100% locally runnable).",
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "379a87e1ded3312b7b4107de77951cd7017dd7a25f9ec2c987b77b328410f500"
+      "approvedContentSha256": "9ebb17871247b1782db0c29bb40393c6a6cd98934b4181454d90698410fe5141"
     },
     {
       "id": "NB02",
@@ -32,7 +32,7 @@
       "externalCellsNote": "None (uses deterministic local datasets/ CSVs).",
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "7b7808442ff92b1a92c8ec4202e01d0e3e00cd43b34bcaca266dd97ab0c33ae8"
+      "approvedContentSha256": "749c103ba82bf0c2b22cf6df7838869022c20dd224053683782cbe8c70b618c2"
     },
     {
       "id": "NB03",
@@ -50,7 +50,7 @@
       "externalCellsNote": "Cell tagged 'colab-interactive-auth' calls google.colab.drive.mount() and requires live Colab OAuth; skipped during unattended local verification.",
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "83815ed57d0872c3eb450938daa8ff9f305be830c8ddd286294dff11b7872d5f"
+      "approvedContentSha256": "999969821e9fae212e35a99a9936609150b8408e9f8c0f5ab4957f75dd5ab5e0"
     },
     {
       "id": "NB04",
@@ -66,7 +66,7 @@
       "externalCellsNote": "None (100% locally runnable against datasets/).",
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "15a57d051fa793bcc1e055135ac7e839221212b1b9f48becbc9bf446de6755be"
+      "approvedContentSha256": "8b31f194e4c73f6341301b55ff531e0ec5cc3fb7ac6a42d40775ea2018ef430a"
     },
     {
       "id": "NB05",
@@ -83,7 +83,7 @@
       "externalCellsNote": "None (100% locally runnable using scikit-learn's built-in Iris dataset).",
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "53ff1dcea57276fd40cc6fc6a87e8d0af5fd777309069a3d31ae714ec0cd848e"
+      "approvedContentSha256": "0b064c37a606f3ba1947b9d8eebb4e197cacf636b14eebb654c897c5901c3e8e"
     },
     {
       "id": "NB06",
@@ -100,7 +100,7 @@
       "externalCellsNote": "None (100% locally runnable).",
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "f696a103fcd2a958f50e276a8e89534d59f78093c9e67b632319d11eee88d066"
+      "approvedContentSha256": "da6f520be5e5a716b6336c3da9fbcf533ad8b17b5922950035506d8824dc357f"
     },
     {
       "id": "NB07",
@@ -116,7 +116,7 @@
       "externalCellsNote": "None (100% locally runnable).",
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "a6238c1f0d78e74a032f91e6a604bda9cc762aa8674bf96c2e88b0a50e0a2017"
+      "approvedContentSha256": "206774b7445a3ccc99fb77b16a9f9af465c41bedcc92908c2b9ccd52025974f8"
     },
     {
       "id": "NB08",
@@ -133,7 +133,7 @@
       "externalCellsNote": "None (100% locally runnable).",
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "b23441d5c45a7c432709d88799cef05eca7d41aeec4c2a0b167083f45867a2a0"
+      "approvedContentSha256": "4fab2355a5913e0d2be145fc61ab7003bf3b7cfb4d018d864d867921f5fae761"
     },
     {
       "id": "NB09",
@@ -150,7 +150,7 @@
       "externalCellsNote": "Cell tagged colab-interactive-auth requires manual Google Colab OAuth sign-in; all remaining cells execute locally.",
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "e5f509bbbda4c75f1a31b5bd0014a24e736af98853f1ce42995cf80bf7cb1e11"
+      "approvedContentSha256": "ae3ce8e1062b7df81a34d947d6ea0cfcf0b713237c174fa4a77e79498cdf5e98"
     },
     {
       "id": "NB10",
@@ -166,7 +166,7 @@
       "externalCellsNote": "None (100% locally runnable).",
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "07204c25af39ac1d3e2a5fe80fa83a119ec7cb48e693aa8b7786def7f9ca1909"
+      "approvedContentSha256": "7e4b925681fdb9f1ca2a3a5634700a23883d1e00a1c3c93d26605f1375e69184"
     },
     {
       "id": "NB11",
@@ -185,7 +185,7 @@
       "externalCellsNote": "None (100% locally runnable).",
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "bd76628377e4012a4eb054ef36b7c09c7bb461a18e598b1c830ae1185b4b283d"
+      "approvedContentSha256": "3d010b69d3597a924ef15bca0f3b9cf2468fdb89807f9275c70632e340073ecf"
     },
     {
       "id": "NB12",
@@ -204,7 +204,7 @@
       "externalCellsNote": "None (100% locally runnable).",
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "9cb26ec74040d469513164a41ada1d522d9658d96f8c72204c62e3d5c734e0a9"
+      "approvedContentSha256": "81ff44e56a94ccfddd3f87a857878cd4ead8dd73774db78ae1304b15e1435989"
     },
     {
       "id": "NB13",
@@ -221,7 +221,7 @@
       "externalCellsNote": "None (100% locally runnable).",
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "5000375ac3ff3028002e02f21c4e5de1ac9da7b28bf1e6fa996491e258bc838c"
+      "approvedContentSha256": "96f6d8232831504db25d6a479f3d9ffd092e531d6219a59171dfd45b80f4c69e"
     },
     {
       "id": "NB14",
@@ -239,7 +239,7 @@
       "externalCellsNote": "None (100% locally runnable via test_client).",
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "4f7dc4cca54ef9eaab6399d04104c708597b658a6b53300c5f33438d8bffdd59"
+      "approvedContentSha256": "e64fca1654e546617520a8463dc8ea694b3cd5baf8d20adb0f4737f873203629"
     },
     {
       "id": "NB15",
@@ -257,7 +257,7 @@
       "externalCellsNote": "None (100% locally runnable).",
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "11861a262fcf321fae87a816f19abe68658710210405de5325efc8e6863a1300"
+      "approvedContentSha256": "277e376b2bdf2451453486e11eade8a73a0a6615f6280c17a04f7ac421774367"
     },
     {
       "id": "NB16",
@@ -277,7 +277,7 @@
       "externalCellsNote": "None (100% locally runnable).",
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "4f1a98dbcab5c89397d2b6a481a3ce6572a49dc2aec813d222a7b5f6bcae2467"
+      "approvedContentSha256": "e3be8c6abc4625aaff17584d15c784b8b0e150a1f563c37b2adb753ed4b8eb46"
     }
   ]
 }

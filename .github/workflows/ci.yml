@@ -13,7 +13,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: website/package-lock.json
       - run: pip install -r requirements.txt
+      - run: npm ci
+        working-directory: website
       - run: pytest tests/ -v
 
   verify-website-review:
@@ -34,6 +41,7 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm run check
+      - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: npm run validate:candidate
       - run: npm run check:dist

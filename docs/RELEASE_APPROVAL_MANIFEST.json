@@ -276,28 +276,28 @@
         "path": "5_QuestionBank/unit-1-mcqs.json",
         "status": "faculty_approved",
         "facultyApproved": true,
-        "approvedContentSha256": "308c9c0340badd05b032cb9606e0096a947308a62db59313ba55a97ede905b83"
+        "approvedContentSha256": "c8f5eaa15962e410e363887bcbc2c03be3260110007e83006990a8163d83f3ba"
       },
       {
         "id": "unit-2-quiz",
         "path": "5_QuestionBank/unit-2-mcqs.json",
         "status": "faculty_approved",
         "facultyApproved": true,
-        "approvedContentSha256": "1de9db84fc80e41a23dd2cf24c295bfa97307eedf3187b5ca874bfec0a5998cc"
+        "approvedContentSha256": "984433196cf820c67c2c95a49b080e2a5ffe27f2467d7347dc779844a963dccf"
       },
       {
         "id": "unit-3-quiz",
         "path": "5_QuestionBank/unit-3-mcqs.json",
         "status": "faculty_approved",
         "facultyApproved": true,
-        "approvedContentSha256": "219f335ff0779b6c5d5e0a6ea833604a79761c75b7c8247b3cd28264ad022f23"
+        "approvedContentSha256": "109631af25b36df35cfab9040a5a1da600727c538997ee392f1d2c1dbd164177"
       },
       {
         "id": "unit-4-quiz",
         "path": "5_QuestionBank/unit-4-mcqs.json",
         "status": "faculty_approved",
         "facultyApproved": true,
-        "approvedContentSha256": "70956740bda0457d86f4065d18df3b434750b107b8f33b57201b36ed9a87f486"
+        "approvedContentSha256": "ba53fa8563a992be88ed901cfe440669e60dd05010647dd0ac016e6f89283c23"
       }
     ],
     "assignments": [
@@ -438,7 +438,7 @@
         "datasets/iris_api_batch_request.json",
         "datasets/iris_api_expected_responses.json"
       ],
-      "approvedContentSha256": "b8dceeb513a0bdd9bdf9641f938af48b6ce9793bf56974e1ff9e9d37489cf06f"
+      "approvedContentSha256": "c662fa9e2828e8ede600eeba05d44c99d5357690f59818e986b422e91edb134e"
     },
     "miniProjects": [
       {
@@ -475,7 +475,7 @@
         ],
         "status": "faculty_approved",
         "facultyApproved": true,
-        "approvedContentSha256": "44c87bb5700472a92efd675200b75642267fbc9b0b70a5835a13456d5d9a7dfe"
+        "approvedContentSha256": "41c6c3cb6a241dee976cf2eb96e262872b46afd6f6f86126cc79f2040935c4eb"
       },
       {
         "id": "MP03",
@@ -496,7 +496,7 @@
         ],
         "status": "faculty_approved",
         "facultyApproved": true,
-        "approvedContentSha256": "6020113ff38bda6669e2376593a9cb4d07236e1ebe942ca76bbb5b76c195afd0"
+        "approvedContentSha256": "dd400a9b5bc6e19ea75fa599531d92634b69a0daf0b44811303a4d4f3094c1b1"
       }
     ],
     "capstone": {
@@ -519,7 +519,7 @@
       ],
       "status": "faculty_approved",
       "facultyApproved": true,
-      "approvedContentSha256": "e5ee19fa0d4532a6d0e4dc0c3c53579dd8f48e6347cfd0f9ed2c7c195bd10623"
+      "approvedContentSha256": "83a0978734de52a46a1303d50bd2638cbbfb25605f756f41eac2be7092716aef"
     },
     "derivedEbooks": {
       "manifestPath": "6_eBooks_ExtraResources/Student_eBook/ebook.manifest.json",
