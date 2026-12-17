@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { L11FlaskApiSimulator } from "../../components/labs/L11FlaskApiSimulator";
+import {
+  isCategoryItemVisible,
+  loadIrisFixture,
+} from "../../lib/contentLoader";
+
+const visible = isCategoryItemVisible("labs", "L11");
+const fixture = visible ? loadIrisFixture() : null;
+---
+
+<BaseLayout
+  title="L11 — Flask API Simulator"
+  breadcrumbs={[
+    { label: "Interactive Labs", href: "labs/" },
+    { label: "L11 Flask API Simulator" },
+  ]}
+>
+  {visible && fixture ? (
+    <L11FlaskApiSimulator client:load fixture={fixture} />
+  ) : (
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-sm text-[var(--text-muted)]">
+      Interactive Lab L11 is awaiting faculty approval for production
+      publication.
+    </div>
+  )}
+</BaseLayout>

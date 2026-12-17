@@ -1,0 +1,609 @@
+{
+  "id": "unit-4-quiz",
+  "unit": 4,
+  "title": "Unit 4 Self-Assessment Quiz — ML APIs, Flask, Requests & End-to-End Integration",
+  "status": "faculty_approved",
+  "facultyApproved": true,
+  "questions": [
+    {
+      "id": "U4-Q01",
+      "unit": 4,
+      "subtopicId": "4.1.1",
+      "difficulty": "foundational",
+      "prompt": "What is the fundamental role of an Application Programming Interface (API) in a Machine Learning system?",
+      "options": [
+        "Exposes a structured HTTP/JSON contract decoupling clients from Python",
+        "Accelerates GPU gradient descent automatically during model training",
+        "Replaces local CSV prediction pipelines with static CSS stylesheets",
+        "Compiles Scikit-learn estimator bytecode directly into browser JavaScript"
+      ],
+      "correctIndex": 0,
+      "explanation": "An ML API decouples consumers (web apps, mobile clients, cloud scripts) from the model's internal runtime via an HTTP/JSON interface."
+    },
+    {
+      "id": "U4-Q02",
+      "unit": 4,
+      "subtopicId": "4.1.1",
+      "difficulty": "foundational",
+      "prompt": "How does a Machine Learning API differ from a Graphical User Interface (GUI)?",
+      "options": [
+        "APIs execute exclusively offline whereas GUIs require live Flask routing",
+        "GUIs serve visual screens to humans; APIs exchange JSON across programs",
+        "GUIs cannot dispatch HTTP GET or POST requests from user browsers",
+        "Both terms describe identical HTTP client-server response payloads"
+      ],
+      "correctIndex": 1,
+      "explanation": "GUIs are designed for human interaction; APIs provide programmatic request/response contracts consumed by applications, curl, or other services."
+    },
+    {
+      "id": "U4-Q03",
+      "unit": 4,
+      "subtopicId": "4.1.1",
+      "difficulty": "applied",
+      "prompt": "What does 'stateless HTTP communication' mean for a prediction endpoint such as POST /predict?",
+      "options": [
+        "The API unloads the trained pipeline after each request",
+        "The API rejects JSON payloads missing session cookies",
+        "Each HTTP request carries full inputs with no hidden server state",
+        "HTTP clients cannot send two POST requests sequentially"
+      ],
+      "correctIndex": 2,
+      "explanation": "Stateless APIs treat each request independently, simplifying scaling, debugging, and retries."
+    },
+    {
+      "id": "U4-Q04",
+      "unit": 4,
+      "subtopicId": "4.1.2",
+      "difficulty": "foundational",
+      "prompt": "Why do production applications prefer calling a centralized ML prediction API rather than embedding .pkl model files directly into every mobile or web client?",
+      "options": [
+        "HTTP prediction APIs remove the need for labeled training datasets",
+        "JSON inference requests consume less RAM than serialized NumPy integers",
+        "Pickle artifacts fail to execute on Linux or Windows Python runtimes",
+        "Clients cannot safely unpickle models; APIs centralize weights & updates"
+      ],
+      "correctIndex": 3,
+      "explanation": "Keeping model artifacts behind an API ensures uniform Python dependencies, central model updates, and protection against client-side binary compatibility/security issues."
+    },
+    {
+      "id": "U4-Q05",
+      "unit": 4,
+      "subtopicId": "4.1.2",
+      "difficulty": "applied",
+      "prompt": "Which scenario is best suited for an online HTTP prediction API rather than an offline nightly batch pipeline?",
+      "options": [
+        "Returning immediate per-event risk scores while users wait live",
+        "Scoring 500,000 archived records at 2:00 AM once per month on cron",
+        "Mounting Google Drive interactively inside an overnight notebook",
+        "Archiving compressed monthly PDF audit reports into cloud buckets"
+      ],
+      "correctIndex": 0,
+      "explanation": "APIs serve interactive, low-latency, on-demand predictions triggered by live events or user actions."
+    },
+    {
+      "id": "U4-Q06",
+      "unit": 4,
+      "subtopicId": "4.1.2",
+      "difficulty": "analytical",
+      "prompt": "Which statement accurately describes the relationship between HTTP APIs and REST APIs?",
+      "options": [
+        "Any Flask endpoint returning JSON is automatically considered pure REST",
+        "REST has resource constraints; action routes like /predict use HTTP RPC",
+        "Pure REST services prohibit standard HTTP GET, POST, and status codes",
+        "Flask cannot construct resource-oriented REST endpoints over HTTP"
+      ],
+      "correctIndex": 1,
+      "explanation": "While prediction services often expose JSON over HTTP, action endpoints like /predict follow HTTP/RPC conventions rather than strict resource-oriented REST."
+    },
+    {
+      "id": "U4-Q07",
+      "unit": 4,
+      "subtopicId": "4.1.3",
+      "difficulty": "foundational",
+      "prompt": "In client-server ML applications, why are HTTP GET and HTTP POST assigned different roles?",
+      "options": [
+        "GET uploads large 100 MB models securely in URL query strings",
+        "POST endpoints are prohibited from returning JSON Content-Type",
+        "GET reads health/metadata; POST submits JSON feature payloads",
+        "POST requests automatically return 404 unless cached cleanly"
+      ],
+      "correctIndex": 2,
+      "explanation": "GET requests carry no payload body and check readiness/metadata; POST carries structured feature payloads in the HTTP body."
+    },
+    {
+      "id": "U4-Q08",
+      "unit": 4,
+      "subtopicId": "4.1.3",
+      "difficulty": "applied",
+      "prompt": "Which HTTP status code does our Subject 603 ML API return when a client sends schema-complete JSON with Content-Type: application/json, but passes a negative measurement (e.g., sepal_length_cm: -2.5)?",
+      "options": [
+        "200 OK — prediction fallback executed",
+        "405 Method Not Allowed — wrong HTTP verb",
+        "500 Internal Server Error — unhandled traceback",
+        "422 Unprocessable Content — domain validation failure"
+      ],
+      "correctIndex": 3,
+      "explanation": "Well-formed JSON whose values violate physical domain bounds (such as values outside (0, 15] cm or Inf/NaN) receives HTTP 422 Unprocessable Content, distinct from 400 (malformed JSON or missing keys) and 415 (wrong Content-Type)."
+    },
+    {
+      "id": "U4-Q09",
+      "unit": 4,
+      "subtopicId": "4.1.3",
+      "difficulty": "applied",
+      "prompt": "Which HTTP status code indicates the client sent a POST body with Content-Type: text/plain to a JSON-only /predict endpoint?",
+      "options": [
+        "415 Unsupported Media Type",
+        "404 Not Found (Unknown URL)",
+        "200 OK (Request Succeeded)",
+        "503 Service Unavailable"
+      ],
+      "correctIndex": 0,
+      "explanation": "415 Unsupported Media Type explicitly signals that the request's media type is not application/json."
+    },
+    {
+      "id": "U4-Q10",
+      "unit": 4,
+      "subtopicId": "4.2.1",
+      "difficulty": "foundational",
+      "prompt": "Why is Flask a suitable Python framework for teaching Subject 603 introductory ML APIs?",
+      "options": [
+        "Built-in distributed SQL cluster with automated schema migrations",
+        "Lightweight microframework exposing routing, JSON, and HTTP clearly",
+        "Automated deep neural network trainer running inside Flask routes",
+        "Native execution engine running Python backends directly in GitHub Pages"
+      ],
+      "correctIndex": 1,
+      "explanation": "Flask's micro-framework simplicity keeps focus on HTTP fundamentals and Scikit-learn integration without hiding routing mechanics."
+    },
+    {
+      "id": "U4-Q11",
+      "unit": 4,
+      "subtopicId": "4.2.1",
+      "difficulty": "applied",
+      "prompt": "Which statement accurately describes static websites (such as GitHub Pages) versus a Python Flask ML server?",
+      "options": [
+        "GitHub Pages natively executes app.run() Python code on visitors' clicks",
+        "Flask converts all Python routes into static Markdown automatically",
+        "GitHub Pages serves static HTML/CSS/JS files only; a real Flask API must run as a Python server process (locally or on a backend host)",
+        "Static websites can deserialize .joblib models securely inside CSS"
+      ],
+      "correctIndex": 2,
+      "explanation": "Static hosts cannot run server-side Python; Flask apps run independently via Python/WSGI hosts."
+    },
+    {
+      "id": "U4-Q12",
+      "unit": 4,
+      "subtopicId": "4.2.2",
+      "difficulty": "foundational",
+      "prompt": "Why should a Flask ML API load its trusted serialized model pipeline ONCE at application initialization rather than inside the /predict route handler?",
+      "options": [
+        "jsonify() refuses models loaded at startup",
+        "Flask forbids importing joblib inside route functions",
+        "Loaded models lose their weights after one HTTP call if loaded in startup",
+        "Reloading the model from disk on every HTTP request wastes I/O/CPU and degrades API latency"
+      ],
+      "correctIndex": 3,
+      "explanation": "Caching the loaded fitted pipeline in memory lets each /predict request score immediately without repeated disk deserialization."
+    },
+    {
+      "id": "U4-Q13",
+      "unit": 4,
+      "subtopicId": "4.2.2",
+      "difficulty": "applied",
+      "prompt": "What does app = Flask(__name__) instantiate, and why is __name__ commonly passed?",
+      "options": [
+        "Instantiates the Flask WSGI app anchored to module resource paths",
+        "Starts multi-worker Gunicorn servers automatically on import",
+        "Mounts Google Drive folders inside the local Python process",
+        "Serializes LogisticRegression parameters straight to disk bytes"
+      ],
+      "correctIndex": 0,
+      "explanation": "Flask uses the import name (`__name__`) as the root anchor for locating templates, static files, and diagnostics."
+    },
+    {
+      "id": "U4-Q14",
+      "unit": 4,
+      "subtopicId": "4.2.2",
+      "difficulty": "applied",
+      "prompt": "When Flask serves a /predict endpoint configured with methods=['POST'] and a browser visits /predict using HTTP GET, what happens?",
+      "options": [
+        "Flask executes the function anyway with an empty JSON dict",
+        "Flask automatically returns HTTP 405 Method Not Allowed",
+        "Flask shuts down app.run()",
+        "Flask redirects to /health with status 200"
+      ],
+      "correctIndex": 1,
+      "explanation": "When a URL matches an existing route but the HTTP verb is disallowed, Flask responds with 405 Method Not Allowed."
+    },
+    {
+      "id": "U4-Q15",
+      "unit": 4,
+      "subtopicId": "4.2.3",
+      "difficulty": "applied",
+      "prompt": "Why does passing NumPy integer scalars or arrays (np.int64, np.float32, or ndarray) directly to json.dumps()/jsonify() fail, and how should an ML API handle model outputs safely?",
+      "options": [
+        "Flask endpoints prohibit decimal floating-point numbers in responses",
+        "jsonify() automatically rounds NaN and Inf floats safely down to 0.0",
+        "Standard JSON encoders reject NumPy types; cast via float(), int(), str(), or .tolist()",
+        "requests.post() requires NumPy arrays encoded as raw binary pickle bytes"
+      ],
+      "correctIndex": 2,
+      "explanation": "Converting model outputs explicitly to Python str, float, list, and dict ensures clean, predictable JSON serialization."
+    },
+    {
+      "id": "U4-Q16",
+      "unit": 4,
+      "subtopicId": "4.2.3",
+      "difficulty": "applied",
+      "prompt": "How can a Flask API return a custom HTTP error status such as 422 alongside a JSON response body?",
+      "options": [
+        "return request.error_json(422, 'Invalid feature')",
+        "return jsonify({'error': 'Invalid feature'}, status=422)",
+        "app.status(422).json({'error': 'Invalid feature'})",
+        "return jsonify({'error': 'Invalid feature'}), 422"
+      ],
+      "correctIndex": 3,
+      "explanation": "Returning a `(response, status_code)` tuple from a Flask view function sends both the JSON payload and exact HTTP status code."
+    },
+    {
+      "id": "U4-Q17",
+      "unit": 4,
+      "subtopicId": "4.2.3",
+      "difficulty": "applied",
+      "prompt": "Why should ML APIs enforce MAX_CONTENT_LENGTH and a maximum batch size (e.g., max 100 records per /predict-batch call)?",
+      "options": [
+        "Prevent oversized JSON payloads from exhausting RAM via HTTP 413/422",
+        "Bypass HTTP RFC rules limiting JSON arrays to ten records maximum",
+        "Keep StandardScaler statistics constant above 100 batch records",
+        "Avoid automatic gzip body compression triggered by requests.post()"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bounding payload bytes and record counts protects service stability and prevents denial-of-memory conditions."
+    },
+    {
+      "id": "U4-Q18",
+      "unit": 4,
+      "subtopicId": "4.3.1",
+      "difficulty": "applied",
+      "prompt": "Which workflow properly connects cloud/CSV data to a deployed ML API from a Python client?",
+      "options": [
+        "Upload binary .joblib artifact files inside HTTP GET query parameters",
+        "Load CSV -> validate JSON -> requests.post(timeout) -> check status -> save",
+        "Invoke flask.request.get_json() directly inside the client script",
+        "Call StandardScaler.fit_transform() on received HTTP status integers"
+      ],
+      "correctIndex": 1,
+      "explanation": "Clients read source datasets, serialize validated feature records as JSON, call POST with a timeout, check HTTP status, and store returned predictions."
+    },
+    {
+      "id": "U4-Q19",
+      "unit": 4,
+      "subtopicId": "4.3.1",
+      "difficulty": "applied",
+      "prompt": "Why must Python clients ALWAYS pass a timeout (e.g., timeout=10) to requests.get() and requests.post()?",
+      "options": [
+        "Flask rejects HTTP requests missing a timeout query parameter",
+        "Requests raises SyntaxError without timeout",
+        "Without a timeout, a hung server or network drop can block the client script indefinitely",
+        "Timeouts increase LogisticRegression accuracy"
+      ],
+      "correctIndex": 2,
+      "explanation": "Default `requests` calls can wait indefinitely on stalled sockets; explicit timeouts keep client pipelines responsive and predictable."
+    },
+    {
+      "id": "U4-Q20",
+      "unit": 4,
+      "subtopicId": "4.3.1",
+      "difficulty": "applied",
+      "prompt": "What exception or status check should an API client perform so HTTP 4xx/5xx server errors do not crash JSON parsing silently?",
+      "options": [
+        "Retry identical malformed payloads in an infinite client loop",
+        "Assume status is 200 and index ['predicted_species'] directly",
+        "Catch only ZeroDivisionError around requests.post() calls",
+        "Check status codes (raise_for_status) inside try/except RequestException"
+      ],
+      "correctIndex": 3,
+      "explanation": "Checking HTTP status before reading prediction fields lets the client distinguish server validation rejections from network failures cleanly."
+    },
+    {
+      "id": "U4-Q21",
+      "unit": 4,
+      "subtopicId": "4.3.2",
+      "difficulty": "applied",
+      "prompt": "Suppose an API client parses response.json() from /predict-batch and saves a results CSV. Which field preserves input-to-prediction alignment?",
+      "options": [
+        "Persist sample_id alongside predicted_class and model_version",
+        "Store only the HTTP Date response header string without prediction labels",
+        "Log the integer HTTP Content-Length byte counter alongside raw timestamps",
+        "Export the client Python process id(response) as the sole lookup key"
+      ],
+      "correctIndex": 0,
+      "explanation": "Returning per-record identifiers and model version guarantees predictions map back cleanly to source cloud rows."
+    },
+    {
+      "id": "U4-Q22",
+      "unit": 4,
+      "subtopicId": "4.3.2",
+      "difficulty": "analytical",
+      "prompt": "Why must API responses return class probabilities mapped explicitly as a dictionary (e.g. {'setosa': ..., 'versicolor': ..., 'virginica': ...}) instead of an unlabeled array?",
+      "options": [
+        "JSON syntax forbids storing floating-point decimals in arrays",
+        "Named keys spare external JSON clients from guessing classes_ order",
+        "Python dictionaries bypass HTTP response validation headers",
+        "Scikit-learn predict() accepts dictionaries instead of DataFrames"
+      ],
+      "correctIndex": 1,
+      "explanation": "Naming each probability key after `model.classes_` eliminates positional ambiguity across clients."
+    },
+    {
+      "id": "U4-Q23",
+      "unit": 4,
+      "subtopicId": "4.3.3",
+      "difficulty": "foundational",
+      "prompt": "Which statement distinguishes cloud storage, cloud-hosted computation, and a locally running Flask service?",
+      "options": [
+        "Cloud object buckets execute Python Flask HTTP routes directly",
+        "Localhost 127.0.0.1 traffic routes across public internet hosts",
+        "Storage persists files, cloud VMs compute, local Flask binds localhost",
+        "All three runtime layers depend exclusively on static GitHub Pages"
+      ],
+      "correctIndex": 2,
+      "explanation": "Students must distinguish data persistence (storage), remote server compute, and localhost-only development execution."
+    },
+    {
+      "id": "U4-Q24",
+      "unit": 4,
+      "subtopicId": "4.3.3",
+      "difficulty": "applied",
+      "prompt": "Why does an ML API expose a dedicated GET /health endpoint returning 200 (ready) or 503 (model unavailable)?",
+      "options": [
+        "Re-fits Scikit-learn pipeline parameters once per minute",
+        "Downloads raw CSV training splits into client browsers",
+        "Satisfies Flask startup rules that crash without /health routes",
+        "Lets clients/monitors confirm model readiness before sending traffic"
+      ],
+      "correctIndex": 3,
+      "explanation": "Health checks report whether the service and its required model artifact are loaded and ready to handle inference requests."
+    },
+    {
+      "id": "U4-Q25",
+      "unit": 4,
+      "subtopicId": "4.4.1",
+      "difficulty": "analytical",
+      "prompt": "According to Unit 4 syllabus subtopic 4.4.1 ('Flask functions: Flask(), route(), request, jsonify()'), what is Flask's `request` technically in Python?",
+      "options": [
+        "A context-local proxy exposing the active HTTP request headers and JSON",
+        "A standalone helper function that opens local JSON configuration files",
+        "A Scikit-learn preprocessing class that scales incoming JSON floats",
+        "A WSGI decorator synonym for pickle.load() during application startup"
+      ],
+      "correctIndex": 0,
+      "explanation": "While the syllabus groups it under Flask tools/functions, `flask.request` is a request-context proxy accessed inside active HTTP request handlers (`request.get_json()`, `request.method`)."
+    },
+    {
+      "id": "U4-Q26",
+      "unit": 4,
+      "subtopicId": "4.4.1",
+      "difficulty": "analytical",
+      "prompt": "How is `route()` normally used in Flask source code?",
+      "options": [
+        "As a standalone top-level Python keyword outside Flask apps",
+        "As an instance decorator (@app.route(...)) binding URLs cleanly",
+        "Inside requests.post() payloads as a JSON configuration field",
+        "As a Pandas method pandas.route('data.csv') for CSV files"
+      ],
+      "correctIndex": 1,
+      "explanation": "`route()` is a method of the `Flask` application object typically invoked using Python decorator syntax `@app.route(...)`."
+    },
+    {
+      "id": "U4-Q27",
+      "unit": 4,
+      "subtopicId": "4.4.1",
+      "difficulty": "applied",
+      "prompt": "What does `request.get_json(silent=True)` return if a client sends malformed JSON?",
+      "options": [
+        "Substitutes default zero features and returns HTTP 200 OK cleanly",
+        "Repairs missing JSON braces and trailing commas automatically in RAM",
+        "Returns None on broken JSON so handlers can emit clean JSON HTTP 400",
+        "Terminates the running Flask development server with exit code zero"
+      ],
+      "correctIndex": 2,
+      "explanation": "`silent=True` lets your handler inspect `if payload is None:` and emit a consistent JSON error payload with status 400."
+    },
+    {
+      "id": "U4-Q28",
+      "unit": 4,
+      "subtopicId": "4.4.1",
+      "difficulty": "foundational",
+      "prompt": "What does `jsonify(data)` create in Flask compared to returning a plain string from `json.dumps(data)`?",
+      "options": [
+        "An interactive HTML table rendered directly inside static CSS templates",
+        "A plain UTF-8 text string written straight to a temporary disk log file",
+        "A binary joblib-compressed artifact returned inside HTTP attachment bytes",
+        "A Flask Response with Content-Type: application/json header automatically set"
+      ],
+      "correctIndex": 3,
+      "explanation": "`jsonify()` serializes the Python data structure and wraps it in a Flask Response carrying the `application/json` MIME header."
+    },
+    {
+      "id": "U4-Q29",
+      "unit": 4,
+      "subtopicId": "4.4.2",
+      "difficulty": "foundational",
+      "prompt": "In Python's `requests` library, what is the difference between `requests.post(url, data=d)` and `requests.post(url, json=d)`?",
+      "options": [
+        "json=d sets application/json header cleanly; data=d sends form encoding",
+        "data=d converts POST requests into URL-encoded HTTP GET requests automatically",
+        "json=d omits HTTP request headers to save network bandwidth during inference",
+        "Both arguments transmit identical JSON headers and raw UTF-8 request bodies"
+      ],
+      "correctIndex": 0,
+      "explanation": "Passing `json=payload` automatically sets the `application/json` header expected by `request.get_json()` in Flask."
+    },
+    {
+      "id": "U4-Q30",
+      "unit": 4,
+      "subtopicId": "4.4.2",
+      "difficulty": "applied",
+      "prompt": "Which `requests.get()` call retrieves model metadata from a local Flask server safely?",
+      "options": [
+        "requests.get('/predict', json_body=123)",
+        "requests.get('http://127.0.0.1:5000/model-info', timeout=5)",
+        "requests.get(app.run(port=5000), timeout=5)",
+        "requests.get('file:///artifacts/model.pkl', timeout=5)"
+      ],
+      "correctIndex": 1,
+      "explanation": "`requests.get()` issues an HTTP GET request to an explicit `http://` or `https://` URL with a bounded timeout."
+    },
+    {
+      "id": "U4-Q31",
+      "unit": 4,
+      "subtopicId": "4.4.3",
+      "difficulty": "foundational",
+      "prompt": "Why should `app.run(debug=True)` NEVER be enabled in any shared or internet-facing deployment?",
+      "options": [
+        "Enabling debug=True forces jsonify() responses to return XML payloads",
+        "Enabling debug=True silently disables all registered @app.route rules",
+        "Exposed interactive debugger allows arbitrary code execution on host",
+        "Enabling debug=True requires live Google Drive OAuth login credentials"
+      ],
+      "correctIndex": 2,
+      "explanation": "Flask's Werkzeug debugger exposes an interactive traceback console that is unsafe outside isolated local development."
+    },
+    {
+      "id": "U4-Q32",
+      "unit": 4,
+      "subtopicId": "4.4.3",
+      "difficulty": "applied",
+      "prompt": "Why does Flask print a warning when started with `app.run()` even for learning?",
+      "options": [
+        "Scikit-learn pipelines require debug=True whenever served over HTTP",
+        "Calling app.run() cannot return HTTP 200 JSON responses to Python clients",
+        "Python 3 standard sockets disable concurrent connections inside localhost",
+        "Werkzeug dev server lacks multi-worker production WSGI hardening"
+      ],
+      "correctIndex": 3,
+      "explanation": "Production deployments sit behind a WSGI server (such as Gunicorn or Waitress) and reverse proxy rather than calling Flask's dev `app.run()`."
+    },
+    {
+      "id": "U4-Q33",
+      "unit": 4,
+      "subtopicId": "4.4.3",
+      "difficulty": "applied",
+      "prompt": "Why must an application module wrap `app.run(host='127.0.0.1', port=5000)` inside `if __name__ == '__main__':`?",
+      "options": [
+        "Prevents importing app inside tests/WSGI from blocking cleanly",
+        "Avoids Python SyntaxError when defining nested route decorators",
+        "Ensures Flask registers URL routing rules lazily after requests",
+        "Forces jsonify() to encode response strings using UTF-8 BOM"
+      ],
+      "correctIndex": 0,
+      "explanation": "Guarding `app.run()` under `__main__` lets automated tests and WSGI servers import `app` cleanly without hanging."
+    },
+    {
+      "id": "U4-Q34",
+      "unit": 4,
+      "subtopicId": "4.2.3",
+      "difficulty": "applied",
+      "prompt": "In our Subject 603 Flask API contract, what HTTP status code returns when the JSON body is `{'sepal_length_cm': 5.1}` (missing the other three required Iris features)?",
+      "options": [
+        "200 OK — missing features filled with zero",
+        "400 Bad Request — missing required feature keys",
+        "405 Method Not Allowed — disallowed verb",
+        "503 Service Unavailable — model unloaded"
+      ],
+      "correctIndex": 1,
+      "explanation": "In our Subject 603 Flask API contract (MP03 & Capstone), omitted required feature keys fail schema validation with HTTP 400 (MISSING_FIELDS), whereas valid JSON numbers outside (0, 15] cm receive HTTP 422."
+    },
+    {
+      "id": "U4-Q35",
+      "unit": 4,
+      "subtopicId": "4.2.2",
+      "difficulty": "applied",
+      "prompt": "What HTTP status code does Flask return when a client sends a request to `/nonexistent-endpoint`?",
+      "options": [
+        "200 OK",
+        "400 Bad Request",
+        "404 Not Found",
+        "415 Unsupported Media Type"
+      ],
+      "correctIndex": 2,
+      "explanation": "Unmatched URL paths produce HTTP 404 Not Found."
+    },
+    {
+      "id": "U4-Q36",
+      "unit": 4,
+      "subtopicId": "4.2.3",
+      "difficulty": "applied",
+      "prompt": "What HTTP status code should `/predict` return if the model artifact was missing or failed to load at startup?",
+      "options": [
+        "200 OK with empty string",
+        "405 Method Not Allowed",
+        "201 Created",
+        "503 Service Unavailable"
+      ],
+      "correctIndex": 3,
+      "explanation": "503 Service Unavailable informs callers that the service cannot score requests until its model dependency is ready."
+    },
+    {
+      "id": "U4-Q37",
+      "unit": 4,
+      "subtopicId": "4.3.2",
+      "difficulty": "analytical",
+      "prompt": "In the Flagship Capstone architecture, why must direct Python CLI inference, batch CSV inference, and `POST /predict` HTTP inference agree numerically for identical input measurements?",
+      "options": [
+        "All paths reuse the same fitted pipeline and feature column order",
+        "HTTP automatically averages predicted probabilities toward 0.333",
+        "Batch CSV scoring passes every record through predict() twice",
+        "Flask caches the first caller species label across future POSTs"
+      ],
+      "correctIndex": 0,
+      "explanation": "Single-source-of-truth pipeline loading and schema ordering ensure identical predictions across local CLI, batch CSV, and API paths."
+    },
+    {
+      "id": "U4-Q38",
+      "unit": 4,
+      "subtopicId": "4.1.3",
+      "difficulty": "applied",
+      "prompt": "Which HTTP status code occurs if an unhandled Python exception escapes a route handler without defensive validation/error handlers?",
+      "options": [
+        "400 Bad Request (Client Input)",
+        "500 Internal Server Error",
+        "404 Not Found (Missing Route)",
+        "200 OK (Empty Body Success)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unhandled exceptions during request processing result in HTTP 500 Internal Server Error."
+    },
+    {
+      "id": "U4-Q39",
+      "unit": 4,
+      "subtopicId": "4.3.1",
+      "difficulty": "applied",
+      "prompt": "Why must an API server bind to `127.0.0.1` in introductory localhost exercises unless intentionally configured otherwise, and validate JSON inputs strictly?",
+      "options": [
+        "Loopback binding disables Content-Type: application/json headers",
+        "Binding 127.0.0.1 exposes local development servers onto public WANs",
+        "Loopback isolates localhost while strict schema blocks bad payloads",
+        "Payload validation prevents clients from parsing valid HTTP JSON"
+      ],
+      "correctIndex": 2,
+      "explanation": "Binding to loopback `127.0.0.1` avoids exposing a development server to the network while validation protects inference logic."
+    },
+    {
+      "id": "U4-Q40",
+      "unit": 4,
+      "subtopicId": "4.4.1",
+      "difficulty": "applied",
+      "prompt": "When writing automated pytest tests for a Flask ML API, what tool allows testing endpoints cleanly without blocking the test runner on `app.run()`?",
+      "options": [
+        "Running bare unguarded app.run() inside every pytest function",
+        "Serializing the entire Flask instance via pickle.dump(app)",
+        "Calling StandardScaler().transform(app) before HTTP checks",
+        "app.test_client() or bounded Werkzeug make_server threads"
+      ],
+      "correctIndex": 3,
+      "explanation": "Flask's built-in `app.test_client()` simulates real HTTP requests/responses in-process, and Werkzeug's `make_server` allows clean port-bound teardown."
+    }
+  ]
+}

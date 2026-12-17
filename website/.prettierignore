@@ -1,0 +1,7 @@
+dist/
+.astro/
+node_modules/
+public/resources/
+playwright-report/
+test-results/
+package-lock.json

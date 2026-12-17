@@ -1,0 +1,221 @@
+{
+  "unit": 3,
+  "unitTitle": "Integrating ML Models with Cloud Data",
+  "disclaimer": "Supplementary project-authored practical exercises aligned with official Unit 3 syllabus subtopics.",
+  "practicals": [
+    {
+      "id": "P21",
+      "unit": 3,
+      "number": 21,
+      "title": "Loading Cloud and Remote Datasets",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-3/p21_load_cloud_remote_datasets.py",
+      "subtopics": [
+        "3.1.1",
+        "3.1.2",
+        "3.4.1"
+      ],
+      "functionsUsed": [
+        "pandas.read_csv()"
+      ],
+      "executionMode": "colab_or_mock",
+      "objective": "Load datasets from Google Drive/remote locations with clean local and embedded offline fallbacks.",
+      "expectedOutputSummary": "Resolves datasets/iris_batch_valid.csv (30 rows, 6 columns) or embedded fallback when offline.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "c73fd61cc8c1a206c8a39b46ca3720ad626c18a8af356f7971ef6e4a42412010"
+    },
+    {
+      "id": "P22",
+      "unit": 3,
+      "number": 22,
+      "title": "Inspecting and Managing Large Datasets",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-3/p22_inspect_manage_large_datasets.py",
+      "subtopics": [
+        "3.1.3",
+        "3.4.1"
+      ],
+      "functionsUsed": [
+        "pandas.read_csv()"
+      ],
+      "executionMode": "local",
+      "objective": "Measure full DataFrame RAM usage vs. numeric usecols and float32 optimization.",
+      "expectedOutputSummary": "Prints byte footprint across 1,000 rows showing memory reduction with usecols and float32.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "818ece66102f84df478f6478f0ea6ab0219eaa1e668ca5a548e7970227a1f1d9"
+    },
+    {
+      "id": "P23",
+      "unit": 3,
+      "number": 23,
+      "title": "Reading Large CSV Files in Chunks",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-3/p23_read_large_csv_chunks.py",
+      "subtopics": [
+        "3.1.3",
+        "3.4.1"
+      ],
+      "functionsUsed": [
+        "pandas.read_csv()"
+      ],
+      "executionMode": "local",
+      "objective": "Stream 1,000-row batch CSV incrementally using chunksize=250 without loading the full file into memory at once.",
+      "expectedOutputSummary": "Processes 4 chunks of 250 rows each totaling 1,000 rows cleanly.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "e4c54eb8a5660a2b93e20888353ce83f8c059b6ea8b39228c984394965e49072"
+    },
+    {
+      "id": "P24",
+      "unit": 3,
+      "number": 24,
+      "title": "Data Cleaning for Model Inference",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-3/p24_data_cleaning_for_inference.py",
+      "subtopics": [
+        "3.2.1",
+        "3.2.3",
+        "3.4.1"
+      ],
+      "functionsUsed": [
+        "pandas.read_csv()"
+      ],
+      "executionMode": "local",
+      "objective": "Detect missing values, invalid strings, negative/zero/Inf values, and duplicate rows cleanly before prediction.",
+      "expectedOutputSummary": "Deduplicates 1 duplicate row, isolates 5 invalid error rows, and retains 2 clean records.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "f3ee77f4b0a3267c7691504771b140d8008c7ae5fe038431727c1558ab58283d"
+    },
+    {
+      "id": "P25",
+      "unit": 3,
+      "number": 25,
+      "title": "Transforming Data Using Pandas apply()",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-3/p25_transform_data_apply.py",
+      "subtopics": [
+        "3.2.1",
+        "3.4.1"
+      ],
+      "functionsUsed": [
+        "apply()"
+      ],
+      "executionMode": "local",
+      "objective": "Apply row-wise DataFrame.apply() and element-wise Series.apply(), comparing runtime against vectorized np.where.",
+      "expectedOutputSummary": "Confirms identical classification bands while illustrating vectorized speedup over apply().",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "1de3ec60c532853fe4f3cc11bcc1476e3f1c47e421321c5b61be51ebcef645ec"
+    },
+    {
+      "id": "P26",
+      "unit": 3,
+      "number": 26,
+      "title": "Feature Scaling Using StandardScaler",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-3/p26_feature_scaling_standard_scaler.py",
+      "subtopics": [
+        "3.2.2",
+        "3.4.2"
+      ],
+      "functionsUsed": [
+        "StandardScaler().transform()"
+      ],
+      "executionMode": "local",
+      "objective": "Fit StandardScaler on training data only, reuse transform(), demonstrate why refitting breaks predictions, and verify zero-variance guard.",
+      "expectedOutputSummary": "Outputs [0.4279, -0.556, 0.5848, 0.7834] for IRIS-07 vs [0,0,0,0] on erroneous single-row fit_transform.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "d2a729809ee8ddd929dc34502ae5e61d25ca038768fa82b0c1166e8f25164170"
+    },
+    {
+      "id": "P27",
+      "unit": 3,
+      "number": 27,
+      "title": "Reusing a Previously Fitted Scaler",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-3/p27_reuse_fitted_scaler.py",
+      "subtopics": [
+        "3.2.2",
+        "3.3.1",
+        "3.4.2"
+      ],
+      "functionsUsed": [
+        "StandardScaler().transform()",
+        "joblib.dump()",
+        "joblib.load()"
+      ],
+      "executionMode": "local",
+      "objective": "Persist a trusted fitted StandardScaler artifact and verify exact transform() parity after restoration.",
+      "expectedOutputSummary": "Restored scaler reproduces test feature scaling within max_diff = 0.0.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "caad53d0c18f10efb6b2103e0b5ae8cfb57223a5ec32a4283aa8d84f8efd4ee0"
+    },
+    {
+      "id": "P28",
+      "unit": 3,
+      "number": 28,
+      "title": "Predicting Using a Trusted Stored Model",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-3/p28_predict_trusted_stored_model.py",
+      "subtopics": [
+        "3.3.1",
+        "3.3.2",
+        "3.4.3"
+      ],
+      "functionsUsed": [
+        "joblib.load()",
+        "read_csv()",
+        "predict()"
+      ],
+      "executionMode": "local",
+      "objective": "Fetch a locally generated trusted Pipeline artifact once and classify batch CSV records.",
+      "expectedOutputSummary": "Scores 30 unseen records from iris_batch_valid.csv cleanly without refitting.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "28f94e4eba53dea65c7bcf8cbd2d3eb19be0c383d4cbb90316e8575498f7bd5d"
+    },
+    {
+      "id": "P29",
+      "unit": 3,
+      "number": 29,
+      "title": "Chunk-Based Batch Prediction",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-3/p29_chunk_based_batch_prediction.py",
+      "subtopics": [
+        "3.3.2",
+        "3.4.1",
+        "3.4.3"
+      ],
+      "functionsUsed": [
+        "read_csv()",
+        "to_csv()",
+        "predict()"
+      ],
+      "executionMode": "local",
+      "objective": "Score 1,000 rows in chunks of 250 with atomic write, single CSV header, and parity verification against direct inference.",
+      "expectedOutputSummary": "4 chunks / 1,000 rows processed with parity_matches_direct=True and row_order_preserved=True.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "a9abaf225e0b3b83df00ec763f65a832a20463337784fa0160d5fa3f5f5d444d"
+    },
+    {
+      "id": "P30",
+      "unit": 3,
+      "number": 30,
+      "title": "Storing Prediction Results",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-3/p30_store_prediction_results.py",
+      "subtopics": [
+        "3.3.3",
+        "3.4.1",
+        "3.4.3"
+      ],
+      "functionsUsed": [
+        "to_csv()",
+        "predict()",
+        "predict_proba()"
+      ],
+      "executionMode": "local",
+      "objective": "Generate trace-complete CSV output containing IDs, features, predicted labels, class probabilities, and model version.",
+      "expectedOutputSummary": "Atomically writes iris_predictions.csv (10 rows, 10 columns) cleanly via DataFrame.to_csv(index=False).",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "544110defb93d0fea0c5795b98d41c175d7a0d603446517fb2130c5486203871"
+    }
+  ]
+}

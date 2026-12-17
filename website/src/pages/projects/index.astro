@@ -1,0 +1,135 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  isCategoryItemVisible,
+  readRepoTextFile,
+} from "../../lib/contentLoader";
+import { withBase } from "../../lib/paths";
+
+const showMp1 = isCategoryItemVisible("miniProjects", "MP01");
+const showMp2 = isCategoryItemVisible("miniProjects", "MP02");
+const showMp3 = isCategoryItemVisible("miniProjects", "MP03");
+const showCapstone = isCategoryItemVisible(
+  "capstone",
+  "capstone-cloud-ml-service",
+);
+const capstonePlan = readRepoTextFile("docs/CAPSTONE_ARCHITECTURE.md");
+
+const miniProjectCards = [
+  {
+    id: "MP01",
+    visible: showMp1,
+    badge: "Mini Project 1 · Unit 2 (CO3)",
+    title: "Reusable Iris Classification Model",
+    desc: "Train Pipeline(StandardScaler + LogisticRegression), serialize with Pickle & Joblib, restore in a separate CLI process, and inspect probabilities.",
+    href: "projects/mini-project-1/",
+    cta: "Open Mini Project 1 →",
+  },
+  {
+    id: "MP02",
+    visible: showMp2,
+    badge: "Mini Project 2 · Unit 3 (CO4)",
+    title: "Automated Cloud Batch Prediction Pipeline",
+    desc: "Ingest CSV datasets in chunks, validate features cleanly, run StandardScaler + predict() / predict_proba(), and export atomically via to_csv().",
+    href: "projects/mini-project-2/",
+    cta: "Open Mini Project 2 →",
+  },
+  {
+    id: "MP03",
+    visible: showMp3,
+    badge: "Mini Project 3 · Unit 4 (CO5)",
+    title: "Flask ML Prediction API & Client",
+    desc: "Serve trusted Iris models behind /health, /model-info, /predict, and /predict-batch routes and invoke them via requests.get() / requests.post().",
+    href: "projects/mini-project-3/",
+    cta: "Open Mini Project 3 →",
+  },
+];
+---
+
+<BaseLayout
+  title="Mini Projects & Flagship Capstone"
+  breadcrumbs={[{ label: "Projects" }]}
+>
+  <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+    <h1 class="text-2xl font-bold text-[var(--text-primary)]">
+      Mini Projects (1–3) &amp; Flagship Capstone Service
+    </h1>
+    <p class="mt-2 text-sm text-[var(--text-secondary)]">
+      All three unit-aligned mini projects and the integrated{" "}
+      <strong>Cloud-Based Machine Learning Prediction Service</strong> capstone
+      are implemented with standalone downloadable ZIP packages verified outside
+      the repository.
+    </p>
+  </section>
+
+  <!-- Flagship Capstone Banner -->
+  <section class="rounded-xl border-2 border-[var(--accent-primary)] bg-[var(--bg-surface)] p-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="max-w-2xl">
+        <span class="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold text-[var(--accent-primary)]">
+          Flagship Capstone · Units 1–4 Integrated (CO2, CO3, CO4, CO5)
+        </span>
+        <h2 class="mt-2 text-xl font-bold text-[var(--text-primary)]">
+          Cloud-Based Machine Learning Prediction Service
+        </h2>
+        <p class="mt-1 text-xs text-[var(--text-secondary)]">
+          Unifies dataset access, reproducible Scikit-learn training,
+          Pickle/Joblib persistence, chunked batch CSV processing, Flask REST
+          API, web demo UI, and CLI prediction client with verified 8-path
+          numerical parity (&lt; 1e-10).
+        </p>
+      </div>
+      {showCapstone ? (
+        <a
+          href={withBase("projects/capstone/")}
+          class="rounded-xl bg-sky-700 px-4 py-2.5 text-xs font-semibold text-white hover:bg-sky-800"
+        >
+          Open Flagship Capstone →
+        </a>
+      ) : (
+        <span class="text-xs text-[var(--text-muted)]">
+          Awaiting faculty approval
+        </span>
+      )}
+    </div>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-3">
+    {miniProjectCards.map((mp) => (
+      <article class="flex flex-col justify-between rounded-xl border border-[var(--accent-primary)]/70 bg-[var(--bg-surface)] p-4">
+        <div>
+          <span class="text-xs font-bold text-[var(--accent-primary)]">
+            {mp.badge}
+          </span>
+          <h2 class="mt-1 text-base font-bold text-[var(--text-primary)]">
+            {mp.title}
+          </h2>
+          <p class="mt-1 text-xs text-[var(--text-secondary)]">{mp.desc}</p>
+        </div>
+        {mp.visible ? (
+          <a
+            href={withBase(mp.href)}
+            class="mt-3 inline-block rounded-lg bg-sky-700 px-3 py-1.5 text-center text-xs font-semibold text-white hover:bg-sky-800"
+          >
+            {mp.cta}
+          </a>
+        ) : (
+          <span class="mt-3 text-xs text-[var(--text-muted)]">
+            Awaiting faculty approval
+          </span>
+        )}
+      </article>
+    ))}
+  </section>
+
+  <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+    <h2 class="text-lg font-bold text-[var(--text-primary)]">
+      Capstone Architecture Specification (docs/CAPSTONE_ARCHITECTURE.md)
+    </h2>
+    <pre
+      tabindex="0"
+      aria-label="Capstone Architecture specification"
+      class="mt-3 max-h-96 overflow-auto whitespace-pre-wrap rounded-lg bg-[var(--bg-surface-muted)] p-4 text-xs text-[var(--text-secondary)]"
+    >{capstonePlan}</pre>
+  </section>
+</BaseLayout>

@@ -1,0 +1,7 @@
+# Minimal runtime dependencies for Unit 2 Practical Programs (P11-P20)
+# Supported Python versions: Python 3.10 - 3.14 (verified locally on Python 3.14.4;
+# compatible with standard Google Colab Python 3.10-3.12 runtimes).
+scikit-learn>=1.5.0
+pandas>=2.2.0
+numpy>=1.26.0
+joblib>=1.4.0

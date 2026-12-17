@@ -1,0 +1,639 @@
+{
+  "id": "unit-1-quiz",
+  "unit": 1,
+  "title": "Unit 1 Self-Assessment Quiz — Cloud Platforms, Storage & Colab",
+  "status": "faculty_approved",
+  "facultyApproved": true,
+  "questions": [
+    {
+      "id": "U1-Q01",
+      "unit": 1,
+      "subtopicId": "1.1.1",
+      "difficulty": "foundational",
+      "prompt": "Which statement best defines cloud computing in Data Science?",
+      "options": [
+        "Delivering compute, storage, and analytics services on demand over the internet",
+        "Purchasing physical GPU servers and installing them in a college lab",
+        "Running Python scripts exclusively offline without network access",
+        "Compressing CSV files into ZIP archives on a USB drive"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cloud computing provides remote compute, storage, and software over the internet on demand."
+    },
+    {
+      "id": "U1-Q02",
+      "unit": 1,
+      "subtopicId": "1.1.1",
+      "difficulty": "foundational",
+      "prompt": "What does 'rapid elasticity' mean in a cloud environment?",
+      "options": [
+        "Code automatically translates from Python to C++",
+        "Resources can scale up during heavy ML workloads and scale down afterward",
+        "Laptop batteries last longer when connected to Wi-Fi",
+        "Datasets are permanently locked against read operations"
+      ],
+      "correctIndex": 1,
+      "explanation": "Elasticity allows compute and storage capacity to expand or shrink dynamically with workload demand."
+    },
+    {
+      "id": "U1-Q03",
+      "unit": 1,
+      "subtopicId": "1.1.1",
+      "difficulty": "applied",
+      "prompt": "Which supporting cloud service model best describes Google Colab, where the provider manages the OS and Python runtime while you focus on notebook code?",
+      "options": [
+        "Dedicated bare-metal cluster server",
+        "Cold offline magnetic tape archive",
+        "Platform as a Service (PaaS) notebook runtime",
+        "Local desktop motherboard BIOS firmware"
+      ],
+      "correctIndex": 2,
+      "explanation": "Managed notebook runtimes abstract OS patching and runtime provisioning, functioning like PaaS."
+    },
+    {
+      "id": "U1-Q04",
+      "unit": 1,
+      "subtopicId": "1.1.2",
+      "difficulty": "foundational",
+      "prompt": "Why is decoupling persistent cloud storage from temporary compute important in ML projects?",
+      "options": [
+        "Local hard drives automatically strip CSV column headers",
+        "GPU drivers require remote HTTP mounts before tensor allocation",
+        "Cloud storage compiles CSV files into binary executables early",
+        "Datasets survive after temporary VMs or notebook runtimes stop"
+      ],
+      "correctIndex": 3,
+      "explanation": "Decoupling storage from compute preserves datasets durably while allowing expensive compute to stop when idle."
+    },
+    {
+      "id": "U1-Q05",
+      "unit": 1,
+      "subtopicId": "1.1.2",
+      "difficulty": "applied",
+      "prompt": "A team trains a deep learning model for 3 hours per week on a 60 GB dataset. Why is cloud computing preferred over buying an expensive GPU workstation?",
+      "options": [
+        "Pay-as-you-go compute avoids paying for idle weekly hardware",
+        "Cloud GPUs skip train/test dataset splitting steps",
+        "Standard laptops cannot install Pandas or NumPy packages",
+        "Cloud consoles automatically annotate unlabeled image files"
+      ],
+      "correctIndex": 0,
+      "explanation": "Renting GPUs only during training bursts prevents capital waste on idle hardware."
+    },
+    {
+      "id": "U1-Q06",
+      "unit": 1,
+      "subtopicId": "1.1.2",
+      "difficulty": "analytical",
+      "prompt": "A student moves an O(n^2) nested Python loop from an 8 GB laptop to a 64 GB cloud VM without changing the algorithm. What bottleneck remains?",
+      "options": [
+        "Network latency always disappears inside 64 GB VMs",
+        "Time complexity stays poor since RAM does not fix O(n^2) loops",
+        "The VM automatically compiles Python loops into Parquet schemas",
+        "Virtual RAM resets to zero after each nested loop pass"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vectorized NumPy/Pandas operations are still necessary; hardware scaling does not eliminate poor algorithmic complexity."
+    },
+    {
+      "id": "U1-Q07",
+      "unit": 1,
+      "subtopicId": "1.1.3",
+      "difficulty": "foundational",
+      "prompt": "Which AWS service provides scalable object storage for datasets and model artifacts?",
+      "options": [
+        "Azure SQL Database",
+        "Google Drive",
+        "Amazon S3",
+        "Colab Mount"
+      ],
+      "correctIndex": 2,
+      "explanation": "Amazon S3 (Simple Storage Service) is AWS's primary object storage service."
+    },
+    {
+      "id": "U1-Q08",
+      "unit": 1,
+      "subtopicId": "1.1.3",
+      "difficulty": "foundational",
+      "prompt": "Which pair correctly matches a cloud provider with its managed ML platform?",
+      "options": [
+        "AWS — Google Vertex AI",
+        "Google Cloud — Amazon SageMaker",
+        "Google Cloud — Azure Blob Storage",
+        "Microsoft Azure — Azure Machine Learning"
+      ],
+      "correctIndex": 3,
+      "explanation": "AWS offers SageMaker, Google Cloud offers Vertex AI / Colab, and Microsoft Azure offers Azure Machine Learning."
+    },
+    {
+      "id": "U1-Q09",
+      "unit": 1,
+      "subtopicId": "1.1.3",
+      "difficulty": "applied",
+      "prompt": "Which three cloud providers are explicitly highlighted in Unit 1 (1.1.3) of the Subject 603 syllabus?",
+      "options": [
+        "AWS, Google Cloud, and Microsoft Azure",
+        "Heroku, Netlify, and Vercel only",
+        "Dropbox, OneDrive, and Mega",
+        "Oracle VirtualBox, VMware, and Docker Desktop"
+      ],
+      "correctIndex": 0,
+      "explanation": "Syllabus 1.1.3 lists AWS, Google Cloud, and Microsoft Azure."
+    },
+    {
+      "id": "U1-Q10",
+      "unit": 1,
+      "subtopicId": "1.1.3",
+      "difficulty": "applied",
+      "prompt": "Which service is Google Cloud's object storage offering analogous to Amazon S3 and Azure Blob Storage?",
+      "options": [
+        "Amazon Elastic Compute Cloud (EC2)",
+        "Google Cloud Storage (GCS)",
+        "Azure Synapse Dedicated SQL Pool",
+        "GitHub Pages Static Host"
+      ],
+      "correctIndex": 1,
+      "explanation": "Google Cloud Storage (GCS) is GCP's object storage service."
+    },
+    {
+      "id": "U1-Q11",
+      "unit": 1,
+      "subtopicId": "1.2.1",
+      "difficulty": "foundational",
+      "prompt": "What characterizes distributed storage in Big Data cloud platforms?",
+      "options": [
+        "Keeping all master CSV files on a single workstation disk",
+        "Pinning all historical datasets exclusively in CPU L3 cache",
+        "Spreading replicated data across networked storage nodes",
+        "Removing object metadata headers to save cluster bandwidth"
+      ],
+      "correctIndex": 2,
+      "explanation": "Distributed storage spreads data across multiple networked nodes so failures do not lose data and reads can scale."
+    },
+    {
+      "id": "U1-Q12",
+      "unit": 1,
+      "subtopicId": "1.2.1",
+      "difficulty": "applied",
+      "prompt": "In object storage (like S3, GCS, or Azure Blob), what does an object contain?",
+      "options": [
+        "Only raw binary bytes with zero key or type headers",
+        "A hierarchical Windows NTFS registry hive structure",
+        "Only compiled Python bytecode from training notebooks",
+        "Data bytes, a unique object key, and descriptive metadata"
+      ],
+      "correctIndex": 3,
+      "explanation": "Object storage pairs data bytes with a unique key and descriptive metadata inside a bucket/container."
+    },
+    {
+      "id": "U1-Q13",
+      "unit": 1,
+      "subtopicId": "1.2.1",
+      "difficulty": "analytical",
+      "prompt": "Which statement about internal partitioning and replication across cloud object storage providers is accurate?",
+      "options": [
+        "Buckets match conceptually while sharding & coding differ internally",
+        "Every cloud vendor exposes identical physical disk block sizes",
+        "Cloud object stores disable data replication on large buckets",
+        "Bucket keys are constrained to 8-character MS-DOS names"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cloud providers expose similar object/bucket abstractions but implement internal partitioning and durability differently."
+    },
+    {
+      "id": "U1-Q14",
+      "unit": 1,
+      "subtopicId": "1.2.2",
+      "difficulty": "foundational",
+      "prompt": "Why are large datasets conceptually split into chunks or partitions when uploaded and stored in the cloud?",
+      "options": [
+        "Because object buckets reject files larger than 100 KB",
+        "To enable parallel uploads, retries, and chunked reads",
+        "To remove duplicate column headers across CSV rows",
+        "To convert JSON logs automatically into compressed PNGs"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chunked/multipart transfers and dataset partitioning improve throughput and fault resilience."
+    },
+    {
+      "id": "U1-Q15",
+      "unit": 1,
+      "subtopicId": "1.2.2",
+      "difficulty": "applied",
+      "prompt": "Which storage tier is best suited for active datasets read daily during ML experimentation?",
+      "options": [
+        "Archive / Cold Glacier tier",
+        "Offline magnetic tape",
+        "Standard / Hot tier",
+        "Deleted trash bin"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hot/Standard storage minimizes retrieval latency and per-access retrieval fees for frequently read active datasets."
+    },
+    {
+      "id": "U1-Q16",
+      "unit": 1,
+      "subtopicId": "1.2.2",
+      "difficulty": "applied",
+      "prompt": "Can you open a cloud object in Amazon S3 with Python `open(..., 'a')` to append one row in place?",
+      "options": [
+        "Yes—S3 objects mutate in place like local NTFS files",
+        "No—S3 buckets only permit read-only access for CSV files",
+        "Yes—calling os.listdir() unlocks byte-append writes",
+        "No—objects are immutable and replaced by new object versions"
+      ],
+      "correctIndex": 3,
+      "explanation": "Cloud objects are immutable units; modifying data creates a new object or new object version."
+    },
+    {
+      "id": "U1-Q17",
+      "unit": 1,
+      "subtopicId": "1.2.3",
+      "difficulty": "foundational",
+      "prompt": "What HTTP status code typically occurs when an unauthenticated script attempts to fetch a private cloud object?",
+      "options": [
+        "403 Forbidden / AccessDenied",
+        "200 OK (Authorized)",
+        "201 Created (Uploaded)",
+        "204 No Content"
+      ],
+      "correctIndex": 0,
+      "explanation": "Private buckets reject unauthorized requests with an access-denied error (HTTP 403)."
+    },
+    {
+      "id": "U1-Q18",
+      "unit": 1,
+      "subtopicId": "1.2.3",
+      "difficulty": "applied",
+      "prompt": "What is a pre-signed URL in cloud object storage?",
+      "options": [
+        "A static public API token hardcoded inside CSV headers",
+        "A time-limited cryptographically signed URL for temporary access",
+        "A Flask decorator used for routing REST endpoints",
+        "An offline system driver bundled inside Google Drive"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pre-signed URLs grant scoped, time-bound access without exposing long-lived account keys."
+    },
+    {
+      "id": "U1-Q19",
+      "unit": 1,
+      "subtopicId": "1.2.3",
+      "difficulty": "analytical",
+      "prompt": "Why should you NEVER hardcode AWS or GCP secret keys inside a Jupyter notebook committed to GitHub?",
+      "options": [
+        "Git commits reject files containing uppercase tokens",
+        "GitHub strips out all JSON keys inside notebook metadata",
+        "Committed credentials leak publicly and risk unauthorized billing",
+        "Pandas blocks CSV loading whenever API keys exist in memory"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hardcoded secrets in repositories are a critical security vulnerability; use IAM roles, environment variables, or interactive Colab auth."
+    },
+    {
+      "id": "U1-Q20",
+      "unit": 1,
+      "subtopicId": "1.3.1",
+      "difficulty": "foundational",
+      "prompt": "What file format do Google Colab and Jupyter notebooks use?",
+      "options": [
+        ".xlsx",
+        ".docx",
+        ".exe",
+        ".ipynb"
+      ],
+      "correctIndex": 3,
+      "explanation": "Notebooks are stored in `.ipynb` (JSON-based IPython Notebook) files."
+    },
+    {
+      "id": "U1-Q21",
+      "unit": 1,
+      "subtopicId": "1.3.1",
+      "difficulty": "foundational",
+      "prompt": "Which two primary cell types make up a Google Colab notebook?",
+      "options": [
+        "Executable Code cells and rich Markdown cells",
+        "Relational SQL cells and BIOS firmware cells",
+        "Cascading CSS cells and bitmap PNG cells",
+        "Static HTML forms and Windows batch cells"
+      ],
+      "correctIndex": 0,
+      "explanation": "Colab notebooks combine executable Code cells with explanatory Markdown cells."
+    },
+    {
+      "id": "U1-Q22",
+      "unit": 1,
+      "subtopicId": "1.3.1",
+      "difficulty": "applied",
+      "prompt": "Underneath the browser UI, what operating system does a standard Google Colab runtime container use?",
+      "options": [
+        "Windows 98 desktop runtime",
+        "Linux container environment",
+        "macOS desktop container",
+        "Embedded Android runtime"
+      ],
+      "correctIndex": 1,
+      "explanation": "Google Colab provisions Linux containers, which is why filesystem paths use forward slashes (`/content/...`)."
+    },
+    {
+      "id": "U1-Q23",
+      "unit": 1,
+      "subtopicId": "1.3.2",
+      "difficulty": "foundational",
+      "prompt": "What happens to files saved directly inside Colab's `/content/` folder when the runtime disconnects or resets?",
+      "options": [
+        "They sync automatically to your local C: downloads folder",
+        "They are committed immediately to your public GitHub repo",
+        "They vanish on reset because /content/ is ephemeral storage",
+        "They duplicate silently inside browser LocalStorage quotas"
+      ],
+      "correctIndex": 2,
+      "explanation": "`/content/` lives on the temporary Colab container and disappears on runtime reset; persistent files belong in mounted Google Drive or cloud storage."
+    },
+    {
+      "id": "U1-Q24",
+      "unit": 1,
+      "subtopicId": "1.3.2",
+      "difficulty": "applied",
+      "prompt": "After mounting Google Drive at `/content/drive`, where does your personal Google Drive root folder appear?",
+      "options": [
+        "/etc/drive",
+        "C:\\Users\\MyDrive",
+        "/usr/bin/gdrive",
+        "/content/drive/MyDrive"
+      ],
+      "correctIndex": 3,
+      "explanation": "Google Colab maps your personal Drive space under `/content/drive/MyDrive`."
+    },
+    {
+      "id": "U1-Q25",
+      "unit": 1,
+      "subtopicId": "1.3.3",
+      "difficulty": "applied",
+      "prompt": "Why does `pd.read_csv('C:\\Users\\Student\\data.csv')` fail inside Google Colab?",
+      "options": [
+        "Colab runs in remote Linux without local Windows C: access",
+        "Pandas cannot parse CSV files on cloud servers",
+        "Windows backslash characters disable Python imports globally",
+        "Drive folders cannot hold files under a Student subfolder"
+      ],
+      "correctIndex": 0,
+      "explanation": "Colab executes remotely on Linux and cannot read local Windows drive letters unless uploaded or synced to Drive."
+    },
+    {
+      "id": "U1-Q26",
+      "unit": 1,
+      "subtopicId": "1.3.3",
+      "difficulty": "analytical",
+      "prompt": "Which dataset management practice keeps raw cloud data reproducible across experiments?",
+      "options": [
+        "Overwriting the raw CSV file directly after every filter step",
+        "Separating immutable raw/ files from cleaned processed/ outputs",
+        "Renaming column headers with timestamps before each run",
+        "Writing intermediate cleaned datasets only inside /tmp/"
+      ],
+      "correctIndex": 1,
+      "explanation": "Separating `raw/` from `processed/` preserves original source data and prevents irreversible accidental edits."
+    },
+    {
+      "id": "U1-Q27",
+      "unit": 1,
+      "subtopicId": "1.4.1",
+      "difficulty": "foundational",
+      "prompt": "Which import and call mounts Google Drive in a Google Colab notebook?",
+      "options": [
+        "import pandas as pd; pd.mount_drive('/content/drive')",
+        "import os; os.mount('/content/drive', mode='rw')",
+        "from google.colab import drive; drive.mount('/content/drive')",
+        "from flask import drive; drive.attach('/content/drive')"
+      ],
+      "correctIndex": 2,
+      "explanation": "`from google.colab import drive` followed by `drive.mount('/content/drive')` attaches Google Drive in Colab."
+    },
+    {
+      "id": "U1-Q28",
+      "unit": 1,
+      "subtopicId": "1.4.1",
+      "difficulty": "applied",
+      "prompt": "What happens if you run `from google.colab import drive` on a standard local Python installation outside Colab?",
+      "options": [
+        "It attaches Google Drive silently via local OAuth",
+        "It mounts C:\\Users automatically as /content/drive",
+        "It launches Chrome to download the Colab Linux image",
+        "It raises ModuleNotFoundError for missing google.colab"
+      ],
+      "correctIndex": 3,
+      "explanation": "The `google.colab` package is specific to Colab runtimes, so local scripts should wrap it in `try/except ImportError`."
+    },
+    {
+      "id": "U1-Q29",
+      "unit": 1,
+      "subtopicId": "1.4.1",
+      "difficulty": "analytical",
+      "prompt": "When should you pass `force_remount=True` to `drive.mount('/content/drive', force_remount=True)`?",
+      "options": [
+        "To re-authorize or refresh external updates after an existing mount",
+        "To erase and re-format every folder inside Google MyDrive",
+        "To convert nested JSON files into compressed CSV tables",
+        "To disable Pandas chunked streaming on large Drive files"
+      ],
+      "correctIndex": 0,
+      "explanation": "`force_remount=True` remounts Drive cleanly if the mount state became stale or needs refresh."
+    },
+    {
+      "id": "U1-Q30",
+      "unit": 1,
+      "subtopicId": "1.4.2",
+      "difficulty": "foundational",
+      "prompt": "What data type does `os.listdir('/content/drive/MyDrive/datasets')` return?",
+      "options": [
+        "A structured Pandas DataFrame table",
+        "A Python list of entry name strings",
+        "A single newline-joined text string",
+        "An integer count of stored directory files"
+      ],
+      "correctIndex": 1,
+      "explanation": "`os.listdir(path)` returns a `list` of entry names inside the target directory."
+    },
+    {
+      "id": "U1-Q31",
+      "unit": 1,
+      "subtopicId": "1.4.2",
+      "difficulty": "applied",
+      "prompt": "Which exception does `os.listdir('/content/drive/MyDrive/missing_folder')` raise when the path does not exist?",
+      "options": [
+        "ZeroDivisionError",
+        "JSONDecodeError",
+        "FileNotFoundError",
+        "IndentationError"
+      ],
+      "correctIndex": 2,
+      "explanation": "Missing directories raise `FileNotFoundError` (`Errno 2`)."
+    },
+    {
+      "id": "U1-Q32",
+      "unit": 1,
+      "subtopicId": "1.4.2",
+      "difficulty": "foundational",
+      "prompt": "Why is `with open(path, 'r', encoding='utf-8') as f:` recommended over calling `f = open(path)` alone?",
+      "options": [
+        "It streams the entire text file directly to an S3 bucket",
+        "It compiles file-reading loops into native C machine code",
+        "It bypasses read-only OS permissions on locked cloud folders",
+        "It guarantees the file handle closes even when exceptions occur"
+      ],
+      "correctIndex": 3,
+      "explanation": "A `with` context manager guarantees deterministic closing of the file descriptor."
+    },
+    {
+      "id": "U1-Q33",
+      "unit": 1,
+      "subtopicId": "1.4.2",
+      "difficulty": "applied",
+      "prompt": "Which mode should be passed to `open()` when reading a plain UTF-8 text file without modifying it?",
+      "options": [
+        "'r'",
+        "'w'",
+        "'wb'",
+        "'x'"
+      ],
+      "correctIndex": 0,
+      "explanation": "`'r'` opens a file in read-only text mode (`'w'` would truncate and overwrite it!)."
+    },
+    {
+      "id": "U1-Q34",
+      "unit": 1,
+      "subtopicId": "1.4.2",
+      "difficulty": "analytical",
+      "prompt": "What happens if you accidentally call `open('datasets/notes.txt', 'w')` on an existing file before reading it?",
+      "options": [
+        "It safely prints the trailing ten lines to stdout",
+        "It truncates and erases the existing file contents immediately",
+        "It appends new lines to the end without modifying prior text",
+        "It switches the file handle silently to read-only mode"
+      ],
+      "correctIndex": 1,
+      "explanation": "Opening an existing file in `'w'` write mode immediately truncates its previous contents."
+    },
+    {
+      "id": "U1-Q35",
+      "unit": 1,
+      "subtopicId": "1.4.3",
+      "difficulty": "foundational",
+      "prompt": "Which Pandas function loads a comma-separated dataset from local or mounted cloud storage into a DataFrame?",
+      "options": [
+        "os.read_table()",
+        "pd.open_folder()",
+        "pd.read_csv()",
+        "drive.load_csv()"
+      ],
+      "correctIndex": 2,
+      "explanation": "`pandas.read_csv()` parses CSV files into a Pandas DataFrame."
+    },
+    {
+      "id": "U1-Q36",
+      "unit": 1,
+      "subtopicId": "1.4.3",
+      "difficulty": "applied",
+      "prompt": "Which `pd.read_csv()` parameter lets you iterate over a very large CSV file in memory-safe batches of 10,000 rows?",
+      "options": [
+        "mount=True",
+        "batch_save=True",
+        "limit_ram=10",
+        "chunksize=10000"
+      ],
+      "correctIndex": 3,
+      "explanation": "Passing `chunksize=10000` returns a `TextFileReader` iterator yielding DataFrames of up to 10,000 rows each."
+    },
+    {
+      "id": "U1-Q37",
+      "unit": 1,
+      "subtopicId": "1.4.3",
+      "difficulty": "applied",
+      "prompt": "How can you read only 3 specific columns (`['dataset_id', 'cloud_provider', 'size_mb']`) from a wide CSV file to save RAM?",
+      "options": [
+        "pd.read_csv(path, usecols=['dataset_id', 'cloud_provider', 'size_mb'])",
+        "pd.read_csv(path, drop_unused=True, max_cols=3)",
+        "os.listdir(path, columns=['dataset_id', 'cloud_provider', 'size_mb'])",
+        "open(path, usecols=['dataset_id', 'cloud_provider', 'size_mb'])"
+      ],
+      "correctIndex": 0,
+      "explanation": "`usecols` restricts parsing and memory allocation strictly to the listed columns."
+    },
+    {
+      "id": "U1-Q38",
+      "unit": 1,
+      "subtopicId": "1.4.3",
+      "difficulty": "foundational",
+      "prompt": "Which Pandas function reads structured JSON datasets into a DataFrame?",
+      "options": [
+        "pd.read_pickle()",
+        "pd.read_json()",
+        "json.listdir()",
+        "open.json()"
+      ],
+      "correctIndex": 1,
+      "explanation": "`pandas.read_json()` parses JSON files, strings, or JSON-lines streams into Pandas objects."
+    },
+    {
+      "id": "U1-Q39",
+      "unit": 1,
+      "subtopicId": "1.4.3",
+      "difficulty": "analytical",
+      "prompt": "A cloud log file contains one separate JSON object per line (NDJSON). Calling `pd.read_json(path)` fails with `ValueError: Trailing data`. How do you fix it?",
+      "options": [
+        "Call `drive.mount()` again cleanly",
+        "Pass delimiter argument `sep=';'`",
+        "Pass `lines=True`: `pd.read_json(path, lines=True)`",
+        "Open the file using `open(path, 'wb')`"
+      ],
+      "correctIndex": 2,
+      "explanation": "Newline-delimited JSON files require `lines=True` in `pd.read_json()`."
+    },
+    {
+      "id": "U1-Q40",
+      "unit": 1,
+      "subtopicId": "1.4.3",
+      "difficulty": "applied",
+      "prompt": "Which `pd.read_csv()` parameter inspects only the first 50 rows of a huge file for quick schema verification?",
+      "options": [
+        "timeout=50",
+        "head=50",
+        "max_columns=50",
+        "nrows=50"
+      ],
+      "correctIndex": 3,
+      "explanation": "`nrows=50` stops reading after the first 50 data rows."
+    },
+    {
+      "id": "U1-Q41",
+      "unit": 1,
+      "subtopicId": "1.3.2",
+      "difficulty": "analytical",
+      "prompt": "A student runs `pd.read_csv('/content/drive/MyDrive/data.csv')` right after restarting the Colab runtime and gets `FileNotFoundError`. What is the most likely cause?",
+      "options": [
+        "Pandas blocks reading Drive paths more than once per hour",
+        "Drive must be re-mounted after runtime restart disconnects",
+        "CSV artifacts expire inside Google Drive every 5 minutes",
+        "read_csv() only accepts JSON URLs after runtime restarts"
+      ],
+      "correctIndex": 1,
+      "explanation": "Runtime restarts clear container mounts, so `drive.mount('/content/drive')` must be executed again in the fresh session."
+    },
+    {
+      "id": "U1-Q42",
+      "unit": 1,
+      "subtopicId": "1.4.2",
+      "difficulty": "applied",
+      "prompt": "Which `os` helper safely combines a directory path and filename across Linux (Colab) and Windows?",
+      "options": [
+        "open.join(directory, filename)",
+        "os.listdir(directory, filename)",
+        "os.path.join(directory, filename)",
+        "pd.join_path(directory, filename)"
+      ],
+      "correctIndex": 2,
+      "explanation": "`os.path.join()` builds portable file paths using the current OS path separator."
+    }
+  ]
+}

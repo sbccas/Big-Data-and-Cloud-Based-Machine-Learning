@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Sora", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono:
+    "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f1f5f9;
+  --bg-code: #f8fafc;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --border-subtle: #cbd5e1;
+  --accent-primary: #0369a1;
+  --accent-primary-hover: #075985;
+  --accent-secondary: #0f766e;
+  --accent-soft: #e0f2fe;
+  --warn-bg: #fffbeb;
+  --warn-border: #d97706;
+  --warn-text: #92400e;
+}
+
+html.dark {
+  --bg-page: #090d16;
+  --bg-surface: #111827;
+  --bg-surface-muted: #1e293b;
+  --bg-code: #0f172a;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: #334155;
+  --accent-primary: #7dd3fc;
+  --accent-primary-hover: #bae6fd;
+  --accent-secondary: #5eead4;
+  --accent-soft: #082f49;
+  --warn-bg: #291d06;
+  --warn-border: #f59e0b;
+  --warn-text: #fcd34d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Code blocks use high-contrast Shiki theme across light & dark modes */
+
+.lesson-prose {
+  max-width: 78ch;
+}
+
+.lesson-prose h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.35rem;
+}
+
+.lesson-prose h3 {
+  margin-top: 1.4rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.lesson-prose p {
+  margin-bottom: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.lesson-prose ul,
+.lesson-prose ol {
+  margin-bottom: 1rem;
+  padding-left: 1.4rem;
+  color: var(--text-secondary);
+}
+
+.lesson-prose ul {
+  list-style-type: disc;
+}
+
+.lesson-prose ol {
+  list-style-type: decimal;
+}
+
+.lesson-prose li {
+  margin-bottom: 0.35rem;
+}
+
+.lesson-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+}
+
+.lesson-prose th,
+.lesson-prose td {
+  border: 1px solid var(--border-subtle);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.lesson-prose th {
+  background-color: var(--bg-surface-muted);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.lesson-prose blockquote {
+  border-left: 4px solid var(--accent-primary);
+  background-color: var(--bg-surface-muted);
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0.375rem;
+}
+
+.lesson-prose pre {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  margin: 1rem 0;
+  font-size: 0.875rem;
+}
+
+.lesson-prose code:not(pre code) {
+  background-color: var(--bg-surface-muted);
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.25rem;
+  font-size: 0.88em;
+}

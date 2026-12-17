@@ -1,0 +1,8 @@
+# Minimal dependencies for Unit 4 Practical Programs (P31-P40)
+# Verified on Python 3.14.4; compatible with Python 3.10-3.14 and Google Colab local runs.
+flask>=3.0.0
+requests>=2.32.0
+scikit-learn>=1.5.0
+pandas>=2.2.0
+numpy>=1.26.0
+joblib>=1.4.0

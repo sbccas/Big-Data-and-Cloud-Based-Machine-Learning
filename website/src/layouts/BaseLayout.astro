@@ -1,0 +1,322 @@
+---
+import "../styles/global.css";
+import { withBase, normalizeRoute } from "../lib/paths";
+import { getBuildMode, isProductionMode } from "../lib/contentLoader";
+import { ThemeToggle } from "../components/ui/ThemeToggle";
+
+interface Breadcrumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  breadcrumbs?: Breadcrumb[];
+}
+
+const {
+  title,
+  description = "CloudML Learning Lab — Subject 603: Big Data and Cloud-Based Machine Learning (SBCCAS, VNSGU)",
+  breadcrumbs = [],
+} = Astro.props;
+
+const buildMode = getBuildMode();
+const hideFacultyNav = isProductionMode();
+const currentRoute = normalizeRoute(Astro.url.pathname);
+
+const navItems = [
+  { label: "Home", href: "", match: "/" },
+  {
+    label: "Getting Started",
+    href: "getting-started/",
+    match: "/getting-started",
+  },
+  { label: "Units & Syllabus", href: "units/", match: "/units" },
+  { label: "Unit 1 Lessons", href: "units/unit-1/", match: "/units/unit-1" },
+  { label: "Unit 2 Lessons", href: "units/unit-2/", match: "/units/unit-2" },
+  { label: "Unit 3 Lessons", href: "units/unit-3/", match: "/units/unit-3" },
+  { label: "Unit 4 Lessons", href: "units/unit-4/", match: "/units/unit-4" },
+  { label: "Interactive Labs", href: "labs/", match: "/labs" },
+  { label: "Practicals & ZIPs", href: "practicals/", match: "/practicals" },
+  { label: "Notebooks", href: "notebooks/", match: "/notebooks" },
+  {
+    label: "Flagship Capstone",
+    href: "projects/capstone/",
+    match: "/projects/capstone",
+  },
+  { label: "Projects", href: "projects/", match: "/projects" },
+  {
+    label: "Exam Prep Centre",
+    href: "exam-preparation/",
+    match: "/exam-preparation",
+  },
+  {
+    label: "Assessments & Quizzes",
+    href: "assessments/",
+    match: "/assessments",
+  },
+  { label: "Student eBook (PDF)", href: "ebooks/", match: "/ebooks" },
+  { label: "Revision & Glossary", href: "revision/", match: "/revision" },
+  {
+    label: "My Learning & Passport",
+    href: "my-learning/",
+    match: "/my-learning",
+  },
+  ...(hideFacultyNav
+    ? []
+    : [
+        { label: "Faculty Review Centre", href: "faculty/", match: "/faculty" },
+      ]),
+  { label: "Search", href: "search/", match: "/search" },
+  { label: "About", href: "about/", match: "/about" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} · CloudML Lab (Subject 603)</title>
+    <meta name="description" content={description} />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("cloudml_theme");
+          const prefersDark =
+            saved === "dark" ||
+            (!saved &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (prefersDark) document.documentElement.classList.add("dark");
+        } catch {
+          // Ignore storage access errors in restricted browser contexts
+        }
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-sky-700 focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to main content
+    </a>
+
+    {buildMode === "review" && (
+      <div
+        role="region"
+        aria-label="Review build banner"
+        data-pagefind-ignore
+        class="border-b border-amber-500/40 bg-[var(--warn-bg)] px-4 py-1.5 text-center text-xs font-medium text-[var(--warn-text)] print:hidden"
+      >
+        LOCAL REVIEW BUILD (1.0.0-rc.1) — Complete Units 1–4 materials pending
+        faculty academic approval &amp; release gates. Not for external
+        publication.
+      </div>
+    )}
+
+    {buildMode === "candidate" && (
+      <div
+        role="region"
+        aria-label="Candidate validation banner"
+        data-pagefind-ignore
+        class="border-b border-sky-500/40 bg-sky-50 px-4 py-1.5 text-center text-xs font-medium text-sky-900 dark:bg-sky-950/60 dark:text-sky-200 print:hidden"
+      >
+        CANDIDATE VALIDATION ARTIFACT — Approved materials validated locally.
+        External GitHub/Pages deployment NOT yet authorized.
+      </div>
+    )}
+
+    <header
+      data-pagefind-ignore
+      class="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur print:hidden"
+    >
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            id="mobile-nav-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            class="inline-flex items-center rounded-lg border border-[var(--border-subtle)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] lg:hidden"
+          >
+            Menu
+          </button>
+          <a href={withBase("")} class="flex items-center gap-2.5">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sky-700 font-mono text-xs font-bold text-white">
+              603
+            </span>
+            <div>
+              <span class="block text-sm font-bold leading-tight text-[var(--text-primary)]">
+                CloudML Learning Lab
+              </span>
+              <span class="block text-[11px] text-[var(--text-muted)]">
+                SBCCAS · VNSGU B.Sc. Data Science (Sem VI)
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a
+            href={withBase("search/")}
+            class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          >
+            Search
+          </a>
+          <ThemeToggle client:load />
+        </div>
+      </div>
+    </header>
+
+    <div class="mx-auto flex max-w-7xl gap-6 px-4 py-6">
+      <!-- Desktop Sidebar & Mobile Drawer -->
+      <aside
+        id="sidebar-nav"
+        aria-label="Primary navigation"
+        data-pagefind-ignore
+        class="hidden w-64 shrink-0 lg:block print:hidden"
+      >
+        <nav class="sticky top-20 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 shadow-sm">
+          <p class="px-2.5 pb-2 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            Course Navigation
+          </p>
+          <ul class="space-y-1 text-sm">
+            {navItems.map((item) => {
+              const active =
+                item.match === "/"
+                  ? currentRoute === "/"
+                  : currentRoute === item.match ||
+                    currentRoute.startsWith(item.match + "/");
+              return (
+                <li>
+                  <a
+                    href={withBase(item.href)}
+                    aria-current={active ? "page" : undefined}
+                    class={`block rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+                      active
+                        ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent-primary)]"
+                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main
+        id="main-content"
+        data-pagefind-body
+        class="min-w-0 flex-1 space-y-6"
+      >
+        {breadcrumbs.length > 0 && (
+          <nav
+            aria-label="Breadcrumb"
+            data-pagefind-ignore
+            class="text-xs text-[var(--text-muted)]"
+          >
+            <ol class="flex flex-wrap items-center gap-1.5">
+              <li>
+                <a
+                  href={withBase("")}
+                  class="hover:text-[var(--accent-primary)]"
+                >
+                  Home
+                </a>
+              </li>
+              {breadcrumbs.map((crumb) => (
+                <li class="flex items-center gap-1.5">
+                  <span aria-hidden="true">/</span>
+                  {crumb.href ? (
+                    <a
+                      href={withBase(crumb.href)}
+                      class="hover:text-[var(--accent-primary)]"
+                    >
+                      {crumb.label}
+                    </a>
+                  ) : (
+                    <span class="font-medium text-[var(--text-primary)]">
+                      {crumb.label}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
+        <slot />
+
+        <footer
+          data-pagefind-ignore
+          class="mt-10 border-t border-[var(--border-subtle)] pt-5 text-xs text-[var(--text-muted)] print:hidden"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p>
+              Subject 603: Big Data and Cloud-Based Machine Learning · Sutex
+              Bank College of Computer Applications &amp; Science (SBCCAS),
+              Amroli, Surat (VNSGU)
+            </p>
+            <p>
+              Project Owner: Asst. Prof. Hitesh P. Patel · Static Learning
+              Platform
+            </p>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById("mobile-nav-toggle");
+        const sidebar = document.getElementById("sidebar-nav");
+        if (btn && sidebar) {
+          btn.addEventListener("click", () => {
+            const expanded = btn.getAttribute("aria-expanded") === "true";
+            btn.setAttribute("aria-expanded", String(!expanded));
+            sidebar.classList.toggle("hidden");
+            sidebar.classList.toggle("fixed");
+            sidebar.classList.toggle("inset-x-4");
+            sidebar.classList.toggle("top-16");
+            sidebar.classList.toggle("z-40");
+            sidebar.classList.toggle("w-auto");
+          });
+        }
+
+        // Enhance code blocks with accessible copy buttons
+        document
+          .querySelectorAll(".lesson-prose pre, pre[data-copyable='true']")
+          .forEach((pre) => {
+            if (pre.parentElement?.classList.contains("code-wrapper")) return;
+            const wrapper = document.createElement("div");
+            wrapper.className = "code-wrapper relative group";
+            pre.parentNode?.insertBefore(wrapper, pre);
+            wrapper.appendChild(pre);
+
+            const copyBtn = document.createElement("button");
+            copyBtn.type = "button";
+            copyBtn.textContent = "Copy";
+            copyBtn.className =
+              "absolute right-2 top-2 rounded border border-slate-400/40 bg-slate-900/80 px-2 py-0.5 text-[11px] font-medium text-white opacity-90 hover:opacity-100";
+            copyBtn.setAttribute("aria-label", "Copy code block");
+            copyBtn.addEventListener("click", async () => {
+              try {
+                await navigator.clipboard.writeText(pre.textContent || "");
+                copyBtn.textContent = "Copied";
+                setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
+              } catch {
+                copyBtn.textContent = "Copy failed";
+              }
+            });
+            wrapper.appendChild(copyBtn);
+          });
+      })();
+    </script>
+  </body>
+</html>

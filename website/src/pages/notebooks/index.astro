@@ -1,0 +1,141 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { loadNotebooks, loadDatasetDownloads } from "../../lib/contentLoader";
+import { withBase } from "../../lib/paths";
+import path from "node:path";
+
+const notebooks = loadNotebooks().map((nb) => ({
+  ...nb,
+  filename: path.basename(nb.filePath),
+}));
+const groups = [
+  {
+    unit: 4,
+    label: "Unit 4 Notebooks — APIs, Flask, Requests & Integration (NB13–NB16)",
+    items: notebooks.filter((n) => n.unit === 4),
+  },
+  {
+    unit: 3,
+    label:
+      "Unit 3 Notebooks — Cloud Data, Scaling & Batch Inference (NB09–NB12)",
+    items: notebooks.filter((n) => n.unit === 3),
+  },
+  {
+    unit: 2,
+    label:
+      "Unit 2 Notebooks — Deployment, Pickle, Joblib & Predictions (NB05–NB08)",
+    items: notebooks.filter((n) => n.unit === 2),
+  },
+  {
+    unit: 1,
+    label: "Unit 1 Notebooks — Cloud Platforms, Storage & Colab (NB01–NB04)",
+    items: notebooks.filter((n) => n.unit === 1),
+  },
+];
+const datasets = loadDatasetDownloads();
+---
+
+<BaseLayout
+  title="Jupyter & Google Colab Notebooks"
+  breadcrumbs={[{ label: "Notebooks" }]}
+>
+  <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-3">
+    <h1 class="text-2xl font-bold text-[var(--text-primary)]">
+      Units 1–4 Jupyter / Google Colab Notebooks (<code>NB01</code>–
+      <code>NB16</code>)
+    </h1>
+    <p class="text-sm text-[var(--text-secondary)]">
+      Sixteen executable <code>.ipynb</code> notebooks organized across{" "}
+      <code>notebooks/Unit-1/</code> through <code>notebooks/Unit-4/</code>. All
+      locally runnable cells are verified via automated <code>nbclient</code>{" "}
+      execution.
+    </p>
+    <div
+      role="note"
+      class="rounded-lg border border-[var(--warn-border)]/50 bg-[var(--warn-bg)] p-3 text-xs text-[var(--warn-text)]"
+    >
+      <strong>Unpublished Repository Notice:</strong> Direct external "Open in
+      Colab" GitHub links are withheld until the repository is publicly
+      published. Download any <code>.ipynb</code> file below and run it locally
+      in Jupyter/VS Code or upload it to Google Colab.
+    </div>
+  </section>
+
+  {groups.map((group) => (
+    <section class="space-y-3">
+      <h2 class="text-lg font-bold text-[var(--text-primary)]">
+        {group.label}
+      </h2>
+      {group.items.length === 0 ? (
+        <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-sm text-[var(--text-muted)]">
+          Notebooks are awaiting faculty approval for production publication.
+        </div>
+      ) : (
+        <div class="grid gap-4 md:grid-cols-2">
+          {group.items.map((nb) => (
+            <article class="flex min-w-0 flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+              <div class="min-w-0">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono font-bold text-[var(--accent-primary)]">
+                    {nb.id}
+                  </span>
+                  <span class="text-[var(--text-muted)]">
+                    {nb.localVerified
+                      ? "Local Cells Verified"
+                      : "Verification Pending"}
+                  </span>
+                </div>
+                <h3 class="mt-2 text-lg font-bold text-[var(--text-primary)]">
+                  {nb.title}
+                </h3>
+                <p class="mt-1 break-all text-xs text-[var(--text-secondary)]">
+                  Repository File: <code>{nb.filePath}</code>
+                </p>
+                <p class="mt-1 text-xs text-[var(--text-muted)]">
+                  Subtopics: {nb.subtopics.join(", ")}
+                </p>
+                <div class="mt-3 rounded-lg bg-[var(--bg-surface-muted)] p-3 text-xs text-[var(--text-secondary)]">
+                  <p>
+                    <strong>Colab Guidance:</strong> {nb.colabNote}
+                  </p>
+                  <p class="mt-1">
+                    <strong>External Cells:</strong> {nb.externalCellsNote}
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <a
+                  href={withBase(`resources/notebooks/${nb.filename}`)}
+                  download={nb.filename}
+                  class="rounded-lg bg-sky-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-sky-800"
+                >
+                  Download .ipynb
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  ))}
+
+  {datasets.length > 0 && (
+    <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+      <h2 class="text-base font-bold text-[var(--text-primary)]">
+        Companion Sample Datasets for Notebook Execution
+      </h2>
+      <div class="mt-3 flex flex-wrap gap-2">
+        {datasets.map((ds) => (
+          <a
+            href={withBase(ds.downloadHref)}
+            download={ds.filename}
+            class="max-w-full break-all rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--accent-primary)] hover:border-[var(--accent-primary)]"
+          >
+            {ds.filename}
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.pkl
+*.joblib
+artifacts/
+
+# Node / Website
+website/node_modules/
+website/dist/
+website/dist-candidate/
+website/.astro/
+website/public/resources/
+website/test-results/
+website/playwright-report/
+
+# Local OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env
+.env.*
+!.env.example
+
+# Generated eBook PDF build outputs (regenerated cleanly via `npm run generate:ebook`)
+6_eBooks_ExtraResources/Student_eBook/dist/

@@ -1,0 +1,136 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  isCategoryItemVisible,
+  loadReleaseManifest,
+  readRepoTextFile,
+} from "../../lib/contentLoader";
+import { withBase } from "../../lib/paths";
+import path from "node:path";
+
+const visible = isCategoryItemVisible("miniProjects", "MP03");
+const manifest = loadReleaseManifest();
+const mp03 = manifest.resources.miniProjects.find((m) => m.id === "MP03");
+const readmeText =
+  visible && mp03 ? readRepoTextFile(`${mp03.baseDir}/README.md`) : "";
+const appCode =
+  visible && mp03 ? readRepoTextFile(`${mp03.baseDir}/app.py`) : "";
+const clientCode =
+  visible && mp03 ? readRepoTextFile(`${mp03.baseDir}/predict_client.py`) : "";
+---
+
+<BaseLayout
+  title="Mini Project 3 — Flask ML Prediction API & Client"
+  breadcrumbs={[
+    { label: "Projects", href: "projects/" },
+    { label: "Mini Project 3" },
+  ]}
+>
+  {!visible || !mp03 ? (
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-sm text-[var(--text-muted)]">
+      Mini Project 3 is awaiting faculty approval for production publication.
+    </div>
+  ) : (
+    <div class="min-w-0 space-y-6">
+      <section class="min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-2">
+        <span class="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold text-[var(--accent-primary)]">
+          Unit 4 · Mini Project 3 (CO5)
+        </span>
+        <h1 class="text-2xl font-bold text-[var(--text-primary)]">
+          {mp03.title}
+        </h1>
+        <p class="text-sm text-[var(--text-secondary)]">
+          Standalone Flask ML API serving <code>/health</code>,{" "}
+          <code>/model-info</code>, <code>/predict</code>, and{" "}
+          <code>/predict-batch</code> with strict JSON schema validation, HTTP
+          status code handling (<code>200/400/404/405/413/415/422/503</code>),
+          and Python <code>requests</code> client integration.
+        </p>
+        <p class="break-words text-xs text-[var(--text-muted)]">
+          Repository Path: <code class="break-all">{mp03.baseDir}/</code> ·{" "}
+          <em>
+            Run locally in Python (GitHub Pages does not execute live Flask
+            servers).
+          </em>
+        </p>
+      </section>
+
+      <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-[var(--text-primary)]">
+              Download Mini Project 3 Source Package
+            </h2>
+            <p class="mt-0.5 text-xs text-[var(--text-muted)]">
+              Self-contained Python 3.10–3.14 package with zero repository-local
+              imports.
+            </p>
+          </div>
+          <a
+            href={withBase(
+              "resources/packages/mp03-flask-ml-prediction-api-package.zip",
+            )}
+            download="mp03-flask-ml-prediction-api-package.zip"
+            class="rounded-lg bg-sky-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-sky-800"
+          >
+            Download Complete Package (.zip)
+          </a>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {mp03.files.map((relPath) => {
+            const relInBase = path
+              .relative(mp03.baseDir, relPath)
+              .replace(/\\/g, "/");
+            const name = path.basename(relPath);
+            return (
+              <a
+                href={withBase(`resources/mini-projects/mp03/${relInBase}`)}
+                download={name}
+                class="rounded-lg border border-[var(--accent-primary)] bg-[var(--accent-soft)]/30 px-3 py-1.5 font-mono text-xs font-semibold text-[var(--accent-primary)] hover:opacity-90"
+              >
+                Download {name}
+              </a>
+            );
+          })}
+        </div>
+      </section>
+
+      <section class="min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3">
+        <h2 class="text-base font-bold text-[var(--text-primary)]">
+          Project Guide (<code>README.md</code>)
+        </h2>
+        <pre
+          tabindex="0"
+          aria-label="Mini Project 3 README guide"
+          class="max-h-96 max-w-full overflow-auto rounded-lg bg-[var(--bg-surface-muted)] p-4 font-mono text-xs text-[var(--text-secondary)]"
+        >{readmeText}</pre>
+      </section>
+
+      <section class="grid min-w-0 gap-4 lg:grid-cols-2">
+        <details class="min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+          <summary class="cursor-pointer text-xs font-bold text-[var(--accent-primary)]">
+            View app.py
+          </summary>
+          <pre
+            tabindex="0"
+            aria-label="Mini Project 3 app.py source code"
+            data-copyable="true"
+            class="mt-3 max-h-96 overflow-auto rounded-lg bg-[var(--bg-code)] p-3 font-mono text-xs text-[var(--text-primary)]"
+          ><code>{appCode}</code></pre>
+        </details>
+
+        <details class="min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+          <summary class="cursor-pointer text-xs font-bold text-[var(--accent-primary)]">
+            View predict_client.py
+          </summary>
+          <pre
+            tabindex="0"
+            aria-label="Mini Project 3 predict_client.py source code"
+            data-copyable="true"
+            class="mt-3 max-h-96 overflow-auto rounded-lg bg-[var(--bg-code)] p-3 font-mono text-xs text-[var(--text-primary)]"
+          ><code>{clientCode}</code></pre>
+        </details>
+      </section>
+    </div>
+  )}
+</BaseLayout>

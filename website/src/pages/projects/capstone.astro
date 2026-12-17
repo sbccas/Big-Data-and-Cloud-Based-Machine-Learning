@@ -1,0 +1,154 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  isCategoryItemVisible,
+  loadReleaseManifest,
+  readRepoTextFile,
+} from "../../lib/contentLoader";
+import { withBase } from "../../lib/paths";
+import path from "node:path";
+
+const visible = isCategoryItemVisible("capstone", "capstone-cloud-ml-service");
+const manifest = loadReleaseManifest();
+const cap = manifest.resources.capstone;
+const readmeText = visible ? readRepoTextFile(`${cap.baseDir}/README.md`) : "";
+const guideText = visible
+  ? readRepoTextFile(`${cap.baseDir}/ARCHITECTURE_AND_GUIDE.md`)
+  : "";
+const apiCode = visible ? readRepoTextFile(`${cap.baseDir}/api_server.py`) : "";
+const batchCode = visible
+  ? readRepoTextFile(`${cap.baseDir}/batch_pipeline.py`)
+  : "";
+---
+
+<BaseLayout
+  title="Flagship Capstone — Cloud-Based ML Prediction Service"
+  breadcrumbs={[
+    { label: "Projects", href: "projects/" },
+    { label: "Flagship Capstone" },
+  ]}
+>
+  {!visible ? (
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-sm text-[var(--text-muted)]">
+      Flagship Capstone resources are awaiting faculty approval for production
+      publication.
+    </div>
+  ) : (
+    <div class="min-w-0 space-y-6">
+      <section class="min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-2">
+        <span class="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold text-[var(--accent-primary)]">
+          Flagship Capstone · Units 1–4 Integrated (CO2, CO3, CO4, CO5)
+        </span>
+        <h1 class="text-2xl font-bold text-[var(--text-primary)]">
+          {cap.title}
+        </h1>
+        <p class="text-sm text-[var(--text-secondary)]">
+          End-to-end educational ML system integrating dataset handling,
+          stratified training, Pickle/Joblib persistence, chunked batch CSV
+          scoring, Flask API endpoints (<code>/health</code>,{" "}
+          <code>/model-info</code>, <code>/predict</code>,{" "}
+          <code>/predict-batch</code>), client CLI, and a local web form UI—all
+          sharing deterministic numerical parity (<code>&lt; 1e-10</code>).
+        </p>
+        <p class="break-words text-xs text-[var(--text-muted)]">
+          Repository Path: <code class="break-all">{cap.baseDir}/</code> ·{" "}
+          <em>
+            Execute locally via Python/Flask; static GitHub Pages does not host
+            runtime Python processes.
+          </em>
+        </p>
+      </section>
+
+      <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-[var(--text-primary)]">
+              Download Complete Flagship Capstone Package
+            </h2>
+            <p class="mt-0.5 text-xs text-[var(--text-muted)]">
+              Standalone Python 3.10–3.14 archive containing{" "}
+              <code>service_core.py</code>, training, batch pipeline, Flask API,
+              HTML template, sample inputs, and walkthrough guide.
+            </p>
+          </div>
+          <a
+            href={withBase(
+              "resources/packages/capstone-cloud-ml-service-package.zip",
+            )}
+            download="capstone-cloud-ml-service-package.zip"
+            class="rounded-lg bg-sky-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-sky-800"
+          >
+            Download Capstone Package (.zip)
+          </a>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {cap.files.map((relPath) => {
+            const relInBase = path
+              .relative(cap.baseDir, relPath)
+              .replace(/\\/g, "/");
+            const name = path.basename(relPath);
+            return (
+              <a
+                href={withBase(`resources/capstone/${relInBase}`)}
+                download={name}
+                class="rounded-lg border border-[var(--accent-primary)] bg-[var(--accent-soft)]/30 px-3 py-1.5 font-mono text-xs font-semibold text-[var(--accent-primary)] hover:opacity-90"
+              >
+                Download {relInBase}
+              </a>
+            );
+          })}
+        </div>
+      </section>
+
+      <section class="grid min-w-0 gap-4 lg:grid-cols-2">
+        <div class="min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3">
+          <h2 class="text-base font-bold text-[var(--text-primary)]">
+            Capstone Quickstart (<code>README.md</code>)
+          </h2>
+          <pre
+            tabindex="0"
+            aria-label="Capstone README guide"
+            class="max-h-96 max-w-full overflow-auto rounded-lg bg-[var(--bg-surface-muted)] p-4 font-mono text-xs text-[var(--text-secondary)]"
+          >{readmeText}</pre>
+        </div>
+
+        <div class="min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3">
+          <h2 class="text-base font-bold text-[var(--text-primary)]">
+            Architecture &amp; Viva Guide
+          </h2>
+          <pre
+            tabindex="0"
+            aria-label="Capstone architecture and student guide"
+            class="max-h-96 max-w-full overflow-auto rounded-lg bg-[var(--bg-surface-muted)] p-4 font-mono text-xs text-[var(--text-secondary)]"
+          >{guideText}</pre>
+        </div>
+      </section>
+
+      <section class="grid min-w-0 gap-4 lg:grid-cols-2">
+        <details class="min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+          <summary class="cursor-pointer text-xs font-bold text-[var(--accent-primary)]">
+            View api_server.py
+          </summary>
+          <pre
+            tabindex="0"
+            aria-label="Capstone api_server.py source code"
+            data-copyable="true"
+            class="mt-3 max-h-96 overflow-auto rounded-lg bg-[var(--bg-code)] p-3 font-mono text-xs text-[var(--text-primary)]"
+          ><code>{apiCode}</code></pre>
+        </details>
+
+        <details class="min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+          <summary class="cursor-pointer text-xs font-bold text-[var(--accent-primary)]">
+            View batch_pipeline.py
+          </summary>
+          <pre
+            tabindex="0"
+            aria-label="Capstone batch_pipeline.py source code"
+            data-copyable="true"
+            class="mt-3 max-h-96 overflow-auto rounded-lg bg-[var(--bg-code)] p-3 font-mono text-xs text-[var(--text-primary)]"
+          ><code>{batchCode}</code></pre>
+        </details>
+      </section>
+    </div>
+  )}
+</BaseLayout>

@@ -1,0 +1,57 @@
+name: Deploy CloudML Learning Lab (Gated Production)
+
+# Gated manual deployment workflow.
+# Never auto-deploys unapproved content: build:prod fails if eligibility checks do not pass.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_faculty_approval:
+        description: "Confirm Asst. Prof. Hitesh P. Patel has approved all included release materials (type YES)"
+        required: true
+        default: "NO"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    if: github.event.inputs.confirm_faculty_approval == 'YES'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci
+        working-directory: website
+      - run: npm audit --audit-level=high
+        working-directory: website
+      - run: npm audit --omit=dev --audit-level=high
+        working-directory: website
+      - run: npm run lint
+        working-directory: website
+      - run: npm run check
+        working-directory: website
+      - run: npm test
+        working-directory: website
+      - run: npx playwright install --with-deps chromium
+        working-directory: website
+      - run: npm run build:prod
+        working-directory: website
+        env:
+          CLOUDML_GENERATE_EBOOK: "1"
+      - run: npm run check:dist
+        working-directory: website
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

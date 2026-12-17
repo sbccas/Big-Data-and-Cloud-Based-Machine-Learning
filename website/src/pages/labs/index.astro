@@ -1,0 +1,85 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { LAB_CATALOG } from "../../data/labs";
+import { isCategoryItemVisible } from "../../lib/contentLoader";
+import { withBase } from "../../lib/paths";
+
+const units = [1, 2, 3, 4];
+---
+
+<BaseLayout
+  title="Interactive Learning Laboratories"
+  breadcrumbs={[{ label: "Interactive Labs" }]}
+>
+  <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+    <h1 class="text-2xl font-bold text-[var(--text-primary)]">
+      Interactive Learning Laboratories (<code>L01</code>–<code>L12</code>)
+    </h1>
+    <p class="mt-2 text-sm text-[var(--text-secondary)]">
+      Twelve deterministic browser-based simulations built on a reusable{" "}
+      <code>StepPlayer</code> engine across Units 1–4 (<code>L01</code>–
+      <code>L12</code>). Note: Labs use safe client-side education simulations
+      and never accept real OAuth secrets or arbitrary untrusted model files.
+    </p>
+  </section>
+
+  {units.map((unitNum) => {
+    const unitLabs = LAB_CATALOG.filter((l) => l.unit === unitNum);
+    const unitTag =
+      unitNum === 1
+        ? "(Active — Batch A Closed)"
+        : unitNum === 2
+          ? "(Active — Batch B Closed)"
+          : "(Active — Batch C)";
+    return (
+      <section class="space-y-3">
+        <h2 class="text-lg font-bold text-[var(--text-primary)]">
+          Unit {unitNum} Laboratories {unitTag}
+        </h2>
+        <div class="grid gap-4 md:grid-cols-3">
+          {unitLabs.map((lab) => {
+            const active =
+              lab.status === "implemented" &&
+              isCategoryItemVisible("labs", lab.id);
+            return (
+              <article class="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-bold text-[var(--accent-primary)]">
+                      {lab.id}
+                    </span>
+                    <span class="text-[var(--text-muted)]">
+                      {active ? "Simulation Active" : "Planned / Restricted"}
+                    </span>
+                  </div>
+                  <h3 class="mt-2 text-base font-bold text-[var(--text-primary)]">
+                    {lab.title}
+                  </h3>
+                  <p class="mt-1 text-xs text-[var(--text-secondary)]">
+                    {lab.description}
+                  </p>
+                  <p class="mt-2 text-[11px] text-[var(--text-muted)]">
+                    Subtopics: {lab.subtopics.join(", ")}
+                  </p>
+                </div>
+
+                {active ? (
+                  <a
+                    href={withBase(lab.href)}
+                    class="mt-4 inline-block rounded-lg bg-sky-700 px-3.5 py-2 text-center text-xs font-semibold text-white hover:bg-sky-800"
+                  >
+                    Launch {lab.id} →
+                  </a>
+                ) : (
+                  <span class="mt-4 inline-block rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] px-3.5 py-2 text-center text-xs font-medium text-[var(--text-muted)]">
+                    Scheduled for Future Batch
+                  </span>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    );
+  })}
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { L06PredictionExplorer } from "../../components/labs/L06PredictionExplorer";
+import {
+  isCategoryItemVisible,
+  loadIrisFixture,
+} from "../../lib/contentLoader";
+
+const visible = isCategoryItemVisible("labs", "L06");
+const fixture = visible ? loadIrisFixture() : null;
+---
+
+<BaseLayout
+  title="L06 — Prediction & Probability Explorer"
+  breadcrumbs={[
+    { label: "Interactive Labs", href: "labs/" },
+    { label: "L06 Prediction & Probability Explorer" },
+  ]}
+>
+  {visible && fixture ? (
+    <L06PredictionExplorer client:load fixture={fixture} />
+  ) : (
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-sm text-[var(--text-muted)]">
+      Interactive Lab L06 is awaiting faculty approval for production
+      publication.
+    </div>
+  )}
+</BaseLayout>

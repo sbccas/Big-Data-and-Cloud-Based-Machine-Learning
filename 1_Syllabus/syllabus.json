@@ -1,0 +1,376 @@
+{
+  "schemaVersion": "1.0.0",
+  "course": {
+    "code": "603",
+    "title": "Big Data and Cloud-Based Machine Learning",
+    "shortName": "CloudML Lab",
+    "university": "Veer Narmad South Gujarat University, Surat",
+    "institution": "Sutex Bank College of Computer Applications & Science, Amroli SFI Colleges, Surat",
+    "programme": "Bachelors of Science in Data Science and Analytics",
+    "programmeShort": "T.Y. B.Sc. (Data Science and Analytics)",
+    "semester": "VI",
+    "academicYear": "2026-2027",
+    "effectiveFrom": "Academic Year : June, 2026-2027",
+    "credits": 4,
+    "ncrfCreditLevel": 5.5,
+    "courseType": "MAJOR",
+    "courseSubtype": "Employability",
+    "subjectType": "Major Discipline Specific",
+    "courseLevel": "400-499",
+    "theorySubjectCode": "2611001306022001",
+    "practicalSubjectCode": "2611001306022002",
+    "officialPdf": "1_Syllabus/603 Big Data and Cloud-Based Machine Learning.pdf"
+  },
+  "courseOutcomes": [
+    {
+      "id": "CO1",
+      "statement": "Explain the concepts of cloud computing and cloud storage used for handling and managing large datasets in data science applications.",
+      "cognitiveLevel": "Understand",
+      "psoMapping": ["PSO1", "PSO4", "PSO6"]
+    },
+    {
+      "id": "CO2",
+      "statement": "Apply cloud-based environments such as Google Colab to access and process large datasets stored on cloud platforms.",
+      "cognitiveLevel": "Apply",
+      "psoMapping": ["PSO2", "PSO3", "PSO5"]
+    },
+    {
+      "id": "CO3",
+      "statement": "Implement techniques for saving, loading and deploying machine learning models using tools such as Pickle and Joblib.",
+      "cognitiveLevel": "Apply",
+      "psoMapping": ["PSO1", "PSO6", "PSO7"]
+    },
+    {
+      "id": "CO4",
+      "statement": "Integrate deployed machine learning models with large datasets stored on cloud platforms to perform prediction and analysis tasks.",
+      "cognitiveLevel": "Analyze / Apply",
+      "psoMapping": ["PSO3", "PSO4", "PSO6", "PSO8"]
+    },
+    {
+      "id": "CO5",
+      "statement": "Develop simple API-based applications to access machine learning models and generate predictions for real-world data science problems.",
+      "cognitiveLevel": "Create",
+      "psoMapping": ["PSO2", "PSO4", "PSO5", "PSO7"]
+    }
+  ],
+  "units": [
+    {
+      "id": "unit-1",
+      "unitNumber": 1,
+      "officialHeading": "Unit – 1: Cloud Platforms and Big Data Storage",
+      "title": "Cloud Platforms and Big Data Storage",
+      "umbrellaNumber": "1",
+      "umbrellaTitle": "Cloud Computing for Data Science",
+      "courseOutcomes": ["CO1", "CO2"],
+      "requiredFunctions": [
+        "drive.mount()",
+        "os.listdir()",
+        "open()",
+        "pandas.read_csv()",
+        "pandas.read_json()"
+      ],
+      "topicGroups": [
+        {
+          "id": "1.1",
+          "title": "Introduction to Cloud Computing",
+          "subtopics": [
+            { "id": "1.1.1", "title": "Concept of cloud computing" },
+            { "id": "1.1.2", "title": "Advantages of cloud for Big Data and Machine Learning" },
+            { "id": "1.1.3", "title": "Examples of cloud platforms (AWS, Google Cloud, Microsoft Azure)" }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Cloud Storage for Large Datasets",
+          "subtopics": [
+            { "id": "1.2.1", "title": "Concept of cloud storage and distributed storage" },
+            { "id": "1.2.2", "title": "Storing large datasets on cloud platforms" },
+            { "id": "1.2.3", "title": "Data access from cloud environments" }
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Working with Cloud-based Notebooks",
+          "subtopics": [
+            { "id": "1.3.1", "title": "Introduction to Google Colab and cloud notebooks" },
+            { "id": "1.3.2", "title": "Mounting and accessing cloud storage" },
+            { "id": "1.3.3", "title": "Managing datasets stored on cloud platforms" }
+          ]
+        },
+        {
+          "id": "1.4",
+          "title": "Practical Commands and Functions",
+          "subtopics": [
+            { "id": "1.4.1", "title": "Mounting Google Drive: drive.mount()" },
+            { "id": "1.4.2", "title": "File access commands: os.listdir(), open()" },
+            { "id": "1.4.3", "title": "Loading datasets from cloud using Pandas: read_csv(), read_json()" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "unitNumber": 2,
+      "officialHeading": "Unit – 2: Deploying Machine Learning Models",
+      "title": "Deploying Machine Learning Models",
+      "umbrellaNumber": "2",
+      "umbrellaTitle": "Model Deployment Concepts",
+      "courseOutcomes": ["CO3"],
+      "requiredFunctions": [
+        "pickle.dump()",
+        "pickle.load()",
+        "joblib.dump()",
+        "joblib.load()",
+        "predict()",
+        "predict_proba()"
+      ],
+      "topicGroups": [
+        {
+          "id": "2.1",
+          "title": "Introduction to Model Deployment",
+          "subtopics": [
+            { "id": "2.1.1", "title": "Need for deployment in real-world applications" },
+            { "id": "2.1.2", "title": "Difference between training and deployment" },
+            { "id": "2.1.3", "title": "Overview of ML deployment workflow" }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Model Serialization Techniques",
+          "subtopics": [
+            { "id": "2.2.1", "title": "Concept of model saving and loading" },
+            { "id": "2.2.2", "title": "Model serialization using Pickle" },
+            { "id": "2.2.3", "title": "Model serialization using Joblib" }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Deploying Models using Python",
+          "subtopics": [
+            { "id": "2.3.1", "title": "Saving trained machine learning models" },
+            { "id": "2.3.2", "title": "Loading models for prediction tasks" },
+            { "id": "2.3.3", "title": "Using deployed models with new datasets" }
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "Practical Commands and Functions",
+          "subtopics": [
+            { "id": "2.4.1", "title": "Pickle Functions: pickle.dump(), pickle.load()" },
+            { "id": "2.4.2", "title": "Joblib Functions: joblib.dump(), joblib.load()" },
+            { "id": "2.4.3", "title": "Scikit-learn prediction: predict(), predict_proba()" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-3",
+      "unitNumber": 3,
+      "officialHeading": "Unit – 3: Integrating ML Models with Cloud Data",
+      "title": "Integrating ML Models with Cloud Data",
+      "umbrellaNumber": "3",
+      "umbrellaTitle": "Working with Cloud-based Datasets",
+      "courseOutcomes": ["CO2", "CO4"],
+      "requiredFunctions": [
+        "read_csv()",
+        "to_csv()",
+        "apply()",
+        "StandardScaler().transform()",
+        "predict()"
+      ],
+      "topicGroups": [
+        {
+          "id": "3.1",
+          "title": "Accessing Large Datasets from Cloud",
+          "subtopics": [
+            { "id": "3.1.1", "title": "Loading datasets from Google Drive or cloud storage" },
+            { "id": "3.1.2", "title": "Working with datasets stored in remote locations" },
+            { "id": "3.1.3", "title": "Managing large datasets in cloud environments" }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Data Processing for Prediction",
+          "subtopics": [
+            { "id": "3.2.1", "title": "Data preprocessing for deployed models" },
+            { "id": "3.2.2", "title": "Feature transformation and scaling" },
+            { "id": "3.2.3", "title": "Preparing new data for predictions" }
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Using Deployed Models with Cloud Data",
+          "subtopics": [
+            { "id": "3.3.1", "title": "Fetching stored models" },
+            { "id": "3.3.2", "title": "Running predictions on large datasets" },
+            { "id": "3.3.3", "title": "Storing prediction results" }
+          ]
+        },
+        {
+          "id": "3.4",
+          "title": "Practical Commands and Functions",
+          "subtopics": [
+            { "id": "3.4.1", "title": "Pandas functions: read_csv(), to_csv(), apply()" },
+            { "id": "3.4.2", "title": "Feature scaling: StandardScaler().transform()" },
+            { "id": "3.4.3", "title": "Prediction functions: predict()" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-4",
+      "unitNumber": 4,
+      "officialHeading": "Unit – 4: Model Access through APIs and Cloud Applications",
+      "title": "Model Access through APIs and Cloud Applications",
+      "umbrellaNumber": "4",
+      "umbrellaTitle": "ML Model Access and Applications",
+      "courseOutcomes": ["CO5"],
+      "requiredFunctions": [
+        "Flask()",
+        "route()",
+        "request",
+        "jsonify()",
+        "requests.get()",
+        "requests.post()",
+        "app.run()"
+      ],
+      "topicGroups": [
+        {
+          "id": "4.1",
+          "title": "Introduction to APIs for Machine Learning",
+          "subtopics": [
+            { "id": "4.1.1", "title": "Concept of APIs in ML systems" },
+            { "id": "4.1.2", "title": "Role of APIs in accessing ML models" },
+            { "id": "4.1.3", "title": "Examples of ML services using APIs" }
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Creating Simple ML APIs",
+          "subtopics": [
+            { "id": "4.2.1", "title": "Introduction to API frameworks" },
+            { "id": "4.2.2", "title": "Using Flask for simple ML APIs" },
+            { "id": "4.2.3", "title": "Handling requests and responses" }
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "Integrating APIs with Cloud Data",
+          "subtopics": [
+            { "id": "4.3.1", "title": "Sending data to ML models through APIs" },
+            { "id": "4.3.2", "title": "Receiving prediction outputs" },
+            { "id": "4.3.3", "title": "Applications of deployed ML services" }
+          ]
+        },
+        {
+          "id": "4.4",
+          "title": "Practical Commands and Functions",
+          "subtopics": [
+            { "id": "4.4.1", "title": "Flask functions: Flask(), route(), request, jsonify()" },
+            { "id": "4.4.2", "title": "Sending requests using Python: requests.get(), requests.post()" },
+            { "id": "4.4.3", "title": "Running applications: app.run()" }
+          ]
+        }
+      ]
+    }
+  ],
+  "suggestedTools": [
+    "Python",
+    "Pandas",
+    "Scikit-learn",
+    "Pickle",
+    "Joblib",
+    "Flask",
+    "Google Colab",
+    "Cloud Storage (Google Drive / AWS S3 / Azure Blob)"
+  ],
+  "referenceBooks": [
+    {
+      "index": 1,
+      "title": "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",
+      "authors": "Aurélien Géron",
+      "publisher": "O'Reilly Media",
+      "isbn": "978-1492032649"
+    },
+    {
+      "index": 2,
+      "title": "Machine Learning with PySpark",
+      "authors": "Tomasz Drabas and Denny Lee",
+      "publisher": "O'Reilly Media",
+      "isbn": "978-1491972953"
+    },
+    {
+      "index": 3,
+      "title": "Learning Spark: Lightning-Fast Big Data Analysis",
+      "authors": "Holden Karau, Andy Konwinski, Patrick Wendell and Matei Zaharia",
+      "publisher": "O'Reilly Media",
+      "isbn": "978-1449358624"
+    },
+    {
+      "index": 4,
+      "title": "Deep Learning with Python",
+      "authors": "François Chollet",
+      "publisher": "Manning Publications",
+      "isbn": "978-1617296864"
+    },
+    {
+      "index": 5,
+      "title": "Python for Data Analysis",
+      "authors": "Wes McKinney",
+      "publisher": "O'Reilly Media",
+      "isbn": "978-1491957660"
+    },
+    {
+      "index": 6,
+      "title": "Practical MLOps: Operationalizing Machine Learning Models",
+      "authors": "Noah Gift and Alfredo Deza",
+      "publisher": "O'Reilly Media",
+      "isbn": "978-1098103019"
+    },
+    {
+      "index": 7,
+      "title": "Designing Data-Intensive Applications",
+      "authors": "Martin Kleppmann",
+      "publisher": "O'Reilly Media",
+      "isbn": "978-1449373320"
+    },
+    {
+      "index": 8,
+      "title": "Cloud Computing: Concepts, Technology and Architecture",
+      "authors": "Thomas Erl, Ricardo Puttini and Zaigham Mahmood",
+      "publisher": "Pearson Education",
+      "isbn": "978-0133387520"
+    },
+    {
+      "index": 9,
+      "title": "Building Machine Learning Powered Applications",
+      "authors": "Emmanuel Ameisen",
+      "publisher": "O'Reilly Media",
+      "isbn": "978-1492045113"
+    },
+    {
+      "index": 10,
+      "title": "Data Science on the Google Cloud Platform",
+      "authors": "Valliappa Lakshmanan",
+      "publisher": "O'Reilly Media",
+      "isbn": "978-1491974568"
+    }
+  ],
+  "teachingMethodology": [
+    "Class Work",
+    "Discussion",
+    "Experimental work",
+    "Self-Study",
+    "Seminars and/or Assignments"
+  ],
+  "evaluationMethod": {
+    "internalAssessment": {
+      "components": ["Continuous evaluation", "Assignment", "Attendance"],
+      "weightage": "50% weightage for Practical and Theory exams"
+    },
+    "externalAssessment": {
+      "components": ["Theory exam", "Practical exam"],
+      "weightage": "50% weightage for Practical and Theory exams"
+    }
+  }
+}

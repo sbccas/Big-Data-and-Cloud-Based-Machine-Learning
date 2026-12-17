@@ -1,0 +1,242 @@
+{
+  "unit": 4,
+  "unitTitle": "Model Access through APIs and Cloud Applications",
+  "disclaimer": "Supplementary project-authored practical exercises aligned with official Unit 4 syllabus subtopics.",
+  "practicals": [
+    {
+      "id": "P31",
+      "unit": 4,
+      "number": 31,
+      "title": "Creating a Basic Flask Application",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-4/p31_basic_flask_application.py",
+      "subtopics": [
+        "4.2.1",
+        "4.2.2",
+        "4.4.1",
+        "4.4.3"
+      ],
+      "functionsUsed": [
+        "Flask()",
+        "route()",
+        "jsonify()",
+        "app.run()"
+      ],
+      "executionMode": "local",
+      "objective": "Create a minimal Flask application verified safely via test_client() with guarded --serve app.run().",
+      "expectedOutputSummary": "GET / returns HTTP 200 JSON with service status ready.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "1d70a2013c3a017ecda83a70b84789d7bc9d2ba246b1357623d2e0d509297fc3"
+    },
+    {
+      "id": "P32",
+      "unit": 4,
+      "number": 32,
+      "title": "Flask Routing and GET Requests",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-4/p32_flask_routing_get_requests.py",
+      "subtopics": [
+        "4.2.2",
+        "4.2.3",
+        "4.4.1"
+      ],
+      "functionsUsed": [
+        "Flask()",
+        "route()",
+        "request",
+        "jsonify()"
+      ],
+      "executionMode": "local",
+      "objective": "Register multiple GET routes, dynamic path converters, and URL query arguments.",
+      "expectedOutputSummary": "Handles /health (200), /species/setosa (200), /species/unknown (404), and /units?unit=4.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "099536d2323470526a2c1d0e1eeb26110b52e7b36a1f6f68d66a015172d9feae"
+    },
+    {
+      "id": "P33",
+      "unit": 4,
+      "number": 33,
+      "title": "Returning JSON Responses",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-4/p33_returning_json_responses.py",
+      "subtopics": [
+        "4.2.3",
+        "4.4.1"
+      ],
+      "functionsUsed": [
+        "jsonify()"
+      ],
+      "executionMode": "local",
+      "objective": "Convert NumPy scalar/array inference values cleanly to Python floats/strings inside jsonify().",
+      "expectedOutputSummary": "Returns valid application/json response without NumPy serialization TypeError.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "38747310d9fd987b3d7d8d85b3ce8ac527c883c3c61e8bb7377a94779a7ab347"
+    },
+    {
+      "id": "P34",
+      "unit": 4,
+      "number": 34,
+      "title": "Handling POST Requests and JSON Input",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-4/p34_post_requests_json_input.py",
+      "subtopics": [
+        "4.2.3",
+        "4.4.1"
+      ],
+      "functionsUsed": [
+        "route()",
+        "request",
+        "jsonify()"
+      ],
+      "executionMode": "local",
+      "objective": "Verify Content-Type application/json via request.is_json and extract payloads using request.get_json(silent=True).",
+      "expectedOutputSummary": "Valid JSON returns HTTP 200; plain text returns HTTP 415 Unsupported Media Type.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "13d0bfd0cd57a9f98c99d13274cdb1c7ae771872e5356d80337f8010473654af"
+    },
+    {
+      "id": "P35",
+      "unit": 4,
+      "number": 35,
+      "title": "Input Validation and API Error Handling",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-4/p35_input_validation_api_errors.py",
+      "subtopics": [
+        "4.2.3",
+        "4.4.1"
+      ],
+      "functionsUsed": [
+        "request",
+        "jsonify()"
+      ],
+      "executionMode": "local",
+      "objective": "Reject missing keys (400), booleans masquerading as numbers (400), out-of-range measurements (422), and oversized bodies (413).",
+      "expectedOutputSummary": "Demonstrates clean structured error codes without exposing Python tracebacks.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "094852f985005bc9810347051468f8203fa17c7997eb82b6026257fb7c4088de"
+    },
+    {
+      "id": "P36",
+      "unit": 4,
+      "number": 36,
+      "title": "Loading a Trained Model Inside Flask",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-4/p36_load_trained_model_flask.py",
+      "subtopics": [
+        "4.2.2",
+        "4.4.1"
+      ],
+      "functionsUsed": [
+        "Flask()",
+        "joblib.load()",
+        "route()",
+        "jsonify()"
+      ],
+      "executionMode": "local",
+      "objective": "Load a trusted locally generated Pipeline once during Flask initialization and report 503 vs 200 on /health.",
+      "expectedOutputSummary": "Returns 503 Service Unavailable without model and 200 OK once trusted artifact is loaded.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "29ca6d22e7a1f70a9d8ef418782794fa738b66821952d3d3430afa2fd0d31979"
+    },
+    {
+      "id": "P37",
+      "unit": 4,
+      "number": 37,
+      "title": "Creating a Single Prediction API",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-4/p37_single_prediction_api.py",
+      "subtopics": [
+        "4.2.2",
+        "4.2.3",
+        "4.4.1"
+      ],
+      "functionsUsed": [
+        "Flask()",
+        "route()",
+        "request",
+        "jsonify()",
+        "predict()",
+        "predict_proba()"
+      ],
+      "executionMode": "local",
+      "objective": "Implement POST /predict accepting named Iris features and returning predicted class + probabilities.",
+      "expectedOutputSummary": "POST /predict on Iris [5.1, 3.5, 1.4, 0.2] returns HTTP 200 'setosa'.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "e7d0e63959545887bdea87e0f75e1702bc354249759938ac9b229192f34f9e9b"
+    },
+    {
+      "id": "P38",
+      "unit": 4,
+      "number": 38,
+      "title": "Consuming an API Using Python Requests",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-4/p38_consume_api_requests.py",
+      "subtopics": [
+        "4.3.1",
+        "4.3.2",
+        "4.4.2"
+      ],
+      "functionsUsed": [
+        "requests.get()",
+        "requests.post()"
+      ],
+      "executionMode": "local",
+      "objective": "Send live localhost HTTP GET /health and POST /predict requests with timeout=5.0 and raise_for_status().",
+      "expectedOutputSummary": "Receives real TCP HTTP 200 responses from ephemeral localhost server and shuts down cleanly.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "700b3b8d435586eeff1219400a4650ab0b99cf65b3973894101301eaa1e07cd7"
+    },
+    {
+      "id": "P39",
+      "unit": 4,
+      "number": 39,
+      "title": "Creating a Batch Prediction API",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-4/p39_batch_prediction_api.py",
+      "subtopics": [
+        "4.2.3",
+        "4.3.1",
+        "4.3.2",
+        "4.4.1"
+      ],
+      "functionsUsed": [
+        "route()",
+        "request",
+        "jsonify()",
+        "predict()",
+        "predict_proba()"
+      ],
+      "executionMode": "local",
+      "objective": "Accept bounded collections of records (max 100) via POST /predict-batch preserving input ordering.",
+      "expectedOutputSummary": "Returns 200 OK with ordered predictions for 3 records and rejects 101-record payloads with 422.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "c1efefd6bad6c9e7fd8f06bb15d606109b246b1d9d0b91538dc2a55c8f016adf"
+    },
+    {
+      "id": "P40",
+      "unit": 4,
+      "number": 40,
+      "title": "End-to-End API Client and CSV Results",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-4/p40_end_to_end_api_client_csv.py",
+      "subtopics": [
+        "4.3.1",
+        "4.3.2",
+        "4.3.3",
+        "4.4.2",
+        "4.4.3"
+      ],
+      "functionsUsed": [
+        "requests.get()",
+        "requests.post()",
+        "pandas.read_csv()",
+        "DataFrame.to_csv()"
+      ],
+      "executionMode": "local",
+      "objective": "Read local/cloud CSV records, check /health, submit bounded POST /predict-batch calls over localhost HTTP, and export CSV results.",
+      "expectedOutputSummary": "Scores 30 records via live localhost Flask API and saves verified prediction CSV cleanly.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "310b76a2959f38534a46296f60adb457bec126fc99e6adc07dc026f947e04b1f"
+    }
+  ]
+}

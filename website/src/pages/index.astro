@@ -1,0 +1,266 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/paths";
+import {
+  isCategoryItemVisible,
+  isProductionMode,
+  loadAllPracticals,
+  loadNotebooks,
+  loadSyllabus,
+  loadUnitQuiz,
+} from "../lib/contentLoader";
+import { LAB_CATALOG } from "../data/labs";
+
+const prod = isProductionMode();
+const syllabus = loadSyllabus();
+const visibleLessons = await getCollection(
+  "lessons",
+  ({ data }) =>
+    !prod || (data.facultyApproved && data.status === "faculty_approved"),
+);
+const activeLabs = LAB_CATALOG.filter(
+  (l) => l.status === "implemented" && isCategoryItemVisible("labs", l.id),
+);
+const unit3And4Labs = activeLabs.filter((l) => l.unit >= 3);
+const practicalCount = loadAllPracticals().length;
+const notebookCount = loadNotebooks().length;
+const totalMcqs =
+  (loadUnitQuiz(1)?.questions.length ?? 0) +
+  (loadUnitQuiz(2)?.questions.length ?? 0) +
+  (loadUnitQuiz(3)?.questions.length ?? 0) +
+  (loadUnitQuiz(4)?.questions.length ?? 0);
+---
+
+<BaseLayout title="Home">
+  <!-- Hero Section -->
+  <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm sm:p-8">
+    <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+      <span class="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[var(--accent-primary)]">
+        Subject {syllabus.course.code} · {syllabus.course.semester} Semester
+      </span>
+      <span class="rounded-full border border-[var(--border-subtle)] px-3 py-1 text-[var(--text-secondary)]">
+        {syllabus.course.credits} Credits · NCrF Level{" "}
+        {syllabus.course.ncrfCreditLevel}
+      </span>
+      <span class="rounded-full border border-[var(--border-subtle)] px-3 py-1 text-[var(--text-secondary)]">
+        AY {syllabus.course.academicYear}
+      </span>
+    </div>
+
+    <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+      {syllabus.course.title}
+    </h1>
+    <p class="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+      Interactive academic textbook, laboratory simulator, and practical coding
+      hub for <strong>{syllabus.course.programmeShort}</strong> at{" "}
+      <strong>{syllabus.course.institution}</strong> (
+      {syllabus.course.university}). Building directly on Semester V (Subject
+      505), this platform guides students from cloud storage and Google Colab to
+      serialized ML models and Flask APIs.
+    </p>
+
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a
+        href={withBase("getting-started/")}
+        class="rounded-xl bg-slate-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-slate-900 dark:bg-slate-700"
+      >
+        Getting Started
+      </a>
+      <a
+        href={withBase("units/unit-1/")}
+        class="rounded-xl bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-sky-800"
+      >
+        Unit 1: Cloud
+      </a>
+      <a
+        href={withBase("units/unit-2/")}
+        class="rounded-xl bg-teal-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-900"
+      >
+        Unit 2: Deployment
+      </a>
+      <a
+        href={withBase("units/unit-3/")}
+        class="rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800"
+      >
+        Unit 3: Cloud Data ML
+      </a>
+      <a
+        href={withBase("units/unit-4/")}
+        class="rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-800"
+      >
+        Unit 4: Flask APIs
+      </a>
+      <a
+        href={withBase("labs/")}
+        class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:opacity-90"
+      >
+        Interactive Labs (L01–L12)
+      </a>
+      <a
+        href={withBase("projects/capstone/")}
+        class="rounded-xl border border-[var(--border-subtle)] px-4 py-2.5 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]"
+      >
+        Flagship Capstone
+      </a>
+      <a
+        href={withBase("exam-preparation/")}
+        class="rounded-xl border border-[var(--border-subtle)] px-4 py-2.5 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]"
+      >
+        Exam Prep Centre
+      </a>
+      <a
+        href={withBase("ebooks/")}
+        class="rounded-xl border border-[var(--border-subtle)] px-4 py-2.5 text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-surface-muted)]"
+      >
+        Student eBook (PDF)
+      </a>
+    </div>
+  </section>
+
+  <!-- Live Derived Inventory Summary -->
+  <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+      <p class="text-xs text-[var(--text-muted)]">
+        Canonical Lessons Implemented
+      </p>
+      <p class="mt-1 text-lg font-bold text-[var(--text-primary)]">
+        {visibleLessons.length} / 16 Lessons ({visibleLessons.length * 3}/48
+        Subtopics)
+      </p>
+    </div>
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+      <p class="text-xs text-[var(--text-muted)]">Interactive Labs Active</p>
+      <p class="mt-1 text-lg font-bold text-[var(--text-primary)]">
+        {activeLabs.length} / 12 Labs (L01–L12)
+      </p>
+    </div>
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+      <p class="text-xs text-[var(--text-muted)]">Practicals &amp; Notebooks</p>
+      <p class="mt-1 text-lg font-bold text-[var(--text-primary)]">
+        {practicalCount} Practicals · {notebookCount} Notebooks
+      </p>
+    </div>
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+      <p class="text-xs text-[var(--text-muted)]">Self-Assessment Bank</p>
+      <p class="mt-1 text-lg font-bold text-[var(--text-primary)]">
+        {totalMcqs} Original MCQs
+      </p>
+    </div>
+  </section>
+
+  <!-- Learning Journey Pipeline -->
+  <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+    <h2 class="text-base font-bold text-[var(--text-primary)]">
+      Course Learning Pipeline (Units 1 → 4)
+    </h2>
+    <div class="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+      {[
+        {
+          step: "Unit 1 · Foundations",
+          label: "Cloud Platforms, Object Storage & Google Colab",
+          status: "Ready for Review (Pending Faculty Approval)",
+          active: true,
+        },
+        {
+          step: "Unit 2 · Serialization",
+          label: "Model Deployment, Pickle & Joblib Serialization",
+          status: "Ready for Review (Pending Faculty Approval)",
+          active: true,
+        },
+        {
+          step: "Unit 3 · Cloud Data ML",
+          label: "Cloud Dataset Integration, Scaling & Batch Inference",
+          status: "Ready for Review (Pending Faculty Approval)",
+          active: true,
+        },
+        {
+          step: "Unit 4 · APIs & Capstone",
+          label: "Flask ML REST APIs, Requests & Capstone Service",
+          status: "Ready for Review (Pending Faculty Approval)",
+          active: true,
+        },
+      ].map((stage) => (
+        <div
+          class={`rounded-xl border p-3.5 ${
+            stage.active
+              ? "border-[var(--accent-primary)] bg-[var(--accent-soft)]/30"
+              : "border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]/50"
+          }`}
+        >
+          <p class="text-xs font-bold text-[var(--accent-primary)]">
+            {stage.step}
+          </p>
+          <p class="mt-1 text-sm font-semibold text-[var(--text-primary)]">
+            {stage.label}
+          </p>
+          <p class="mt-2 text-[11px] font-medium text-[var(--text-muted)]">
+            Status: {stage.status}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Unit 3 & 4 Interactive Labs Highlight -->
+  <section class="space-y-3">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-bold text-[var(--text-primary)]">
+        Units 3 &amp; 4 Interactive Laboratories (Batch C: L07–L12)
+      </h2>
+      <a
+        href={withBase("labs/")}
+        class="text-xs font-semibold text-[var(--accent-primary)] hover:underline"
+      >
+        View All 12 Labs →
+      </a>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-3">
+      {unit3And4Labs.map((lab) => (
+        <a
+          href={withBase(lab.href)}
+          class="group rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 transition hover:border-[var(--accent-primary)]"
+        >
+          <span class="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent-primary)]">
+            {lab.id}
+          </span>
+          <h3 class="mt-2 text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
+            {lab.title}
+          </h3>
+          <p class="mt-1 text-xs text-[var(--text-secondary)]">
+            {lab.subtitle}
+          </p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Official Metadata Cards -->
+  <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+      <p class="text-xs text-[var(--text-muted)]">Theory Code</p>
+      <p class="mt-1 font-mono text-sm font-bold text-[var(--text-primary)]">
+        {syllabus.course.theorySubjectCode}
+      </p>
+    </div>
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+      <p class="text-xs text-[var(--text-muted)]">Practical Code</p>
+      <p class="mt-1 font-mono text-sm font-bold text-[var(--text-primary)]">
+        {syllabus.course.practicalSubjectCode}
+      </p>
+    </div>
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+      <p class="text-xs text-[var(--text-muted)]">Official Syllabus Scope</p>
+      <p class="mt-1 text-sm font-bold text-[var(--text-primary)]">
+        4 Units · 16 Groups · 48 Subtopics
+      </p>
+    </div>
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+      <p class="text-xs text-[var(--text-muted)]">Project Owner</p>
+      <p class="mt-1 text-sm font-bold text-[var(--text-primary)]">
+        Asst. Prof. Hitesh P. Patel
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "title": "Big Data and Cloud-Based Machine Learning — Comprehensive Student Study Guide",
+  "subtitle": "T.Y. B.Sc. Data Science and Analytics — Semester VI — Subject 603",
+  "university": "Veer Narmad South Gujarat University, Surat",
+  "institution": "Sutex Bank College of Computer Applications & Science, Amroli SFI Colleges, Surat",
+  "academicYear": "2026–2027",
+  "theoryCode": "2611001306022001",
+  "practicalCode": "2611001306022002",
+  "facultyAuthor": "Asst. Prof. Hitesh P. Patel",
+  "reviewWatermark": "ACADEMIC REVIEW COPY — NOT YET APPROVED FOR PUBLICATION",
+  "approvedWatermark": "FACULTY APPROVED EDITION — SUBJECT 603",
+  "artifacts": [
+    {
+      "id": "student-ebook-full",
+      "title": "Subject 603 Comprehensive Student Study Guide (Complete Course)",
+      "fileName": "CloudML_Lab_Subject_603_Student_eBook.pdf",
+      "scope": "full_course",
+      "units": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "includesPracticalsOverview": true,
+      "includesRevisionAndGlossary": true,
+      "inheritsApprovalFrom": {
+        "lessons": [
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.4",
+          "2.1",
+          "2.2",
+          "2.3",
+          "2.4",
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.4",
+          "4.1",
+          "4.2",
+          "4.3",
+          "4.4"
+        ],
+        "practicalsUnits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notebooksRequired": true,
+        "labsRequired": true,
+        "revisionIds": [
+          "unit-1-revision",
+          "unit-2-revision",
+          "unit-3-revision",
+          "unit-4-revision"
+        ],
+        "miniProjects": [
+          "MP01",
+          "MP02",
+          "MP03"
+        ],
+        "capstoneRequired": true
+      }
+    },
+    {
+      "id": "student-ebook-unit-1",
+      "title": "Unit 1 Study Guide — Cloud Platforms and Big Data Storage",
+      "fileName": "CloudML_Lab_Unit_1_Study_Guide.pdf",
+      "scope": "unit",
+      "units": [
+        1
+      ],
+      "includesPracticalsOverview": true,
+      "includesRevisionAndGlossary": true,
+      "inheritsApprovalFrom": {
+        "lessons": [
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.4"
+        ],
+        "practicalsUnits": [
+          1
+        ],
+        "notebooksRequired": true,
+        "labsRequired": false,
+        "revisionIds": [
+          "unit-1-revision"
+        ],
+        "miniProjects": [],
+        "capstoneRequired": false
+      }
+    },
+    {
+      "id": "student-ebook-unit-2",
+      "title": "Unit 2 Study Guide — Deploying Machine Learning Models",
+      "fileName": "CloudML_Lab_Unit_2_Study_Guide.pdf",
+      "scope": "unit",
+      "units": [
+        2
+      ],
+      "includesPracticalsOverview": true,
+      "includesRevisionAndGlossary": true,
+      "inheritsApprovalFrom": {
+        "lessons": [
+          "2.1",
+          "2.2",
+          "2.3",
+          "2.4"
+        ],
+        "practicalsUnits": [
+          2
+        ],
+        "notebooksRequired": true,
+        "labsRequired": false,
+        "revisionIds": [
+          "unit-2-revision"
+        ],
+        "miniProjects": [
+          "MP01"
+        ],
+        "capstoneRequired": false
+      }
+    },
+    {
+      "id": "student-ebook-unit-3",
+      "title": "Unit 3 Study Guide — Integrating ML Models with Cloud Data",
+      "fileName": "CloudML_Lab_Unit_3_Study_Guide.pdf",
+      "scope": "unit",
+      "units": [
+        3
+      ],
+      "includesPracticalsOverview": true,
+      "includesRevisionAndGlossary": true,
+      "inheritsApprovalFrom": {
+        "lessons": [
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.4"
+        ],
+        "practicalsUnits": [
+          3
+        ],
+        "notebooksRequired": true,
+        "labsRequired": false,
+        "revisionIds": [
+          "unit-3-revision"
+        ],
+        "miniProjects": [
+          "MP02"
+        ],
+        "capstoneRequired": false
+      }
+    },
+    {
+      "id": "student-ebook-unit-4",
+      "title": "Unit 4 Study Guide — Model Access through APIs and Cloud Applications",
+      "fileName": "CloudML_Lab_Unit_4_Study_Guide.pdf",
+      "scope": "unit",
+      "units": [
+        4
+      ],
+      "includesPracticalsOverview": true,
+      "includesRevisionAndGlossary": true,
+      "inheritsApprovalFrom": {
+        "lessons": [
+          "4.1",
+          "4.2",
+          "4.3",
+          "4.4"
+        ],
+        "practicalsUnits": [
+          4
+        ],
+        "notebooksRequired": true,
+        "labsRequired": false,
+        "revisionIds": [
+          "unit-4-revision"
+        ],
+        "miniProjects": [
+          "MP03"
+        ],
+        "capstoneRequired": true
+      }
+    },
+    {
+      "id": "student-practical-workbook",
+      "title": "CloudML Lab Practical, Notebook & Capstone Reference Workbook",
+      "fileName": "CloudML_Lab_Practical_and_Lab_Workbook.pdf",
+      "scope": "practical_workbook",
+      "units": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "includesPracticalsOverview": true,
+      "includesRevisionAndGlossary": false,
+      "inheritsApprovalFrom": {
+        "lessons": [],
+        "practicalsUnits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "notebooksRequired": true,
+        "labsRequired": true,
+        "revisionIds": [],
+        "miniProjects": [
+          "MP01",
+          "MP02",
+          "MP03"
+        ],
+        "capstoneRequired": true
+      }
+    }
+  ]
+}

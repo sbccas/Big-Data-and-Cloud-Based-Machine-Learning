@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { L09CloudPredictionPipeline } from "../../components/labs/L09CloudPredictionPipeline";
+import {
+  isCategoryItemVisible,
+  loadIrisFixture,
+} from "../../lib/contentLoader";
+
+const visible = isCategoryItemVisible("labs", "L09");
+const fixture = visible ? loadIrisFixture() : null;
+---
+
+<BaseLayout
+  title="L09 — Cloud Prediction Pipeline"
+  breadcrumbs={[
+    { label: "Interactive Labs", href: "labs/" },
+    { label: "L09 Cloud Prediction Pipeline" },
+  ]}
+>
+  {visible && fixture ? (
+    <L09CloudPredictionPipeline client:load fixture={fixture} />
+  ) : (
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-sm text-[var(--text-muted)]">
+      Interactive Lab L09 is awaiting faculty approval for production
+      publication.
+    </div>
+  )}
+</BaseLayout>

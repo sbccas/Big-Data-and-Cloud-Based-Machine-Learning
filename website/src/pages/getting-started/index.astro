@@ -1,0 +1,137 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { withBase } from "../../lib/paths";
+---
+
+<BaseLayout
+  title="Getting Started — Student Onboarding Guide"
+  breadcrumbs={[{ label: "Getting Started" }]}
+>
+  <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-3">
+    <h1 class="text-2xl font-bold text-[var(--text-primary)]">
+      Getting Started with CloudML Learning Lab (Subject 603)
+    </h1>
+    <p class="text-sm text-[var(--text-secondary)]">
+      Welcome to <strong>Big Data and Cloud-Based Machine Learning</strong>{" "}
+      (T.Y. B.Sc. Data Science &amp; Analytics, Semester VI). Building on
+      Semester V (Subject 505), this guide walks you through how to study
+      theory, run laboratories, execute standalone Python code, prepare for
+      examinations, and track browser-local progress.
+    </p>
+  </section>
+
+  <!-- Clear Execution & Simulation Boundaries -->
+  <section
+    role="note"
+    class="rounded-xl border border-[var(--warn-border)]/60 bg-[var(--warn-bg)] p-5 text-xs text-[var(--warn-text)] space-y-1.5"
+  >
+    <h2 class="text-sm font-bold">
+      Important Platform Boundaries &amp; Execution Truthfulness
+    </h2>
+    <ul class="list-disc pl-5 space-y-1">
+      <li>
+        <strong>Static Host vs. Flask APIs:</strong> Static websites (and GitHub
+        Pages) serve HTML/CSS/JS only and{" "}
+        <strong>never execute live Python or Flask `app.run()`</strong>. Run
+        Mini Project 3 and the Capstone Flask server separately inside your own
+        local Python terminal.
+      </li>
+      <li>
+        <strong>Interactive Browser Laboratories:</strong> Labs <code>L06</code>
+        , <code>L08</code>, <code>L09</code>, <code>L11</code>, and{" "}
+        <code>L12</code> evaluate real Scikit-learn Logistic Regression weights
+        in TypeScript, while surrounding cloud buckets, Colab mounts, and Flask
+        network steps are safe educational simulations—not live remote cloud
+        deployments.
+      </li>
+      <li>
+        <strong>Google Colab OAuth &amp; Offline Alternatives:</strong> Calling{" "}
+        <code>drive.mount('/content/drive')</code> in Google Colab requires your
+        own Google account authorization. Every practical and notebook includes
+        offline local dataset fallbacks so you can run 100% of exercises cleanly
+        without cloud credentials.
+      </li>
+      <li>
+        <strong>Browser-Local Self-Study Tracking:</strong> My Learning and
+        CloudML Developer Passport store data exclusively in your browser&apos;s{" "}
+        <code>localStorage</code>. Clearing browser data removes local progress;
+        use JSON Export/Import to move progress between devices.
+      </li>
+    </ul>
+  </section>
+
+  <!-- 5-Step Workflow -->
+  <section class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {[
+      {
+        step: "1. Follow the Unit Roadmap",
+        body: "Progress sequentially from Unit 1 (Cloud & Colab) -> Unit 2 (Pickle/Joblib) -> Unit 3 (StandardScaler & Batch ML) -> Unit 4 (Flask REST APIs). Mark each lesson complete after reading examples, diagrams, and exam points.",
+        href: "units/",
+        cta: "Open Units & Syllabus ->",
+      },
+      {
+        step: "2. Practice in 12 Interactive Labs",
+        body: "Use StepPlayer controls (Play/Pause, Speed, Reset, and Predict-Next Challenges) to trace chunking, scaling parity, serialization, HTTP status codes, and capstone inference.",
+        href: "labs/",
+        cta: "Launch Labs L01–L12 ->",
+      },
+      {
+        step: "3. Execute Python Practicals & Notebooks",
+        body: "Download individual scripts or full self-contained ZIP packages (each bundles README.md, requirements.txt, and local sample CSV/JSON datasets) and run them cleanly in Python 3.10+ or Google Colab.",
+        href: "practicals/",
+        cta: "Download Practicals & ZIPs ->",
+      },
+      {
+        step: "4. Build Mini Projects & Capstone",
+        body: "Progress from CLI Iris prediction (MP01) -> Chunked batch CSV scoring (MP02) -> Flask REST API (MP03) -> End-to-End Cloud-Based ML Prediction Service Capstone.",
+        href: "projects/capstone/",
+        cta: "Open Flagship Capstone ->",
+      },
+      {
+        step: "5. Prepare with Exam Centre & eBook",
+        body: "Practice mixed-unit quizzes (20/40/60/all shuffled questions), drill 3 supplementary mock theory exams, revise oral viva cards, or download the printable A4 Student Study Guide PDF.",
+        href: "exam-preparation/",
+        cta: "Open Exam Prep Centre ->",
+      },
+      {
+        step: "6. Track & Print Self-Study Report",
+        body: "Monitor unit completion, quiz analytics, weak topics needing revision, Developer Passport achievements, and export a printable self-study summary.",
+        href: "my-learning/",
+        cta: "Open My Learning ->",
+      },
+    ].map((card) => (
+      <article class="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+        <div>
+          <h2 class="text-base font-bold text-[var(--text-primary)]">
+            {card.step}
+          </h2>
+          <p class="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+            {card.body}
+          </p>
+        </div>
+        <a
+          href={withBase(card.href)}
+          class="mt-4 text-xs font-semibold text-[var(--accent-primary)] hover:underline"
+        >
+          {card.cta}
+        </a>
+      </article>
+    ))}
+  </section>
+
+  <!-- Prerequisites & Python Environment -->
+  <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3">
+    <h2 class="text-lg font-bold text-[var(--text-primary)]">
+      Recommended Python &amp; Prerequisite Setup
+    </h2>
+    <p class="text-xs text-[var(--text-secondary)]">
+      Required core knowledge from Semester V (Subject 505): Python
+      fundamentals, file I/O, Pandas DataFrames, basic NumPy arrays, train/test
+      splitting, and introductory classification concepts.
+    </p>
+    <pre class="rounded-lg bg-slate-900 p-4 text-xs text-slate-100 overflow-x-auto"><code>python -m venv .venv
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1  |  Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+# Libraries: scikit-learn, pandas, numpy, joblib, flask, requests</code></pre>
+  </section>
+</BaseLayout>

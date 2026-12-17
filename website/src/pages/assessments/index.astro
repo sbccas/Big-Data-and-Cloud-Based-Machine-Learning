@@ -1,0 +1,143 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { QuizEngine } from "../../components/quiz/QuizEngine";
+import {
+  isCategoryItemVisible,
+  loadUnitQuiz,
+  readRepoTextFile,
+} from "../../lib/contentLoader";
+import { withBase } from "../../lib/paths";
+
+const units = [4, 3, 2, 1].map((unit) => {
+  const quiz = loadUnitQuiz(unit);
+  const showQb = isCategoryItemVisible(
+    "questionBanks",
+    `unit-${unit}-question-bank`,
+  );
+  const showAssign = isCategoryItemVisible(
+    "assignments",
+    `unit-${unit}-assignment`,
+  );
+  return {
+    unit,
+    quiz,
+    showQb,
+    showAssign,
+    qbMd: showQb
+      ? readRepoTextFile(
+          `5_QuestionBank/Unit-${unit}_Question_Bank_and_Viva.md`,
+        )
+      : "",
+    assignMd: showAssign
+      ? readRepoTextFile(`4_Assignments/Unit-${unit}_Assignment.md`)
+      : "",
+  };
+});
+
+const totalMcqs = units.reduce(
+  (acc, item) => acc + (item.quiz?.questions.length ?? 0),
+  0,
+);
+---
+
+<BaseLayout
+  title="Assessments, Quizzes & Question Banks"
+  breadcrumbs={[{ label: "Assessments" }]}
+>
+  <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+    <h1 class="text-2xl font-bold text-[var(--text-primary)]">
+      Units 1–4 Assessments, Quizzes &amp; Question Banks
+    </h1>
+    <p class="mt-2 text-sm text-[var(--text-secondary)]">
+      Supplementary self-study quizzes ({totalMcqs} original MCQs total across
+      Units 1–4), theory/practical question banks, viva guides, and unit
+      assignments. Official evaluation follows the VNSGU 50% Internal / 50%
+      External weightage described in <code>1_Syllabus/SYLLABUS.md</code>.
+    </p>
+  </section>
+
+  {units.map((u) => (
+    <section class="space-y-4">
+      {u.quiz ? (
+        <div class="space-y-3">
+          <h2 class="text-lg font-bold text-[var(--text-primary)]">
+            Unit {u.unit} Interactive Quiz
+          </h2>
+          <QuizEngine
+            client:load
+            quizId={u.quiz.id}
+            title={u.quiz.title}
+            questions={u.quiz.questions}
+          />
+        </div>
+      ) : (
+        <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-sm text-[var(--text-muted)]">
+          Unit {u.unit} interactive quiz is awaiting faculty approval for
+          production publication.
+        </div>
+      )}
+
+      {(u.showQb || u.showAssign) && (
+        <div class="grid gap-4 md:grid-cols-2">
+          {u.showQb && (
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-[var(--text-primary)]">
+                  Unit {u.unit} Question Bank &amp; Viva
+                </h3>
+                <a
+                  href={withBase(
+                    `resources/assessments/Unit-${u.unit}_Question_Bank_and_Viva.md`,
+                  )}
+                  download={`Unit-${u.unit}_Question_Bank_and_Viva.md`}
+                  class="rounded-lg border border-[var(--accent-primary)] px-3 py-1 text-xs font-semibold text-[var(--accent-primary)]"
+                >
+                  Download .md
+                </a>
+              </div>
+              <details class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]/50 p-3">
+                <summary class="cursor-pointer text-xs font-semibold text-[var(--accent-primary)]">
+                  Preview Unit {u.unit} Question Bank
+                </summary>
+                <pre
+                  tabindex="0"
+                  aria-label={`Unit ${u.unit} Question Bank and Viva markdown`}
+                  class="mt-3 max-h-96 overflow-auto whitespace-pre-wrap rounded-lg bg-[var(--bg-surface-muted)] p-3 text-xs text-[var(--text-secondary)]"
+                >{u.qbMd}</pre>
+              </details>
+            </div>
+          )}
+
+          {u.showAssign && (
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-[var(--text-primary)]">
+                  Unit {u.unit} Student Assignment
+                </h3>
+                <a
+                  href={withBase(
+                    `resources/assessments/Unit-${u.unit}_Assignment.md`,
+                  )}
+                  download={`Unit-${u.unit}_Assignment.md`}
+                  class="rounded-lg border border-[var(--accent-primary)] px-3 py-1 text-xs font-semibold text-[var(--accent-primary)]"
+                >
+                  Download .md
+                </a>
+              </div>
+              <details class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]/50 p-3">
+                <summary class="cursor-pointer text-xs font-semibold text-[var(--accent-primary)]">
+                  Preview Unit {u.unit} Assignment
+                </summary>
+                <pre
+                  tabindex="0"
+                  aria-label={`Unit ${u.unit} Student Assignment markdown`}
+                  class="mt-3 max-h-96 overflow-auto whitespace-pre-wrap rounded-lg bg-[var(--bg-surface-muted)] p-3 text-xs text-[var(--text-secondary)]"
+                >{u.assignMd}</pre>
+              </details>
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  ))}
+</BaseLayout>

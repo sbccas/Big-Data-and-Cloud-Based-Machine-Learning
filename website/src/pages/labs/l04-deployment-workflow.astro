@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { L04DeploymentWorkflowVisualizer } from "../../components/labs/L04DeploymentWorkflowVisualizer";
+import { isCategoryItemVisible } from "../../lib/contentLoader";
+
+const visible = isCategoryItemVisible("labs", "L04");
+---
+
+<BaseLayout
+  title="L04 — ML Deployment Workflow Visualizer"
+  breadcrumbs={[
+    { label: "Interactive Labs", href: "labs/" },
+    { label: "L04 ML Deployment Workflow" },
+  ]}
+>
+  {visible ? (
+    <L04DeploymentWorkflowVisualizer client:load />
+  ) : (
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-sm text-[var(--text-muted)]">
+      Interactive Lab L04 is awaiting faculty approval for production
+      publication.
+    </div>
+  )}
+</BaseLayout>

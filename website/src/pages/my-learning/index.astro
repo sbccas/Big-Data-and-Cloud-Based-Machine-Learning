@@ -1,0 +1,111 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { MyLearningDashboard } from "../../components/learning/MyLearningDashboard";
+import { LAB_CATALOG } from "../../data/labs";
+import {
+  isCategoryItemVisible,
+  isProductionMode,
+  loadAllPracticals,
+  loadNotebooks,
+} from "../../lib/contentLoader";
+
+const prod = isProductionMode();
+const lessons = (
+  await getCollection(
+    "lessons",
+    ({ data }) =>
+      !prod || (data.facultyApproved && data.status === "faculty_approved"),
+  )
+)
+  .sort((a, b) => a.data.id.localeCompare(b.data.id))
+  .map((l) => ({
+    id: l.data.id,
+    title: `${l.data.id} ${l.data.title}`,
+    href: `lessons/${l.data.slug}/`,
+  }));
+
+const labs = LAB_CATALOG.filter(
+  (l) => l.status === "implemented" && isCategoryItemVisible("labs", l.id),
+).map((l) => ({
+  id: l.id,
+  title: l.title,
+  href: l.href,
+}));
+
+const practicals = loadAllPracticals().map((p) => ({
+  id: p.id,
+  title: `${p.id}: ${p.title}`,
+  href: "practicals/",
+}));
+
+const notebooks = loadNotebooks().map((n) => ({
+  id: n.id,
+  title: `${n.id}: ${n.title}`,
+  href: "notebooks/",
+}));
+
+const miniProjects = [
+  ...(isCategoryItemVisible("miniProjects", "MP01")
+    ? [
+        {
+          id: "MP01",
+          title: "Mini Project 1: Reusable Iris Classification Model",
+          href: "projects/mini-project-1/",
+        },
+      ]
+    : []),
+  ...(isCategoryItemVisible("miniProjects", "MP02")
+    ? [
+        {
+          id: "MP02",
+          title: "Mini Project 2: Automated Cloud Batch Prediction Pipeline",
+          href: "projects/mini-project-2/",
+        },
+      ]
+    : []),
+  ...(isCategoryItemVisible("miniProjects", "MP03")
+    ? [
+        {
+          id: "MP03",
+          title: "Mini Project 3: Flask ML Prediction API & Client",
+          href: "projects/mini-project-3/",
+        },
+      ]
+    : []),
+  ...(isCategoryItemVisible("capstone", "capstone-cloud-ml-service")
+    ? [
+        {
+          id: "CAPSTONE",
+          title: "Flagship Capstone: Cloud-Based ML Prediction Service",
+          href: "projects/capstone/",
+        },
+      ]
+    : []),
+];
+---
+
+<BaseLayout
+  title="My Learning & CloudML Passport"
+  breadcrumbs={[{ label: "My Learning" }]}
+>
+  <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+    <h1 class="text-2xl font-bold text-[var(--text-primary)]">
+      My Learning Dashboard &amp; CloudML Developer Passport
+    </h1>
+    <p class="mt-2 text-sm text-[var(--text-secondary)]">
+      Track your browser-local self-study progress across Units 1 and 2 lessons,
+      interactive laboratories, quizzes, missions, and self-reported Python
+      exercises.
+    </p>
+  </section>
+
+  <MyLearningDashboard
+    client:load
+    lessons={lessons}
+    labs={labs}
+    practicals={practicals}
+    notebooks={notebooks}
+    miniProjects={miniProjects}
+  />
+</BaseLayout>

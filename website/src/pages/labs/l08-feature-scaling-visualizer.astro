@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { L08FeatureScalingVisualizer } from "../../components/labs/L08FeatureScalingVisualizer";
+import {
+  isCategoryItemVisible,
+  loadIrisFixture,
+} from "../../lib/contentLoader";
+
+const visible = isCategoryItemVisible("labs", "L08");
+const fixture = visible ? loadIrisFixture() : null;
+---
+
+<BaseLayout
+  title="L08 — Feature Scaling Visualizer"
+  breadcrumbs={[
+    { label: "Interactive Labs", href: "labs/" },
+    { label: "L08 Feature Scaling Visualizer" },
+  ]}
+>
+  {visible && fixture ? (
+    <L08FeatureScalingVisualizer client:load fixture={fixture} />
+  ) : (
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-sm text-[var(--text-muted)]">
+      Interactive Lab L08 is awaiting faculty approval for production
+      publication.
+    </div>
+  )}
+</BaseLayout>

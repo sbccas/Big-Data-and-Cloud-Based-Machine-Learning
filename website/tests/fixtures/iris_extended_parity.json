@@ -1,0 +1,1968 @@
+{
+  "schemaVersion": "1.0.0",
+  "metadata": {
+    "modelType": "Pipeline(StandardScaler + LogisticRegression)",
+    "datasetProvenance": {
+      "dataset": "UCI / Fisher Iris Dataset via sklearn.datasets.load_iris",
+      "rows": 150,
+      "features": [
+        "sepal_length_cm",
+        "sepal_width_cm",
+        "petal_length_cm",
+        "petal_width_cm"
+      ],
+      "classes": [
+        "setosa",
+        "versicolor",
+        "virginica"
+      ],
+      "license": "Scikit-learn BSD-3-Clause bundled public benchmark dataset"
+    },
+    "featureNames": [
+      "sepal_length_cm",
+      "sepal_width_cm",
+      "petal_length_cm",
+      "petal_width_cm"
+    ],
+    "classLabels": [
+      "setosa",
+      "versicolor",
+      "virginica"
+    ],
+    "randomState": 42,
+    "testSize": 0.2,
+    "trainRows": 120,
+    "testRows": 30,
+    "testAccuracy": 0.9333,
+    "softwareVersions": {
+      "python": "3.14.4",
+      "scikit_learn": "1.10.0",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "joblib": "1.6.0"
+    }
+  },
+  "caseCount": 120,
+  "cases": [
+    {
+      "sampleId": "EXT-TEST-001",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        4.4,
+        3.0,
+        1.3,
+        0.2
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9788180050826807,
+        0.021181631095506963,
+        3.638218124905435e-07
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-002",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        6.1,
+        3.0,
+        4.9,
+        1.8
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.003798369505536295,
+        0.3692201678769884,
+        0.6269814626174752
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-003",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        4.9,
+        2.4,
+        3.3,
+        1.0
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.14879904041478295,
+        0.8424748951733986,
+        0.008726064411818439
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-004",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        5.0,
+        2.3,
+        3.3,
+        1.0
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.09544499624029483,
+        0.8946186342261578,
+        0.009936369533547262
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-005",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        4.4,
+        3.2,
+        1.3,
+        0.2
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9884930507485845,
+        0.011506776701765588,
+        1.7254964978503e-07
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-006",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        6.3,
+        3.3,
+        4.7,
+        1.6
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.018046740435139673,
+        0.6755234755033542,
+        0.3064297840615061
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-007",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        4.6,
+        3.6,
+        1.0,
+        0.2
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9962297478399285,
+        0.0037702224578526106,
+        2.9702219090322184e-08
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-008",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        5.4,
+        3.4,
+        1.7,
+        0.2
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9410420803033205,
+        0.05895662048276852,
+        1.2992139110550287e-06
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-009",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        6.5,
+        3.0,
+        5.2,
+        2.0
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.0004118571553543933,
+        0.14389073853917006,
+        0.8556974043054756
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-010",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        5.4,
+        3.0,
+        4.5,
+        1.5
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.05995897596331515,
+        0.7370928313649574,
+        0.20294819267172742
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-011",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        7.3,
+        2.9,
+        6.3,
+        1.8
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        1.7592950049469437e-05,
+        0.08507186469806764,
+        0.914910542351883
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-012",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        6.9,
+        3.1,
+        5.1,
+        2.3
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        7.23397883741929e-05,
+        0.05206150749266669,
+        0.9478661527189591
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-013",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        6.5,
+        3.0,
+        5.8,
+        2.2
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        4.2417419994656496e-05,
+        0.03215643031127038,
+        0.967801152268735
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-014",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        6.4,
+        3.2,
+        4.5,
+        1.5
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.01713983045175177,
+        0.78938625207713,
+        0.19347391747111817
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-015",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        5.0,
+        3.4,
+        1.5,
+        0.2
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9765151004748878,
+        0.023484499861170908,
+        3.996639411728303e-07
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-016",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        5.0,
+        3.3,
+        1.4,
+        0.2
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.970919677248136,
+        0.029079855489385003,
+        4.6726247896408396e-07
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-017",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        5.8,
+        4.0,
+        1.2,
+        0.2
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9867022735205978,
+        0.013297621466300367,
+        1.0501310184634947e-07
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-018",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        5.6,
+        2.5,
+        3.9,
+        1.1
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.03009077180609435,
+        0.9397042073452238,
+        0.030205020848681877
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-019",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        6.1,
+        2.9,
+        4.7,
+        1.4
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.0113730934463362,
+        0.7918662469651941,
+        0.19676065958846964
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-020",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        6.0,
+        3.0,
+        4.8,
+        1.8
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.005450747659742419,
+        0.398586819835006,
+        0.5959624325052516
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-021",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        5.4,
+        3.7,
+        1.5,
+        0.2
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9797938288935485,
+        0.02020588841432151,
+        2.8269212989340513e-07
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-022",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        6.7,
+        3.1,
+        5.6,
+        2.4
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        2.1718172596970215e-05,
+        0.018718333602977106,
+        0.9812599482244259
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-023",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        6.6,
+        2.9,
+        4.6,
+        1.3
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.005816223752906408,
+        0.8695730681663482,
+        0.12461070808074527
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-024",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        6.1,
+        2.6,
+        5.6,
+        1.4
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.0012904109045998905,
+        0.5145247403053888,
+        0.4841848487900114
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-025",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        6.4,
+        2.8,
+        5.6,
+        2.2
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        3.7173142828490135e-05,
+        0.035997869345268614,
+        0.9639649575119029
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-026",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        6.7,
+        3.0,
+        5.0,
+        1.7
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.0014540481700539539,
+        0.44168454355101167,
+        0.5568614082789344
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-027",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        6.6,
+        3.0,
+        4.4,
+        1.4
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.008317045268748215,
+        0.8541880787491215,
+        0.13749487598213025
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-028",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        5.7,
+        3.8,
+        1.7,
+        0.3
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9648496353602873,
+        0.0351494473902787,
+        9.172494340030312e-07
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-029",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        6.5,
+        3.0,
+        5.5,
+        1.8
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.0005933510975094376,
+        0.21584875846027154,
+        0.783557890442219
+      ]
+    },
+    {
+      "sampleId": "EXT-TEST-030",
+      "note": "Held-out stratified Iris test sample",
+      "input": [
+        5.2,
+        3.4,
+        1.4,
+        0.2
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9686300923987392,
+        0.031369434799973006,
+        4.728012879496809e-07
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-031",
+      "note": "Setosa region",
+      "input": [
+        5.0762,
+        3.14,
+        1.6876,
+        0.4851
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9067033288966836,
+        0.09328838215198502,
+        8.288951331498505e-06
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-032",
+      "note": "Setosa region",
+      "input": [
+        4.5122,
+        3.0745,
+        1.532,
+        0.1709
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9751548351389546,
+        0.02484468571115482,
+        4.791498904020964e-07
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-033",
+      "note": "Setosa region",
+      "input": [
+        4.9958,
+        3.1867,
+        1.7198,
+        0.4444
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.930394783447412,
+        0.06959999851520343,
+        5.2180373847254345e-06
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-034",
+      "note": "Setosa region",
+      "input": [
+        5.0165,
+        3.6818,
+        1.6169,
+        0.1
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9898392827521401,
+        0.010160610173279742,
+        1.0707458015983797e-07
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-035",
+      "note": "Setosa region",
+      "input": [
+        5.0922,
+        3.1603,
+        1.7196,
+        0.2375
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9284629920212801,
+        0.07153478353976793,
+        2.2244389520559322e-06
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-036",
+      "note": "Setosa region",
+      "input": [
+        4.9538,
+        3.2298,
+        1.8056,
+        0.2114
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.952559951022443,
+        0.04743865356894216,
+        1.3954086150537657e-06
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-037",
+      "note": "Setosa region",
+      "input": [
+        4.8929,
+        3.312,
+        1.6331,
+        0.3414
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9670289586073919,
+        0.03296974266261511,
+        1.2987299929277786e-06
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-038",
+      "note": "Setosa region",
+      "input": [
+        5.1032,
+        3.5077,
+        2.0354,
+        0.1484
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9688109517524173,
+        0.031188275564077664,
+        7.726835050304638e-07
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-039",
+      "note": "Setosa region",
+      "input": [
+        4.8719,
+        3.1966,
+        1.654,
+        0.5322
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9438512433999527,
+        0.05614313052313253,
+        5.626076914731235e-06
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-040",
+      "note": "Setosa region",
+      "input": [
+        4.9715,
+        3.19,
+        1.2939,
+        0.4126
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.955752135417689,
+        0.044246175178089986,
+        1.6894042210183108e-06
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-041",
+      "note": "Versicolor region",
+      "input": [
+        6.0858,
+        2.9358,
+        4.1336,
+        1.408
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.0237236549540908,
+        0.8690121553363156,
+        0.10726418970959353
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-042",
+      "note": "Versicolor region",
+      "input": [
+        5.9292,
+        2.8547,
+        4.5179,
+        1.4059
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.01657058751668978,
+        0.8137214946455037,
+        0.1697079178378065
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-043",
+      "note": "Versicolor region",
+      "input": [
+        6.0697,
+        2.8169,
+        4.3723,
+        1.5078
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.010820072248351246,
+        0.7737433048961789,
+        0.21543662285546974
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-044",
+      "note": "Versicolor region",
+      "input": [
+        5.5357,
+        2.7201,
+        4.1824,
+        1.1903
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.04517112528401996,
+        0.9022059046219145,
+        0.05262297009406554
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-045",
+      "note": "Versicolor region",
+      "input": [
+        5.8312,
+        3.1737,
+        4.0835,
+        1.5921
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.06097487043271984,
+        0.7706253035038235,
+        0.16839982606345663
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-046",
+      "note": "Versicolor region",
+      "input": [
+        5.4793,
+        2.7163,
+        4.3407,
+        1.4966
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.025752293682790653,
+        0.7672407077068336,
+        0.2070069986103756
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-047",
+      "note": "Versicolor region",
+      "input": [
+        6.0778,
+        2.9983,
+        4.2128,
+        1.2344
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.03481841479269515,
+        0.9093392200052745,
+        0.055842365202030265
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-048",
+      "note": "Versicolor region",
+      "input": [
+        6.1145,
+        2.7522,
+        3.9811,
+        1.0667
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.02368724961804951,
+        0.951384665562531,
+        0.024928084819419372
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-049",
+      "note": "Versicolor region",
+      "input": [
+        5.6701,
+        2.9243,
+        4.3356,
+        1.5226
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.03300325421974787,
+        0.7664781171925601,
+        0.2005186285876921
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-050",
+      "note": "Versicolor region",
+      "input": [
+        5.7932,
+        2.8396,
+        4.4564,
+        1.2727
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.02736881972873417,
+        0.8770120992177772,
+        0.0956190810534885
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-051",
+      "note": "Virginica region",
+      "input": [
+        6.7142,
+        2.8345,
+        5.4092,
+        1.9546
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.00012127345991073065,
+        0.12300093108387193,
+        0.8768777954562174
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-052",
+      "note": "Virginica region",
+      "input": [
+        6.301,
+        3.1217,
+        5.3826,
+        2.0531
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.0005077356857821683,
+        0.10371021336471437,
+        0.8957820509495035
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-053",
+      "note": "Virginica region",
+      "input": [
+        6.7202,
+        3.1116,
+        5.6663,
+        2.0254
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.00013888239875423826,
+        0.0826882215262858,
+        0.91717289607496
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-054",
+      "note": "Virginica region",
+      "input": [
+        6.4942,
+        2.9801,
+        5.0782,
+        1.6882
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.00186405980021891,
+        0.42771112781549586,
+        0.5704248123842852
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-055",
+      "note": "Virginica region",
+      "input": [
+        6.2693,
+        2.7507,
+        5.5999,
+        1.8236
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.0002768117157522087,
+        0.15680737956300936,
+        0.8429158087212385
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-056",
+      "note": "Virginica region",
+      "input": [
+        6.5055,
+        3.3248,
+        5.4109,
+        2.2344
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.00026798221551409956,
+        0.054877493562693266,
+        0.9448545242217926
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-057",
+      "note": "Virginica region",
+      "input": [
+        6.3666,
+        2.9486,
+        5.2625,
+        1.9652
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.0004633757541589851,
+        0.14896599773758873,
+        0.8505706265082523
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-058",
+      "note": "Virginica region",
+      "input": [
+        6.8101,
+        2.5682,
+        5.6086,
+        2.1094
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        1.110195823918939e-05,
+        0.04437014855852996,
+        0.9556187494832309
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-059",
+      "note": "Virginica region",
+      "input": [
+        6.4515,
+        2.6385,
+        5.518,
+        1.9176
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        9.494204971601058e-05,
+        0.1122732465903814,
+        0.8876318113599025
+      ]
+    },
+    {
+      "sampleId": "EXT-CLS-060",
+      "note": "Virginica region",
+      "input": [
+        6.6582,
+        3.0055,
+        5.9004,
+        1.9902
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        7.813807256870405e-05,
+        0.0680220381183563,
+        0.931899823809075
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-001",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        5.6591,
+        2.7072,
+        4.2088,
+        1.3544
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.02647211574433806,
+        0.865791476314103,
+        0.10773640794155892
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-002",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        5.761,
+        2.7246,
+        4.2999,
+        1.2766
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.023710403168990445,
+        0.8887625461457005,
+        0.08752705068530924
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-003",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        5.7296,
+        2.6836,
+        4.2672,
+        1.2932
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.022335907020720077,
+        0.8852394405471496,
+        0.09242465243213026
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-004",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        5.8082,
+        2.7221,
+        4.2653,
+        1.3318
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.02044667639411008,
+        0.8744477369997607,
+        0.10510558660612905
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-005",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        5.8229,
+        2.7749,
+        4.4454,
+        1.5131
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.013777751352081691,
+        0.7472760025424809,
+        0.2389462461054373
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-006",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        5.8545,
+        2.7121,
+        4.3216,
+        1.4314
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.01440776892686469,
+        0.8210377202980739,
+        0.16455451077506134
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-007",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        5.833,
+        2.7455,
+        4.4238,
+        1.4392
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.014681816819646566,
+        0.8008836367748219,
+        0.18443454640553156
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-008",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        5.9357,
+        2.7787,
+        4.4833,
+        1.4275
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.012821840557329788,
+        0.8019209953302298,
+        0.1852571641124403
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-009",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        5.8537,
+        2.7633,
+        4.5289,
+        1.5638
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.010026763395343505,
+        0.6844593840445553,
+        0.30551385256010116
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-010",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        5.9535,
+        2.8324,
+        4.5524,
+        1.4698
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.012472864144240876,
+        0.7643151290000344,
+        0.22321200685572462
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-011",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        5.9373,
+        2.7744,
+        4.6989,
+        1.5085
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.00816162449995115,
+        0.6927492214231358,
+        0.29908915407691306
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-012",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        6.037,
+        2.7777,
+        4.6924,
+        1.5809
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.005687045021479233,
+        0.6267347985927136,
+        0.36757815638580715
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-013",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        6.0248,
+        2.8225,
+        4.6704,
+        1.6075
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.006472183694335203,
+        0.612847814983132,
+        0.3806800013225328
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-014",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        6.0404,
+        2.7855,
+        4.6868,
+        1.6207
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.005221536552395418,
+        0.5890408110431824,
+        0.40573765240442206
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-015",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        6.1494,
+        2.8512,
+        4.7746,
+        1.6494
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.004264040165866736,
+        0.542666998272778,
+        0.4530689615613553
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-016",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        6.166,
+        2.8639,
+        4.8043,
+        1.7063
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.003422173247877031,
+        0.4744223911914915,
+        0.5221554355606315
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-017",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        6.1585,
+        2.9269,
+        4.8694,
+        1.6372
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.0048949780324389295,
+        0.5387303068426375,
+        0.4563747151249236
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-018",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        6.1142,
+        2.9419,
+        4.9724,
+        1.7032
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.003841824703587682,
+        0.4388146268619366,
+        0.5573435484344756
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-019",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        6.1812,
+        2.9447,
+        4.9005,
+        1.6987
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.0038770379590460113,
+        0.46602340063524295,
+        0.530099561405711
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-020",
+      "note": "Decision boundary Versicolor/Virginica sweep",
+      "input": [
+        6.2499,
+        2.8808,
+        4.986,
+        1.7521
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.001942374100925862,
+        0.3737912047012439,
+        0.6242664211978303
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-021",
+      "note": "Decision boundary Setosa/Versicolor sweep",
+      "input": [
+        5.4583,
+        3.0425,
+        3.045,
+        0.9085
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.3794229863503241,
+        0.61853373964741,
+        0.0020432740022658237
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-022",
+      "note": "Decision boundary Setosa/Versicolor sweep",
+      "input": [
+        5.3801,
+        2.9636,
+        3.0697,
+        0.8581
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.3662134571458711,
+        0.6319646009935234,
+        0.0018219418606053596
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-023",
+      "note": "Decision boundary Setosa/Versicolor sweep",
+      "input": [
+        5.4442,
+        2.9315,
+        3.2022,
+        0.878
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.28570374135370297,
+        0.7115937012936843,
+        0.0027025573526127085
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-024",
+      "note": "Decision boundary Setosa/Versicolor sweep",
+      "input": [
+        5.4978,
+        2.9048,
+        3.2145,
+        0.9953
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.22223872890578453,
+        0.7727022245814502,
+        0.005059046512765185
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-025",
+      "note": "Decision boundary Setosa/Versicolor sweep",
+      "input": [
+        5.5353,
+        2.9569,
+        3.2835,
+        0.9515
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.23596558437700077,
+        0.7597042335604016,
+        0.004330182062597701
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-026",
+      "note": "Decision boundary Setosa/Versicolor sweep",
+      "input": [
+        5.5221,
+        2.8925,
+        3.3588,
+        0.9601
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.19338168570500122,
+        0.8011771569650583,
+        0.005441157329940409
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-027",
+      "note": "Decision boundary Setosa/Versicolor sweep",
+      "input": [
+        5.5519,
+        2.8712,
+        3.5145,
+        1.1027
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.13392873345742912,
+        0.852786653890171,
+        0.01328461265239994
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-028",
+      "note": "Decision boundary Setosa/Versicolor sweep",
+      "input": [
+        5.5314,
+        2.8299,
+        3.4173,
+        1.0281
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.144878047135442,
+        0.8464455211217775,
+        0.008676431742780459
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-029",
+      "note": "Decision boundary Setosa/Versicolor sweep",
+      "input": [
+        5.5954,
+        2.8689,
+        3.5088,
+        1.0497
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.13141055872216328,
+        0.858024368065115,
+        0.010565073212721588
+      ]
+    },
+    {
+      "sampleId": "EXT-BND-030",
+      "note": "Decision boundary Setosa/Versicolor sweep",
+      "input": [
+        5.5141,
+        2.7935,
+        3.5575,
+        1.0788
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.11450638135221262,
+        0.871884410807335,
+        0.013609207840452447
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-001",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        0.2,
+        0.2,
+        0.2,
+        0.1
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.988062618956394,
+        0.011937174789823354,
+        2.062537827268943e-07
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-002",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        14.8,
+        14.5,
+        14.8,
+        14.5
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        4.057396764528173e-31,
+        5.221184895702771e-27,
+        1.0
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-003",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        12.1219,
+        1.7371,
+        1.1718,
+        8.8787
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        1.4355661814127135e-23,
+        1.022324164528996e-12,
+        0.9999999999989777
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-004",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        2.3341,
+        12.2401,
+        4.7309,
+        2.3005
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9999999999999631,
+        3.610289735323353e-14,
+        7.662610491455009e-16
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-005",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        13.6462,
+        2.6168,
+        4.3569,
+        2.4428
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        4.804295937097748e-11,
+        0.04519652956562193,
+        0.9548034703863352
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-006",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        1.8862,
+        0.5088,
+        1.0088,
+        2.7498
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.03523637769318342,
+        0.19210541831911168,
+        0.7726582039877049
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-007",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        0.9794,
+        8.8307,
+        10.1384,
+        5.947
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.0007689134397704006,
+        7.082177709334377e-10,
+        0.9992310858520118
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-008",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        4.8427,
+        7.5661,
+        12.9751,
+        12.6265
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        7.847271584225301e-28,
+        1.9423705651251323e-24,
+        1.0
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-009",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        0.8347,
+        2.8499,
+        3.6565,
+        3.8411
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.01978542740293319,
+        0.0003837414857405422,
+        0.9798308311113263
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-010",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        8.54,
+        6.2774,
+        0.9191,
+        5.6548
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        3.9967496500581715e-05,
+        4.014248434013826e-05,
+        0.9999198900191593
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-011",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        7.8468,
+        1.6844,
+        12.3685,
+        0.9586
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        1.394681888059026e-11,
+        0.0007776455924186584,
+        0.9992223543936345
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-012",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        13.7027,
+        1.6471,
+        12.5162,
+        13.3787
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        1.8604399246531365e-46,
+        1.9851710666560163e-27,
+        1.0
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-013",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        14.5017,
+        11.9096,
+        11.5804,
+        9.5803
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        2.4548052170316115e-20,
+        9.969154770775461e-17,
+        1.0
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-014",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        11.5733,
+        2.1645,
+        8.0266,
+        7.7077
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        4.9845722304385495e-26,
+        4.172245752173192e-14,
+        0.9999999999999583
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-015",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        12.7206,
+        6.9569,
+        5.8223,
+        9.5376
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        1.9000006133642685e-21,
+        5.863312327357018e-15,
+        0.9999999999999942
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-016",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        4.0904,
+        2.2406,
+        7.177,
+        6.2866
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        2.4360285798648797e-15,
+        7.109005707249178e-11,
+        0.9999999999289075
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-017",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        3.5955,
+        5.5657,
+        5.5493,
+        4.9814
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        8.155674632592012e-05,
+        1.5376473657708335e-06,
+        0.9999169056063083
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-018",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        5.7402,
+        10.2119,
+        4.5344,
+        14.0533
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        9.47094983457476e-20,
+        9.13903211533523e-22,
+        1.0
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-019",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        13.5787,
+        7.2213,
+        4.9941,
+        8.0173
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        2.4715552669624555e-17,
+        1.4467110333056281e-11,
+        0.9999999999855329
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-020",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        12.589,
+        9.7278,
+        11.9441,
+        7.9777
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        8.4628212667433025e-19,
+        1.5837634411658886e-14,
+        0.9999999999999842
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-021",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        9.4406,
+        4.4071,
+        10.9294,
+        3.1551
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        2.2653885940145464e-12,
+        2.0708541793479898e-06,
+        0.9999979291435553
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-022",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        10.3441,
+        12.7665,
+        2.1287,
+        9.1699
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        1.5100692411685759e-05,
+        1.6063661014426802e-10,
+        0.9999848991469517
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-023",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        1.5884,
+        10.7954,
+        1.4336,
+        13.8647
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        6.711428098826451e-12,
+        1.6287511478112046e-19,
+        0.9999999999932885
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-024",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        2.2062,
+        14.1997,
+        11.8929,
+        8.8678
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.00010624813348356825,
+        8.972146328158258e-15,
+        0.9998937518665075
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-025",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        11.6263,
+        11.8087,
+        14.012,
+        3.8994
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        9.388350285758195e-07,
+        2.4931311432522976e-07,
+        0.9999988118518571
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-026",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        8.8151,
+        1.5877,
+        9.196,
+        2.7009
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        9.362243790310815e-14,
+        1.9555465630949815e-05,
+        0.9999804445342754
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-027",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        8.4483,
+        8.5575,
+        7.0034,
+        7.8304
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        3.284628699030063e-12,
+        7.19307374315572e-12,
+        0.9999999999895224
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-028",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        11.3533,
+        11.869,
+        7.3854,
+        8.9541
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        2.716060681858419e-12,
+        3.013056651823382e-13,
+        0.9999999999969826
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-029",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        13.796,
+        1.9481,
+        1.9097,
+        1.4806
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        2.726101060248251e-09,
+        0.9768697461089487,
+        0.023130251164950242
+      ]
+    },
+    {
+      "sampleId": "EXT-EDGE-030",
+      "note": "Valid extreme/corner vector",
+      "input": [
+        9.8048,
+        6.3117,
+        11.5051,
+        10.0
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        1.8556504366431152e-26,
+        4.3277437885331634e-19,
+        1.0
+      ]
+    }
+  ]
+}

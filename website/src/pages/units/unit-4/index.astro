@@ -1,0 +1,154 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import {
+  isCategoryItemVisible,
+  isProductionMode,
+  loadSyllabus,
+  loadUnitPracticals,
+  loadNotebooks,
+} from "../../../lib/contentLoader";
+import { LAB_CATALOG } from "../../../data/labs";
+import { withBase } from "../../../lib/paths";
+
+const prod = isProductionMode();
+const syllabus = loadSyllabus();
+const unit4 = syllabus.units.find((u) => u.unitNumber === 4)!;
+const allLessons = await getCollection(
+  "lessons",
+  ({ data }) =>
+    data.unit === 4 &&
+    (!prod || (data.facultyApproved && data.status === "faculty_approved")),
+);
+const lessons = allLessons.sort((a, b) => a.data.id.localeCompare(b.data.id));
+const labs = LAB_CATALOG.filter(
+  (l) => l.unit === 4 && isCategoryItemVisible("labs", l.id),
+);
+const practicals = loadUnitPracticals(4);
+const notebooks = loadNotebooks().filter((n) => n.unit === 4);
+---
+
+<BaseLayout
+  title="Unit 4 — Model Access through APIs and Cloud Applications"
+  breadcrumbs={[
+    { label: "Units & Syllabus", href: "units/" },
+    { label: "Unit 4" },
+  ]}
+>
+  <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+    <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+      <span class="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[var(--accent-primary)]">
+        {unit4.officialHeading}
+      </span>
+      <span class="rounded-full border border-[var(--border-subtle)] px-3 py-1 text-[var(--text-muted)]">
+        Status: Awaiting Academic Review (Batch C)
+      </span>
+    </div>
+    <h1 class="mt-3 text-2xl font-bold text-[var(--text-primary)]">
+      Unit 4: {unit4.title}
+    </h1>
+    <p class="mt-2 text-sm text-[var(--text-secondary)]">
+      Umbrella Topic:{" "}
+      <strong>
+        {unit4.umbrellaNumber}. {unit4.umbrellaTitle}
+      </strong>{" "}
+      · Course Outcome: <strong>{unit4.courseOutcomes.join(", ")}</strong>
+    </p>
+    <p class="mt-2 text-xs text-[var(--text-muted)]">
+      Required Syllabus Functions:{" "}
+      <code>{unit4.requiredFunctions.join(", ")}</code>
+    </p>
+  </section>
+
+  <!-- 4 Canonical Lessons -->
+  <section class="space-y-3">
+    <h2 class="text-lg font-bold text-[var(--text-primary)]">
+      Canonical Lessons (Covering Subtopics 4.1.1 – 4.4.3)
+    </h2>
+    <div class="grid gap-4 md:grid-cols-2">
+      {lessons.map((lesson) => (
+        <a
+          href={withBase(`lessons/${lesson.data.slug}/`)}
+          class="group rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition hover:border-[var(--accent-primary)]"
+        >
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-mono font-bold text-[var(--accent-primary)]">
+              Topic {lesson.data.id}
+            </span>
+            <span class="text-[var(--text-muted)]">
+              ~{lesson.data.estimatedMinutes} min
+            </span>
+          </div>
+          <h3 class="mt-1.5 text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
+            {lesson.data.title}
+          </h3>
+          <p class="mt-1 text-xs text-[var(--text-secondary)]">
+            Subtopics: {lesson.data.subtopics.join(", ")}
+          </p>
+          {lesson.data.functionsCovered.length > 0 && (
+            <p class="mt-1.5 text-xs text-[var(--text-muted)]">
+              Functions: <code>{lesson.data.functionsCovered.join(", ")}</code>
+            </p>
+          )}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <a
+      href={withBase("labs/")}
+      class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent-primary)]"
+    >
+      <p class="text-xs font-bold text-[var(--accent-primary)]">
+        Interactive Labs
+      </p>
+      <p class="mt-1 text-lg font-bold text-[var(--text-primary)]">
+        {labs.length} Simulations
+      </p>
+      <p class="mt-1 text-xs text-[var(--text-muted)]">L10, L11, L12</p>
+    </a>
+    <a
+      href={withBase("practicals/")}
+      class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent-primary)]"
+    >
+      <p class="text-xs font-bold text-[var(--accent-primary)]">
+        Solved Practicals
+      </p>
+      <p class="mt-1 text-lg font-bold text-[var(--text-primary)]">
+        {practicals.length} Programs
+      </p>
+      <p class="mt-1 text-xs text-[var(--text-muted)]">
+        P31–P40 (Flask, Requests, HTTP)
+      </p>
+    </a>
+    <a
+      href={withBase("notebooks/")}
+      class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent-primary)]"
+    >
+      <p class="text-xs font-bold text-[var(--accent-primary)]">
+        Jupyter / Colab
+      </p>
+      <p class="mt-1 text-lg font-bold text-[var(--text-primary)]">
+        {notebooks.length} Notebooks
+      </p>
+      <p class="mt-1 text-xs text-[var(--text-muted)]">
+        NB13–NB16 (Locally Verified)
+      </p>
+    </a>
+    <a
+      href={withBase("projects/capstone/")}
+      class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent-primary)]"
+    >
+      <p class="text-xs font-bold text-[var(--accent-primary)]">
+        MP03 &amp; Capstone
+      </p>
+      <p class="mt-1 text-lg font-bold text-[var(--text-primary)]">
+        Flask ML API Service
+      </p>
+      <p class="mt-1 text-xs text-[var(--text-muted)]">
+        End-to-end 8-path prediction
+      </p>
+    </a>
+  </section>
+</BaseLayout>

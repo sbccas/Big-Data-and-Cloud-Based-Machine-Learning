@@ -1,0 +1,6 @@
+# Minimal dependencies for Unit 3 Practical Programs (P21-P30)
+# Verified on Python 3.14.4; designed for Python 3.10-3.14 and Google Colab compatibility.
+scikit-learn>=1.5.0
+pandas>=2.2.0
+numpy>=1.26.0
+joblib>=1.4.0

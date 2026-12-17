@@ -1,0 +1,214 @@
+{
+  "unit": 1,
+  "note": "Project-authored recommended practical exercises for Unit 1 (supplementary, not an official university-prescribed practical list).",
+  "practicals": [
+    {
+      "id": "P01",
+      "unit": 1,
+      "number": 1,
+      "title": "Inspecting the Python Working Directory",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-1/p01_inspect_working_directory.py",
+      "subtopics": [
+        "1.3.1",
+        "1.4.2"
+      ],
+      "functionsUsed": [
+        "os.getcwd()",
+        "os.path.abspath()",
+        "os.path.exists()"
+      ],
+      "executionMode": "local",
+      "objective": "Identify the active Python working directory, platform OS, and verify the datasets folder path.",
+      "expectedOutputSummary": "Prints current working directory, OS platform, and confirms datasets/ exists.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "9ec6ee0a926f9af276aed226f42819f9f336227a5cea1bfe8992264393d9e45e"
+    },
+    {
+      "id": "P02",
+      "unit": 1,
+      "number": 2,
+      "title": "Listing Files and Directories with os.listdir()",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-1/p02_list_files_and_directories.py",
+      "subtopics": [
+        "1.4.2"
+      ],
+      "functionsUsed": [
+        "os.listdir()",
+        "os.path.join()",
+        "os.path.isfile()"
+      ],
+      "executionMode": "local",
+      "objective": "List directory entries deterministically and classify CSV, JSON, and text files.",
+      "expectedOutputSummary": "Lists sorted entries in datasets/ and groups filenames by extension.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "252f7e2043d83abaaa9b6667e2175711b5965d1cf98c318cdd7f705eb3315619"
+    },
+    {
+      "id": "P03",
+      "unit": 1,
+      "number": 3,
+      "title": "Reading Text Files Safely Using open()",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-1/p03_read_text_file_open.py",
+      "subtopics": [
+        "1.4.2"
+      ],
+      "functionsUsed": [
+        "open()"
+      ],
+      "executionMode": "local",
+      "objective": "Read a plain-text dataset note file using a with-context manager, count lines/words, and handle FileNotFoundError.",
+      "expectedOutputSummary": "Prints line count (6), word count, and numbered text lines from student_cloud_notes.txt.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "22e330733f6bb393f9afdc9eaef41277e9e8d0bea35dbb211ad478b3fce82fd0"
+    },
+    {
+      "id": "P04",
+      "unit": 1,
+      "number": 4,
+      "title": "Loading a CSV Dataset with pandas.read_csv()",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-1/p04_load_csv_dataset.py",
+      "subtopics": [
+        "1.4.3"
+      ],
+      "functionsUsed": [
+        "pandas.read_csv()"
+      ],
+      "executionMode": "local",
+      "objective": "Load cloud_storage_inventory.csv into a Pandas DataFrame and summarize dataset sizes by cloud provider.",
+      "expectedOutputSummary": "Prints shape (12, 10), column names, and provider totals.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "ba80ad7e5b23a0822a355dd92c4b87ddd04a20d2a415a338537c964bc519f72b"
+    },
+    {
+      "id": "P05",
+      "unit": 1,
+      "number": 5,
+      "title": "Loading a JSON Dataset with pandas.read_json()",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-1/p05_load_json_dataset.py",
+      "subtopics": [
+        "1.4.3"
+      ],
+      "functionsUsed": [
+        "pandas.read_json()"
+      ],
+      "executionMode": "local",
+      "objective": "Load structured JSON records from cloud_ml_jobs.json and demonstrate NDJSON (lines=True) parsing.",
+      "expectedOutputSummary": "Prints shape (8, 8), completed job count, and NDJSON parsing confirmation.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "488afd85eeb4bb30d7b1a3f5f0241b8f6de80fcc95259a92a8bad86405160664"
+    },
+    {
+      "id": "P06",
+      "unit": 1,
+      "number": 6,
+      "title": "Accessing a Remote HTTP CSV File",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-1/p06_access_remote_csv.py",
+      "subtopics": [
+        "1.2.3",
+        "1.4.3"
+      ],
+      "functionsUsed": [
+        "pandas.read_csv()"
+      ],
+      "executionMode": "local",
+      "objective": "Demonstrate reading a remote HTTP CSV URL using a deterministic local test HTTP server fixture (or custom --url).",
+      "expectedOutputSummary": "Serves datasets/cloud_storage_inventory.csv over localhost HTTP and loads 12 rows via pd.read_csv(url).",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "2cdee001f0dc6ae4eb5f4a8567440281186ceeafee48e61d69c9f708888d71f0"
+    },
+    {
+      "id": "P07",
+      "unit": 1,
+      "number": 7,
+      "title": "Exploring Dataset Structure and File Metadata",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-1/p07_explore_dataset_structure.py",
+      "subtopics": [
+        "1.2.2",
+        "1.4.2",
+        "1.4.3"
+      ],
+      "functionsUsed": [
+        "os.path.getsize()",
+        "pandas.read_csv()"
+      ],
+      "executionMode": "local",
+      "objective": "Inspect disk file size, in-memory DataFrame footprint, dtypes, and missing values before ML processing.",
+      "expectedOutputSummary": "Displays disk bytes, DataFrame memory usage, dtypes, and null counts.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "7cd6c2e926894000af261d9fe5d337b659b66ee82b10ac6261152f2e4dfe777b"
+    },
+    {
+      "id": "P08",
+      "unit": 1,
+      "number": 8,
+      "title": "Processing a Large CSV Dataset in Chunks",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-1/p08_process_dataset_chunks.py",
+      "subtopics": [
+        "1.2.2",
+        "1.4.3"
+      ],
+      "functionsUsed": [
+        "pandas.read_csv(chunksize=...)"
+      ],
+      "executionMode": "local",
+      "objective": "Aggregate statistics across sensor_telemetry_large_sample.csv (500 rows) in memory-bounded chunks of 100 rows.",
+      "expectedOutputSummary": "Processes 5 chunks totaling 500 rows and prints global mean cpu_pct and max latency_ms.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "7acde15bb72fe43dcdf1f7d20d94e7baa2fd7815241d5d13cc50e744498db8f3"
+    },
+    {
+      "id": "P09",
+      "unit": 1,
+      "number": 9,
+      "title": "Mounting Google Drive in Colab (with Local Fallback)",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-1/p09_mount_google_drive_colab.py",
+      "subtopics": [
+        "1.3.2",
+        "1.4.1"
+      ],
+      "functionsUsed": [
+        "drive.mount()",
+        "os.listdir()"
+      ],
+      "executionMode": "colab_or_mock",
+      "objective": "Demonstrate google.colab.drive.mount('/content/drive') in Colab and clean fallback handling when executed locally.",
+      "expectedOutputSummary": "In Colab: mounts Drive after OAuth; locally: detects non-Colab environment cleanly and lists local datasets/.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "a4b8c2b68ca6ab9798adc3a6daf0041b9f5fed45704e3197af0087fac9dddf98"
+    },
+    {
+      "id": "P10",
+      "unit": 1,
+      "number": 10,
+      "title": "Loading and Managing Datasets Stored in Google Drive",
+      "filePath": "3_Projects_Presentations/Practical_Programs/Unit-1/p10_manage_drive_datasets.py",
+      "subtopics": [
+        "1.3.3",
+        "1.4.1",
+        "1.4.2",
+        "1.4.3"
+      ],
+      "functionsUsed": [
+        "drive.mount()",
+        "os.listdir()",
+        "os.makedirs()",
+        "pandas.read_csv()"
+      ],
+      "executionMode": "colab_or_mock",
+      "objective": "Organize raw vs. processed cloud datasets under a Drive-style directory layout and save filtered subsets cleanly.",
+      "expectedOutputSummary": "Creates processed/ folder in workspace/temp target, filters public datasets, and prints saved row count.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "caa4a4a443815c00b7cae29bdfbe065bf6214b8611f9bc4569f01bcc7a58da28"
+    }
+  ]
+}

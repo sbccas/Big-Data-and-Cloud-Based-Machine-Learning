@@ -1,0 +1,152 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { isProductionMode, loadReleaseManifest } from "../../lib/contentLoader";
+import { evaluateEbookConstituents } from "../../../scripts/generate-ebook.mjs";
+import { withBase } from "../../lib/paths";
+
+const REPO_ROOT = path.resolve(
+  process.env.CLOUDML_REPO_ROOT ?? path.resolve(process.cwd(), ".."),
+);
+const ebookManifestPath = path.join(
+  REPO_ROOT,
+  "6_eBooks_ExtraResources",
+  "Student_eBook",
+  "ebook.manifest.json",
+);
+const ebookManifest = JSON.parse(fs.readFileSync(ebookManifestPath, "utf8"));
+const distDir = path.join(
+  REPO_ROOT,
+  "6_eBooks_ExtraResources",
+  "Student_eBook",
+  "dist",
+);
+const prod = isProductionMode();
+const releaseManifest = loadReleaseManifest();
+
+const artifacts = (ebookManifest.artifacts ?? [])
+  .map(
+    (art: {
+      id: string;
+      title: string;
+      fileName: string;
+      scope: string;
+      units: number[];
+      inheritsApprovalFrom: Record<string, unknown>;
+    }) => {
+      const approval = evaluateEbookConstituents(art, REPO_ROOT);
+      const pdfFile = path.join(distDir, art.fileName);
+      const exists = fs.existsSync(pdfFile);
+      const sizeKb = exists
+        ? Math.round(fs.statSync(pdfFile).size / 1024)
+        : null;
+      return {
+        ...art,
+        approved: approval.approved,
+        blockingCount: approval.blockingReasons.length,
+        exists,
+        sizeKb,
+        visible: !prod || approval.approved,
+      };
+    },
+  )
+  .filter((a: { visible: boolean }) => a.visible);
+---
+
+<BaseLayout
+  title="Student eBooks & Study Guides"
+  breadcrumbs={[{ label: "Student eBook" }]}
+>
+  <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-2">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h1 class="text-2xl font-bold text-[var(--text-primary)]">
+        {ebookManifest.title}
+      </h1>
+      <span class="rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-800 dark:text-amber-300">
+        {prod ? "Faculty Approved Edition" : ebookManifest.reviewWatermark}
+      </span>
+    </div>
+    <p class="text-sm text-[var(--text-secondary)]">
+      {ebookManifest.subtitle} · {ebookManifest.university} (
+      {ebookManifest.academicYear}). Generated directly from Subject 603's
+      canonical Markdown lessons, official syllabus JSON, practical/notebook
+      manifests, revision sheets, and glossary with zero duplicated prose.
+    </p>
+    <p class="text-xs text-[var(--text-muted)]">
+      <strong>Publication Inherited Safeguard:</strong> Every PDF artifact
+      inherits faculty approval strictly from its underlying lessons,
+      practicals, notebooks, labs, and revision sheets in{" "}
+      <code>docs/RELEASE_APPROVAL_MANIFEST.json</code> (
+      {releaseManifest.lastReviewed}). Zero restricted faculty teaching guides
+      are included.
+    </p>
+  </section>
+
+  <section class="grid gap-4 md:grid-cols-2">
+    {artifacts.map(
+      (art: {
+        id: string;
+        title: string;
+        fileName: string;
+        units: number[];
+        approved: boolean;
+        blockingCount: number;
+        exists: boolean;
+        sizeKb: number | null;
+      }) => (
+        <article class="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-mono font-bold text-[var(--accent-primary)]">
+                {art.id} · Units {art.units.join(", ")}
+              </span>
+              <span class="rounded bg-[var(--bg-surface-muted)] px-2 py-0.5 text-[var(--text-muted)]">
+                {art.approved
+                  ? "Approved"
+                  : `Review Copy (${art.blockingCount} pending constituent flags)`}
+              </span>
+            </div>
+            <h2 class="mt-2 text-base font-bold text-[var(--text-primary)]">
+              {art.title}
+            </h2>
+            <p class="mt-1 text-xs text-[var(--text-secondary)]">
+              Format: A4 Print-Ready PDF with hyperlinked Table of Contents, PDF
+              outline bookmarks, selectable text, and vector diagrams.
+              {art.sizeKb ? ` Approximate size: ${art.sizeKb} KB.` : ""}
+            </p>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            {art.exists ? (
+              <a
+                href={withBase(`resources/ebooks/${art.fileName}`)}
+                download={art.fileName}
+                data-testid={`download-${art.id}`}
+                class="inline-flex items-center rounded-lg bg-sky-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-sky-800"
+              >
+                Download PDF ({art.sizeKb ?? "—"} KB)
+              </a>
+            ) : (
+              <span class="text-xs text-[var(--text-muted)]">
+                Run <code>npm run generate:ebook</code> inside{" "}
+                <code>website/</code> to build this PDF locally.
+              </span>
+            )}
+          </div>
+        </article>
+      ),
+    )}
+  </section>
+
+  <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-2 text-xs text-[var(--text-secondary)]">
+    <h2 class="text-sm font-bold text-[var(--text-primary)]">
+      Reproducible Local Regeneration
+    </h2>
+    <p>
+      To regenerate all six PDF guides after editing any canonical lesson or
+      revision sheet, run inside <code>website/</code>:
+    </p>
+    <pre class="rounded-lg bg-slate-900 p-3 text-slate-100 overflow-x-auto"><code>npm run generate:ebook</code></pre>
+  </section>
+</BaseLayout>

@@ -1,0 +1,283 @@
+{
+  "notebooks": [
+    {
+      "id": "NB01",
+      "unit": 1,
+      "title": "Introduction to Cloud Computing and Cloud Data Workflows",
+      "filePath": "notebooks/Unit-1/01_Introduction_to_Cloud_Computing_and_Cloud_Data_Workflows.ipynb",
+      "subtopics": [
+        "1.1.1",
+        "1.1.2",
+        "1.1.3"
+      ],
+      "colabNote": "All cells run identically in Google Colab or local Python 3.10+.",
+      "localVerified": true,
+      "externalCellsNote": "None (100% locally runnable).",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "379a87e1ded3312b7b4107de77951cd7017dd7a25f9ec2c987b77b328410f500"
+    },
+    {
+      "id": "NB02",
+      "unit": 1,
+      "title": "Cloud Storage and Large Dataset Handling",
+      "filePath": "notebooks/Unit-1/02_Cloud_Storage_and_Large_Dataset_Handling.ipynb",
+      "subtopics": [
+        "1.2.1",
+        "1.2.2",
+        "1.2.3"
+      ],
+      "colabNote": "Upload datasets/ folder to Drive or clone repository before running in Colab.",
+      "localVerified": true,
+      "externalCellsNote": "None (uses deterministic local datasets/ CSVs).",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "7b7808442ff92b1a92c8ec4202e01d0e3e00cd43b34bcaca266dd97ab0c33ae8"
+    },
+    {
+      "id": "NB03",
+      "unit": 1,
+      "title": "Google Colab and Google Drive Integration",
+      "filePath": "notebooks/Unit-1/03_Google_Colab_and_Google_Drive_Integration.ipynb",
+      "subtopics": [
+        "1.3.1",
+        "1.3.2",
+        "1.3.3",
+        "1.4.1"
+      ],
+      "colabNote": "Contains dedicated interactive Colab Drive mount cell plus safe local fallback cell.",
+      "localVerified": true,
+      "externalCellsNote": "Cell tagged 'colab-interactive-auth' calls google.colab.drive.mount() and requires live Colab OAuth; skipped during unattended local verification.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "83815ed57d0872c3eb450938daa8ff9f305be830c8ddd286294dff11b7872d5f"
+    },
+    {
+      "id": "NB04",
+      "unit": 1,
+      "title": "Practical File Access and Pandas Functions",
+      "filePath": "notebooks/Unit-1/04_Practical_File_Access_and_Pandas_Functions.ipynb",
+      "subtopics": [
+        "1.4.2",
+        "1.4.3"
+      ],
+      "colabNote": "Works identically in Colab (after Drive mount) and locally.",
+      "localVerified": true,
+      "externalCellsNote": "None (100% locally runnable against datasets/).",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "15a57d051fa793bcc1e055135ac7e839221212b1b9f48becbc9bf446de6755be"
+    },
+    {
+      "id": "NB05",
+      "unit": 2,
+      "title": "ML Model Training and Deployment Workflow",
+      "filePath": "notebooks/Unit-2/05_ML_Model_Training_and_Deployment_Workflow.ipynb",
+      "subtopics": [
+        "2.1.1",
+        "2.1.2",
+        "2.1.3"
+      ],
+      "colabNote": "Self-contained; runs cleanly in Google Colab and local Jupyter without extra repo imports.",
+      "localVerified": true,
+      "externalCellsNote": "None (100% locally runnable using scikit-learn's built-in Iris dataset).",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "53ff1dcea57276fd40cc6fc6a87e8d0af5fd777309069a3d31ae714ec0cd848e"
+    },
+    {
+      "id": "NB06",
+      "unit": 2,
+      "title": "Model Serialization Using Pickle",
+      "filePath": "notebooks/Unit-2/06_Model_Serialization_using_Pickle.ipynb",
+      "subtopics": [
+        "2.2.1",
+        "2.2.2",
+        "2.4.1"
+      ],
+      "colabNote": "Self-contained; writes temporary trusted .pkl artifacts and verifies round-trip parity.",
+      "localVerified": true,
+      "externalCellsNote": "None (100% locally runnable).",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "f696a103fcd2a958f50e276a8e89534d59f78093c9e67b632319d11eee88d066"
+    },
+    {
+      "id": "NB07",
+      "unit": 2,
+      "title": "Model Serialization Using Joblib",
+      "filePath": "notebooks/Unit-2/07_Model_Serialization_using_Joblib.ipynb",
+      "subtopics": [
+        "2.2.3",
+        "2.4.2"
+      ],
+      "colabNote": "Self-contained; compares Pickle vs. uncompressed/compressed Joblib locally.",
+      "localVerified": true,
+      "externalCellsNote": "None (100% locally runnable).",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "a6238c1f0d78e74a032f91e6a604bda9cc762aa8674bf96c2e88b0a50e0a2017"
+    },
+    {
+      "id": "NB08",
+      "unit": 2,
+      "title": "Prediction and Probability Using Deployed Models",
+      "filePath": "notebooks/Unit-2/08_Prediction_and_Probability_using_Deployed_Models.ipynb",
+      "subtopics": [
+        "2.3.2",
+        "2.3.3",
+        "2.4.3"
+      ],
+      "colabNote": "Self-contained; demonstrates input validation, predict(), predict_proba(), and classes_.",
+      "localVerified": true,
+      "externalCellsNote": "None (100% locally runnable).",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "b23441d5c45a7c432709d88799cef05eca7d41aeec4c2a0b167083f45867a2a0"
+    },
+    {
+      "id": "NB09",
+      "unit": 3,
+      "title": "Accessing Cloud and Remote Datasets",
+      "filePath": "notebooks/Unit-3/09_Accessing_Cloud_and_Remote_Datasets.ipynb",
+      "subtopics": [
+        "3.1.1",
+        "3.1.2",
+        "3.4.1"
+      ],
+      "colabNote": "Contains tagged optional colab-interactive-auth cell plus local/embedded offline fallbacks.",
+      "localVerified": true,
+      "externalCellsNote": "Cell tagged colab-interactive-auth requires manual Google Colab OAuth sign-in; all remaining cells execute locally.",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "e5f509bbbda4c75f1a31b5bd0014a24e736af98853f1ce42995cf80bf7cb1e11"
+    },
+    {
+      "id": "NB10",
+      "unit": 3,
+      "title": "Managing Large Datasets with Pandas and Chunk Processing",
+      "filePath": "notebooks/Unit-3/10_Managing_Large_Datasets_with_Pandas_and_Chunk_Processing.ipynb",
+      "subtopics": [
+        "3.1.3",
+        "3.4.1"
+      ],
+      "colabNote": "Self-contained; generates temporary 1,000-row dataset and tests multiple chunk sizes.",
+      "localVerified": true,
+      "externalCellsNote": "None (100% locally runnable).",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "07204c25af39ac1d3e2a5fe80fa83a119ec7cb48e693aa8b7786def7f9ca1909"
+    },
+    {
+      "id": "NB11",
+      "unit": 3,
+      "title": "Data Preprocessing and Feature Scaling for Prediction",
+      "filePath": "notebooks/Unit-3/11_Data_Preprocessing_and_Feature_Scaling_for_Prediction.ipynb",
+      "subtopics": [
+        "3.2.1",
+        "3.2.2",
+        "3.2.3",
+        "3.4.1",
+        "3.4.2"
+      ],
+      "colabNote": "Self-contained; verifies StandardScaler().transform() parity and Pandas apply() vs np.where().",
+      "localVerified": true,
+      "externalCellsNote": "None (100% locally runnable).",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "bd76628377e4012a4eb054ef36b7c09c7bb461a18e598b1c830ae1185b4b283d"
+    },
+    {
+      "id": "NB12",
+      "unit": 3,
+      "title": "Batch Prediction and Exporting Results",
+      "filePath": "notebooks/Unit-3/12_Batch_Prediction_and_Exporting_Results.ipynb",
+      "subtopics": [
+        "3.3.1",
+        "3.3.2",
+        "3.3.3",
+        "3.4.1",
+        "3.4.3"
+      ],
+      "colabNote": "Self-contained; executes chunked prediction pipeline with atomic CSV export and direct-prediction parity.",
+      "localVerified": true,
+      "externalCellsNote": "None (100% locally runnable).",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "9cb26ec74040d469513164a41ada1d522d9658d96f8c72204c62e3d5c734e0a9"
+    },
+    {
+      "id": "NB13",
+      "unit": 4,
+      "title": "Understanding APIs, HTTP and JSON",
+      "filePath": "notebooks/Unit-4/13_Understanding_APIs_HTTP_and_JSON.ipynb",
+      "subtopics": [
+        "4.1.1",
+        "4.1.2",
+        "4.1.3"
+      ],
+      "colabNote": "Self-contained; explores JSON serialization and NumPy scalar conversion traps.",
+      "localVerified": true,
+      "externalCellsNote": "None (100% locally runnable).",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "5000375ac3ff3028002e02f21c4e5de1ac9da7b28bf1e6fa996491e258bc838c"
+    },
+    {
+      "id": "NB14",
+      "unit": 4,
+      "title": "Creating a Machine Learning API Using Flask",
+      "filePath": "notebooks/Unit-4/14_Creating_a_Machine_Learning_API_using_Flask.ipynb",
+      "subtopics": [
+        "4.2.1",
+        "4.2.2",
+        "4.2.3",
+        "4.4.1"
+      ],
+      "colabNote": "Uses notebook-safe app.test_client() without starting a blocking server; Colab localhost note included.",
+      "localVerified": true,
+      "externalCellsNote": "None (100% locally runnable via test_client).",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "4f7dc4cca54ef9eaab6399d04104c708597b658a6b53300c5f33438d8bffdd59"
+    },
+    {
+      "id": "NB15",
+      "unit": 4,
+      "title": "Consuming ML APIs Using Python Requests",
+      "filePath": "notebooks/Unit-4/15_Consuming_ML_APIs_using_Python_Requests.ipynb",
+      "subtopics": [
+        "4.3.1",
+        "4.3.2",
+        "4.4.2",
+        "4.4.3"
+      ],
+      "colabNote": "Uses bounded ephemeral localhost WSGI server + clean shutdown so requests.get()/post() run non-blocking.",
+      "localVerified": true,
+      "externalCellsNote": "None (100% locally runnable).",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "11861a262fcf321fae87a816f19abe68658710210405de5325efc8e6863a1300"
+    },
+    {
+      "id": "NB16",
+      "unit": 4,
+      "title": "End-to-End API Prediction Workflow",
+      "filePath": "notebooks/Unit-4/16_End_to_End_API_Prediction_Workflow.ipynb",
+      "subtopics": [
+        "4.3.1",
+        "4.3.2",
+        "4.3.3",
+        "4.4.1",
+        "4.4.2",
+        "4.4.3"
+      ],
+      "colabNote": "Complete end-to-end Pipeline persistence + Flask batch API + Requests client + CSV export.",
+      "localVerified": true,
+      "externalCellsNote": "None (100% locally runnable).",
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "4f1a98dbcab5c89397d2b6a481a3ce6572a49dc2aec813d222a7b5f6bcae2467"
+    }
+  ]
+}

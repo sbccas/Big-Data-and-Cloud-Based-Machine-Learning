@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { L03ColabDatasetExplorer } from "../../components/labs/L03ColabDatasetExplorer";
+import { isCategoryItemVisible } from "../../lib/contentLoader";
+
+const visible = isCategoryItemVisible("labs", "L03");
+---
+
+<BaseLayout
+  title="L03 — Google Colab & Cloud Dataset Explorer"
+  breadcrumbs={[
+    { label: "Interactive Labs", href: "labs/" },
+    { label: "L03 Colab & Dataset Explorer" },
+  ]}
+>
+  {visible ? (
+    <L03ColabDatasetExplorer client:load />
+  ) : (
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-sm text-[var(--text-muted)]">
+      Interactive Lab L03 is awaiting faculty approval for production
+      publication.
+    </div>
+  )}
+</BaseLayout>

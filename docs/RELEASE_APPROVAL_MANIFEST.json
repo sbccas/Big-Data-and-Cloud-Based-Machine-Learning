@@ -1,0 +1,529 @@
+{
+  "schemaVersion": "2.0.0",
+  "courseCode": "603",
+  "lastReviewed": "2026-12-17",
+  "releaseCandidateVersion": "1.0.0",
+  "policyNote": "Website candidate & production gates protect public static builds only (and completely omit restricted /faculty/ routes and files). Original private repository history contains 5 restricted faculty files; external public release must use Strategy A allowlist sanitized export with fresh Git history.",
+  "releaseGates": {
+    "gate1_technicalCompletion": {
+      "label": "Gate 1 — Technical Completion",
+      "cleared": true,
+      "status": "technically_approved_and_formally_closed"
+    },
+    "gate2_dependencySecurity": {
+      "label": "Gate 2 — Dependency Security Clearance",
+      "cleared": true,
+      "status": "cleared_verified_pre_publication_2026_12_17"
+    },
+    "gate3_repositoryPublication": {
+      "label": "Gate 3 — Repository & Git-History Clearance",
+      "cleared": true,
+      "status": "sanitized_strategy_a_public_export_verified_2026_12_17"
+    },
+    "gate4_facultyAcademicApproval": {
+      "label": "Gate 4 — Faculty Academic Approval",
+      "cleared": true,
+      "status": "faculty_approved_version_bound_2026_12_17"
+    },
+    "gate5_backupAndRecovery": {
+      "label": "Gate 5 — Backup and Recovery Verification",
+      "cleared": true,
+      "status": "owner_accepted_offline_archival_2026_12_17"
+    },
+    "gate6_githubPublicationAuth": {
+      "label": "Gate 6 — GitHub Publication Authorization",
+      "cleared": false,
+      "status": "locked_requires_explicit_owner_permission"
+    },
+    "gate7_websiteDeploymentAuth": {
+      "label": "Gate 7 — Website Deployment Authorization",
+      "cleared": false,
+      "status": "locked_requires_explicit_owner_permission"
+    }
+  },
+  "resources": {
+    "lessons": [
+      {
+        "id": "1.1",
+        "path": "2_Lecture_Notes/Unit-1/1.1_Introduction_to_Cloud_Computing.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "31e53f802696e2756f99a5042d84c4c0a64a45f38ea86667dd079a7978e35c36"
+      },
+      {
+        "id": "1.2",
+        "path": "2_Lecture_Notes/Unit-1/1.2_Cloud_Storage_for_Large_Datasets.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "a3f2178025909eab2483ce497cbc6ae903e3d6ab946b8e79d34bb72755a035c9"
+      },
+      {
+        "id": "1.3",
+        "path": "2_Lecture_Notes/Unit-1/1.3_Working_with_Cloud_Based_Notebooks.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "c05f574f5e5fe4aa833cd65a98de28e9f6d1eff9a589b7d911b8ce5def10ba4b"
+      },
+      {
+        "id": "1.4",
+        "path": "2_Lecture_Notes/Unit-1/1.4_Practical_Commands_and_Functions.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "c7fa0a7e67f6f1edd2b01aa37815f31810deb4b8fedf6da7ed4e806f0b1919e4"
+      },
+      {
+        "id": "2.1",
+        "path": "2_Lecture_Notes/Unit-2/2.1_Introduction_to_Model_Deployment.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "bc49b2a692646e7452256ed5bedb09493fa30bd5b5e444369837c4670f55e92c"
+      },
+      {
+        "id": "2.2",
+        "path": "2_Lecture_Notes/Unit-2/2.2_Model_Serialization_Techniques.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "4a3cfd8998b610c80cbe481110699c1cf03bb68faa14c0dd044d05eb69541e3a"
+      },
+      {
+        "id": "2.3",
+        "path": "2_Lecture_Notes/Unit-2/2.3_Deploying_Models_using_Python.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "af9d5a70d0bfc1b033672830a9dcd82fb01e361773ac937292b02554c100b634"
+      },
+      {
+        "id": "2.4",
+        "path": "2_Lecture_Notes/Unit-2/2.4_Practical_Commands_and_Functions.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "fdc661ad79632b1063861e2b6f295044a405de449a3e93dbbb977d24a622a42e"
+      },
+      {
+        "id": "3.1",
+        "path": "2_Lecture_Notes/Unit-3/3.1_Accessing_Large_Datasets_from_Cloud.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "335a71fc323af8bc9eaf87ee014419983d21acac9d6eb4944676c575b2de4bd3"
+      },
+      {
+        "id": "3.2",
+        "path": "2_Lecture_Notes/Unit-3/3.2_Data_Processing_for_Prediction.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "5fb4e07fd8416180116c4ad246f2bf9a787bb3ca47b013c72e01643abf933b95"
+      },
+      {
+        "id": "3.3",
+        "path": "2_Lecture_Notes/Unit-3/3.3_Using_Deployed_Models_with_Cloud_Data.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "2f7bcc2307f22674bf60427df6c212e9295ae9d0da76fc8f54fe0f597cc45e72"
+      },
+      {
+        "id": "3.4",
+        "path": "2_Lecture_Notes/Unit-3/3.4_Practical_Commands_and_Functions.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "0a83c64b401ed49266e80ffcbc6385479cd2b65eb207d48d44b5a3d28b8a4437"
+      },
+      {
+        "id": "4.1",
+        "path": "2_Lecture_Notes/Unit-4/4.1_Introduction_to_APIs_for_Machine_Learning.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "8ce2ca336659c162b20637207d29467aa15d4a627337bf7ac274ff5a4caecbfd"
+      },
+      {
+        "id": "4.2",
+        "path": "2_Lecture_Notes/Unit-4/4.2_Creating_Simple_ML_APIs.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "59a976402d8b4d77a997fad4d24db26300ff52cb4ee7a051e4215527c7361fa0"
+      },
+      {
+        "id": "4.3",
+        "path": "2_Lecture_Notes/Unit-4/4.3_Integrating_APIs_with_Cloud_Data.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "99fb588ca7212d741155c9d2b98585bb7a6d99cc97cb684649f108732b90e3ab"
+      },
+      {
+        "id": "4.4",
+        "path": "2_Lecture_Notes/Unit-4/4.4_Practical_Commands_and_Functions.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "c88a4ae2256f574e77c2b486740c04cb017aa2c58fad14ff489cf73261dbaa6d"
+      }
+    ],
+    "labs": [
+      {
+        "id": "L01",
+        "path": "website/src/components/labs/L01CloudComputingExplorer.tsx",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "49fd544d4a08822e3c7e6cc4a18fe0ce3d77628bd59eb81a29154929b3e86a7c"
+      },
+      {
+        "id": "L02",
+        "path": "website/src/components/labs/L02CloudStorageSimulator.tsx",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "3052ff4fab0dff5a5b1e9454e9cf8f26950632a203d90afe4646eba4ee2643bc"
+      },
+      {
+        "id": "L03",
+        "path": "website/src/components/labs/L03ColabDatasetExplorer.tsx",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "54c3fbe967be094f156206062fe3e9f19a7e799dffc0ca0874814b432bd13eae"
+      },
+      {
+        "id": "L04",
+        "path": "website/src/components/labs/L04DeploymentWorkflowVisualizer.tsx",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "b96a9000da14aad9eadb4d48a907015703d0a27f477f9fbc660884c90ccd7d3e"
+      },
+      {
+        "id": "L05",
+        "path": "website/src/components/labs/L05PickleJoblibExplorer.tsx",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "6dc9768b52b740a00681663dcb35b08cb4eb82091e44540ff1d140de1006d16f"
+      },
+      {
+        "id": "L06",
+        "path": "website/src/components/labs/L06PredictionExplorer.tsx",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "0a907f45a2922ef9d69810aa355dd5c7c7bb8801c8757fc38362cf925c1942a2"
+      },
+      {
+        "id": "L07",
+        "path": "website/src/components/labs/L07BatchProcessingSimulator.tsx",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "3016ff71f64b1ab0d44d4763a3f77cad7fc232fe5722b931c49261142a3f930a"
+      },
+      {
+        "id": "L08",
+        "path": "website/src/components/labs/L08FeatureScalingVisualizer.tsx",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "cb95c5c28dcd610d1653526b6a1117fc531e660602e386e44a48bd51effe846c"
+      },
+      {
+        "id": "L09",
+        "path": "website/src/components/labs/L09CloudPredictionPipeline.tsx",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "c1d95b3ba75ddd5e58bc8a7ba51309b406044da27fb0cde736343a2ac76be957"
+      },
+      {
+        "id": "L10",
+        "path": "website/src/components/labs/L10HttpRequestResponseExplorer.tsx",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "1e4172e28ba0b51351791ec57b8b52e659cfa4d2343f2da86954baa6b39893bb"
+      },
+      {
+        "id": "L11",
+        "path": "website/src/components/labs/L11FlaskApiSimulator.tsx",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "7fd51ce387c36ca19976fcf64f95e067dd1eaf879822405ce8061886a6d944d7"
+      },
+      {
+        "id": "L12",
+        "path": "website/src/components/labs/L12EndToEndArchitectureExplorer.tsx",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "77f2d182621d92141333593d7095e1e3eb28f32c8bd9d622cd9cdc4aaea56a79"
+      }
+    ],
+    "practicals": {
+      "manifests": [
+        {
+          "unit": 1,
+          "manifestPath": "3_Projects_Presentations/Practical_Programs/Unit-1/manifest.json",
+          "parentApproved": true
+        },
+        {
+          "unit": 2,
+          "manifestPath": "3_Projects_Presentations/Practical_Programs/Unit-2/manifest.json",
+          "parentApproved": true
+        },
+        {
+          "unit": 3,
+          "manifestPath": "3_Projects_Presentations/Practical_Programs/Unit-3/manifest.json",
+          "parentApproved": true
+        },
+        {
+          "unit": 4,
+          "manifestPath": "3_Projects_Presentations/Practical_Programs/Unit-4/manifest.json",
+          "parentApproved": true
+        }
+      ]
+    },
+    "notebooks": {
+      "manifestPath": "notebooks/manifest.json",
+      "parentApproved": true
+    },
+    "mcqBanks": [
+      {
+        "id": "unit-1-quiz",
+        "path": "5_QuestionBank/unit-1-mcqs.json",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "308c9c0340badd05b032cb9606e0096a947308a62db59313ba55a97ede905b83"
+      },
+      {
+        "id": "unit-2-quiz",
+        "path": "5_QuestionBank/unit-2-mcqs.json",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "1de9db84fc80e41a23dd2cf24c295bfa97307eedf3187b5ca874bfec0a5998cc"
+      },
+      {
+        "id": "unit-3-quiz",
+        "path": "5_QuestionBank/unit-3-mcqs.json",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "219f335ff0779b6c5d5e0a6ea833604a79761c75b7c8247b3cd28264ad022f23"
+      },
+      {
+        "id": "unit-4-quiz",
+        "path": "5_QuestionBank/unit-4-mcqs.json",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "70956740bda0457d86f4065d18df3b434750b107b8f33b57201b36ed9a87f486"
+      }
+    ],
+    "assignments": [
+      {
+        "id": "unit-1-assignment",
+        "path": "4_Assignments/Unit-1_Assignment.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "404226abdcbbcb6d058fdcc99b7868b568762c218cf4aa9ec8f33a0227fb9e39"
+      },
+      {
+        "id": "unit-2-assignment",
+        "path": "4_Assignments/Unit-2_Assignment.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "6262c30e659f34a0923adb85edcfdf236747b617c522500b67ea14050fe24006"
+      },
+      {
+        "id": "unit-3-assignment",
+        "path": "4_Assignments/Unit-3_Assignment.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "e6e658eb94e5524b91b85a58b70b46609b3283dd89e7f7f45fd1d930439b09ee"
+      },
+      {
+        "id": "unit-4-assignment",
+        "path": "4_Assignments/Unit-4_Assignment.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "21f48542cd252a2d4f8fc2c005e662385195ac67380edb7393f790b31a36676c"
+      }
+    ],
+    "questionBanks": [
+      {
+        "id": "unit-1-question-bank",
+        "path": "5_QuestionBank/Unit-1_Question_Bank_and_Viva.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "181dda2dfc190e38887e227400e226b8136a6ed8960ae5d90912836274fb6af6"
+      },
+      {
+        "id": "unit-2-question-bank",
+        "path": "5_QuestionBank/Unit-2_Question_Bank_and_Viva.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "466329feec32d82d3f7f8841beaace9716d633463b0b3522ff99d95f80b286c7"
+      },
+      {
+        "id": "unit-3-question-bank",
+        "path": "5_QuestionBank/Unit-3_Question_Bank_and_Viva.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "736a34be4f4e66dfb214dab0ff54593da1d839b98f9c1ba038db94ea062a3eff"
+      },
+      {
+        "id": "unit-4-question-bank",
+        "path": "5_QuestionBank/Unit-4_Question_Bank_and_Viva.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "500440f31e17f5635b963bb0f046264ba7873877eef896f46e017e9c1c947a9e"
+      },
+      {
+        "id": "practical-viva-prep",
+        "path": "5_QuestionBank/Practical_and_Viva_Preparation_Pack.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "4aa1917fe064a10626405522ecf59797fd0deb90451b219db58fa5b6ed8be916"
+      }
+    ],
+    "mockExams": [
+      {
+        "id": "mock-exam-01",
+        "path": "5_QuestionBank/Mock_Exams/Mock_Exam_01_Foundations_to_APIs.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "a6fbb5a74c1de80a4d390982495539450c05ae8ac05a847890e04107b903797f"
+      },
+      {
+        "id": "mock-exam-02",
+        "path": "5_QuestionBank/Mock_Exams/Mock_Exam_02_Applied_CloudML_Pipelines.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "8fdbf9224120c4acdb4184f7d255303b40aa0539a2affce24a4320313c426da2"
+      },
+      {
+        "id": "mock-exam-03",
+        "path": "5_QuestionBank/Mock_Exams/Mock_Exam_03_Troubleshooting_and_Architecture.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "96b4cdbe6f48f6bf5be998e86afd824f41e1803a9ffeec18a59f6a03c72be646"
+      }
+    ],
+    "revisionResources": [
+      {
+        "id": "unit-1-revision",
+        "path": "5_QuestionBank/Unit-1_Quick_Revision_Sheet.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "503aa5440de1b2ab51d7b5d389615aabb663ae8a2acb2b8e38225f7747b1321d"
+      },
+      {
+        "id": "unit-2-revision",
+        "path": "5_QuestionBank/Unit-2_Quick_Revision_Sheet.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "49df283ad5a1344855d03e2ca055e6233ecf2af17b39ab282fe042e3415b97da"
+      },
+      {
+        "id": "unit-3-revision",
+        "path": "5_QuestionBank/Unit-3_Quick_Revision_Sheet.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "49650ac97f695e2dcd0945c69f986268c5e9609d35602185162edfe78e13b120"
+      },
+      {
+        "id": "unit-4-revision",
+        "path": "5_QuestionBank/Unit-4_Quick_Revision_Sheet.md",
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "1e7f5ea3f5efe4f701a6e3c7512af3d678a1a7388d46b2fb1e115af6df3bd879"
+      }
+    ],
+    "facultyResources": [],
+    "downloadableDatasets": {
+      "parentApproved": true,
+      "files": [
+        "datasets/cloud_storage_inventory.csv",
+        "datasets/cloud_ml_jobs.json",
+        "datasets/student_cloud_notes.txt",
+        "datasets/sensor_telemetry_large_sample.csv",
+        "datasets/iris_new_samples.csv",
+        "datasets/iris_model_fixture.json",
+        "datasets/iris_batch_valid.csv",
+        "datasets/iris_batch_with_errors.csv",
+        "datasets/iris_cloud_batch_1000.csv",
+        "datasets/iris_batch_expected_predictions.csv",
+        "datasets/iris_api_sample_request.json",
+        "datasets/iris_api_batch_request.json",
+        "datasets/iris_api_expected_responses.json"
+      ],
+      "approvedContentSha256": "b8dceeb513a0bdd9bdf9641f938af48b6ce9793bf56974e1ff9e9d37489cf06f"
+    },
+    "miniProjects": [
+      {
+        "id": "MP01",
+        "unit": 2,
+        "title": "Mini Project 1 — Reusable Iris Flower Classification Model",
+        "baseDir": "3_Projects_Presentations/Mini_Projects/MP01_Iris_Model_Deployment",
+        "packageZipName": "mp01-iris-model-deployment-package.zip",
+        "files": [
+          "3_Projects_Presentations/Mini_Projects/MP01_Iris_Model_Deployment/README.md",
+          "3_Projects_Presentations/Mini_Projects/MP01_Iris_Model_Deployment/train_model.py",
+          "3_Projects_Presentations/Mini_Projects/MP01_Iris_Model_Deployment/predict_cli.py",
+          "3_Projects_Presentations/Mini_Projects/MP01_Iris_Model_Deployment/sample_inputs.csv",
+          "3_Projects_Presentations/Mini_Projects/MP01_Iris_Model_Deployment/requirements.txt"
+        ],
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "7bb798ddd1f574d22f5243b4b1e352f58660f742dc088f0eafbd0519912ae95d"
+      },
+      {
+        "id": "MP02",
+        "unit": 3,
+        "title": "Mini Project 2 — Automated Cloud Batch Prediction Pipeline",
+        "baseDir": "3_Projects_Presentations/Mini_Projects/MP02_Cloud_Batch_Prediction",
+        "packageZipName": "mp02-cloud-batch-prediction-package.zip",
+        "files": [
+          "3_Projects_Presentations/Mini_Projects/MP02_Cloud_Batch_Prediction/README.md",
+          "3_Projects_Presentations/Mini_Projects/MP02_Cloud_Batch_Prediction/requirements.txt",
+          "3_Projects_Presentations/Mini_Projects/MP02_Cloud_Batch_Prediction/train_model.py",
+          "3_Projects_Presentations/Mini_Projects/MP02_Cloud_Batch_Prediction/batch_predict.py",
+          "3_Projects_Presentations/Mini_Projects/MP02_Cloud_Batch_Prediction/generate_sample_data.py",
+          "3_Projects_Presentations/Mini_Projects/MP02_Cloud_Batch_Prediction/sample_inputs.csv",
+          "3_Projects_Presentations/Mini_Projects/MP02_Cloud_Batch_Prediction/sample_invalid_inputs.csv"
+        ],
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "44c87bb5700472a92efd675200b75642267fbc9b0b70a5835a13456d5d9a7dfe"
+      },
+      {
+        "id": "MP03",
+        "unit": 4,
+        "title": "Mini Project 3 — Flask ML Prediction API & Client",
+        "baseDir": "3_Projects_Presentations/Mini_Projects/MP03_Flask_ML_Prediction_API",
+        "packageZipName": "mp03-flask-ml-prediction-api-package.zip",
+        "files": [
+          "3_Projects_Presentations/Mini_Projects/MP03_Flask_ML_Prediction_API/README.md",
+          "3_Projects_Presentations/Mini_Projects/MP03_Flask_ML_Prediction_API/requirements.txt",
+          "3_Projects_Presentations/Mini_Projects/MP03_Flask_ML_Prediction_API/train_model.py",
+          "3_Projects_Presentations/Mini_Projects/MP03_Flask_ML_Prediction_API/ml_utils.py",
+          "3_Projects_Presentations/Mini_Projects/MP03_Flask_ML_Prediction_API/app.py",
+          "3_Projects_Presentations/Mini_Projects/MP03_Flask_ML_Prediction_API/predict_client.py",
+          "3_Projects_Presentations/Mini_Projects/MP03_Flask_ML_Prediction_API/sample_request.json",
+          "3_Projects_Presentations/Mini_Projects/MP03_Flask_ML_Prediction_API/sample_batch_request.json",
+          "3_Projects_Presentations/Mini_Projects/MP03_Flask_ML_Prediction_API/sample_response.json"
+        ],
+        "status": "faculty_approved",
+        "facultyApproved": true,
+        "approvedContentSha256": "6020113ff38bda6669e2376593a9cb4d07236e1ebe942ca76bbb5b76c195afd0"
+      }
+    ],
+    "capstone": {
+      "id": "capstone-cloud-ml-service",
+      "title": "Flagship Capstone — Cloud-Based Machine Learning Prediction Service",
+      "baseDir": "3_Projects_Presentations/Capstone_Project/Cloud_Based_ML_Prediction_Service",
+      "packageZipName": "capstone-cloud-ml-service-package.zip",
+      "files": [
+        "3_Projects_Presentations/Capstone_Project/Cloud_Based_ML_Prediction_Service/README.md",
+        "3_Projects_Presentations/Capstone_Project/Cloud_Based_ML_Prediction_Service/ARCHITECTURE_AND_GUIDE.md",
+        "3_Projects_Presentations/Capstone_Project/Cloud_Based_ML_Prediction_Service/requirements.txt",
+        "3_Projects_Presentations/Capstone_Project/Cloud_Based_ML_Prediction_Service/service_core.py",
+        "3_Projects_Presentations/Capstone_Project/Cloud_Based_ML_Prediction_Service/train_pipeline.py",
+        "3_Projects_Presentations/Capstone_Project/Cloud_Based_ML_Prediction_Service/batch_pipeline.py",
+        "3_Projects_Presentations/Capstone_Project/Cloud_Based_ML_Prediction_Service/api_server.py",
+        "3_Projects_Presentations/Capstone_Project/Cloud_Based_ML_Prediction_Service/client_cli.py",
+        "3_Projects_Presentations/Capstone_Project/Cloud_Based_ML_Prediction_Service/templates/index.html",
+        "3_Projects_Presentations/Capstone_Project/Cloud_Based_ML_Prediction_Service/sample_inputs.csv",
+        "3_Projects_Presentations/Capstone_Project/Cloud_Based_ML_Prediction_Service/sample_api_request.json"
+      ],
+      "status": "faculty_approved",
+      "facultyApproved": true,
+      "approvedContentSha256": "e5ee19fa0d4532a6d0e4dc0c3c53579dd8f48e6347cfd0f9ed2c7c195bd10623"
+    },
+    "derivedEbooks": {
+      "manifestPath": "6_eBooks_ExtraResources/Student_eBook/ebook.manifest.json",
+      "inheritanceRule": "Derived eBook PDFs never carry independent approval; each PDF inherits approval strictly from every constituent lesson, practical, notebook, lab, mini project, capstone, and revision sheet."
+    }
+  }
+}

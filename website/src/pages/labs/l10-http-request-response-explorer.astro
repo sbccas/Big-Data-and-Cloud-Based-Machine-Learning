@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { L10HttpRequestResponseExplorer } from "../../components/labs/L10HttpRequestResponseExplorer";
+import { isCategoryItemVisible } from "../../lib/contentLoader";
+
+const visible = isCategoryItemVisible("labs", "L10");
+---
+
+<BaseLayout
+  title="L10 — HTTP Request and Response Explorer"
+  breadcrumbs={[
+    { label: "Interactive Labs", href: "labs/" },
+    { label: "L10 HTTP Request and Response Explorer" },
+  ]}
+>
+  {visible ? (
+    <L10HttpRequestResponseExplorer client:load />
+  ) : (
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-sm text-[var(--text-muted)]">
+      Interactive Lab L10 is awaiting faculty approval for production
+      publication.
+    </div>
+  )}
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { L05PickleJoblibExplorer } from "../../components/labs/L05PickleJoblibExplorer";
+import { isCategoryItemVisible } from "../../lib/contentLoader";
+
+const visible = isCategoryItemVisible("labs", "L05");
+---
+
+<BaseLayout
+  title="L05 — Pickle & Joblib Explorer"
+  breadcrumbs={[
+    { label: "Interactive Labs", href: "labs/" },
+    { label: "L05 Pickle & Joblib Explorer" },
+  ]}
+>
+  {visible ? (
+    <L05PickleJoblibExplorer client:load />
+  ) : (
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-sm text-[var(--text-muted)]">
+      Interactive Lab L05 is awaiting faculty approval for production
+      publication.
+    </div>
+  )}
+</BaseLayout>

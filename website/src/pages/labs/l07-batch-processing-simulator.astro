@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { L07BatchProcessingSimulator } from "../../components/labs/L07BatchProcessingSimulator";
+import { isCategoryItemVisible } from "../../lib/contentLoader";
+
+const visible = isCategoryItemVisible("labs", "L07");
+---
+
+<BaseLayout
+  title="L07 — Big Data Batch Processing Simulator"
+  breadcrumbs={[
+    { label: "Interactive Labs", href: "labs/" },
+    { label: "L07 Big Data Batch Processing Simulator" },
+  ]}
+>
+  {visible ? (
+    <L07BatchProcessingSimulator client:load />
+  ) : (
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-sm text-[var(--text-muted)]">
+      Interactive Lab L07 is awaiting faculty approval for production
+      publication.
+    </div>
+  )}
+</BaseLayout>

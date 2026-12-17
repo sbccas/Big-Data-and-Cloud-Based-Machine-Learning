@@ -1,0 +1,204 @@
+[
+  {
+    "term": "Cloud Computing",
+    "unit": 1,
+    "subtopicId": "1.1.1",
+    "definition": "On-demand delivery of computing power, storage, databases, networking, and analytics over the internet with pay-as-you-go resource allocation instead of owning physical servers.",
+    "example": "Launching a GPU runtime in Google Colab or an Amazon EC2 instance."
+  },
+  {
+    "term": "Elasticity & Scalability",
+    "unit": 1,
+    "subtopicId": "1.1.2",
+    "definition": "The ability of cloud infrastructure to expand or shrink compute and storage resources dynamically as dataset volume or ML training demand changes."
+  },
+  {
+    "term": "Object Storage",
+    "unit": 1,
+    "subtopicId": "1.2.1",
+    "definition": "A cloud storage architecture (such as AWS S3, Google Cloud Storage, or Azure Blob Storage) that stores files as immutable objects inside buckets/containers with unique keys and rich metadata rather than deep folder hierarchies.",
+    "example": "s3://sbccas-ml-datasets/unit1/cloud_storage_inventory.csv"
+  },
+  {
+    "term": "Distributed Storage",
+    "unit": 1,
+    "subtopicId": "1.2.1",
+    "definition": "Storing large datasets across multiple networked storage nodes with replication or erasure coding for durability, fault tolerance, and parallel throughput."
+  },
+  {
+    "term": "Partitioning & Replication",
+    "unit": 1,
+    "subtopicId": "1.2.2",
+    "definition": "Conceptual strategies where large files or datasets are divided into smaller logical segments (partitioning) and copied across zones or nodes (replication) to improve fault tolerance and parallel reads."
+  },
+  {
+    "term": "Google Colab",
+    "unit": 1,
+    "subtopicId": "1.3.1",
+    "definition": "A hosted Jupyter notebook service running on Google-managed cloud virtual machines that requires zero local Python setup and supports optional GPU/TPU runtimes."
+  },
+  {
+    "term": "drive.mount()",
+    "unit": 1,
+    "subtopicId": "1.4.1",
+    "definition": "Colab utility function from `google.colab.drive` that attaches a user's Google Drive to the notebook container filesystem (commonly at `/content/drive`) after interactive authorization.",
+    "example": "drive.mount('/content/drive')"
+  },
+  {
+    "term": "os.listdir()",
+    "unit": 1,
+    "subtopicId": "1.4.2",
+    "definition": "Standard Python `os` module function that returns a list of filenames and subdirectories inside a given filesystem path.",
+    "example": "os.listdir('/content/drive/MyDrive/datasets')"
+  },
+  {
+    "term": "open()",
+    "unit": 1,
+    "subtopicId": "1.4.2",
+    "definition": "Built-in Python function to open a file handle for reading or writing; best paired with a `with` context manager so the file descriptor closes automatically.",
+    "example": "with open('datasets/student_cloud_notes.txt', 'r', encoding='utf-8') as f: text = f.read()"
+  },
+  {
+    "term": "pandas.read_csv()",
+    "unit": 1,
+    "subtopicId": "1.4.3",
+    "definition": "Pandas function that parses comma-separated (or delimiter-separated) files from local paths, mounted cloud drives, or supported URLs into a DataFrame, with optional `chunksize` for large files.",
+    "example": "df = pd.read_csv('datasets/cloud_storage_inventory.csv')"
+  },
+  {
+    "term": "pandas.read_json()",
+    "unit": 1,
+    "subtopicId": "1.4.3",
+    "definition": "Pandas function that reads JSON strings, local JSON files, or JSON-lines (`lines=True`) streams into a tabular DataFrame or Series.",
+    "example": "df = pd.read_json('datasets/cloud_ml_jobs.json')"
+  },
+  {
+    "term": "Model Deployment",
+    "unit": 2,
+    "subtopicId": "2.1.1",
+    "definition": "Packaging a trained ML model alongside preprocessing and metadata so external scripts, batch jobs, or services can run inference on unseen data without re-training."
+  },
+  {
+    "term": "Training vs. Inference",
+    "unit": 2,
+    "subtopicId": "2.1.2",
+    "definition": "Training calls fit() on labeled (X_train, y_train) to learn parameters; inference calls transform() and predict() on new unlabeled X_new using frozen weights."
+  },
+  {
+    "term": "Model Serialization",
+    "unit": 2,
+    "subtopicId": "2.2.1",
+    "definition": "Converting an in-memory fitted Python estimator and its learned state attributes (coef_, intercept_, classes_, scaler mean_/scale_) into a binary byte stream for persistence."
+  },
+  {
+    "term": "pickle.dump() & pickle.load()",
+    "unit": 2,
+    "subtopicId": "2.4.1",
+    "definition": "Standard-library Python functions for serializing and restoring objects using binary file handles ('wb' and 'rb'). Never call pickle.load() on untrusted files.",
+    "example": "with open('model.pkl', 'wb') as f: pickle.dump(model, f)"
+  },
+  {
+    "term": "joblib.dump() & joblib.load()",
+    "unit": 2,
+    "subtopicId": "2.4.2",
+    "definition": "Persistence functions accepting file paths directly, supporting zlib compression (compress=3) and efficient NumPy array storage. Carry the same arbitrary-code hazard as Pickle on untrusted files.",
+    "example": "joblib.dump(pipeline, 'iris.joblib', compress=3)"
+  },
+  {
+    "term": "Scikit-learn Pipeline",
+    "unit": 2,
+    "subtopicId": "2.3.1",
+    "definition": "A composite estimator chaining preprocessing transformers (such as StandardScaler) and a classifier so training scaling statistics travel with the model and apply automatically during predict()."
+  },
+  {
+    "term": "NotFittedError",
+    "unit": 2,
+    "subtopicId": "2.3.2",
+    "definition": "Scikit-learn exception raised when predict() or predict_proba() is called on an estimator that has not yet been fitted or restored from a trained artifact."
+  },
+  {
+    "term": "model.predict()",
+    "unit": 2,
+    "subtopicId": "2.4.3",
+    "definition": "Scikit-learn method returning a 1D array of discrete predicted class labels (or numeric targets) for 2D input samples of shape (n_samples, n_features)."
+  },
+  {
+    "term": "model.predict_proba() & classes_",
+    "unit": 2,
+    "subtopicId": "2.4.3",
+    "definition": "Method returning a 2D array (n_samples, n_classes) of estimated class probabilities whose column j corresponds strictly to model.classes_[j]. Not available on every estimator (e.g., LinearSVC)."
+  },
+  {
+    "term": "pd.read_csv(..., chunksize=...)",
+    "unit": 3,
+    "subtopicId": "3.1.3",
+    "definition": "Returns a TextFileReader iterator yielding consecutive DataFrames of at most chunksize rows, reducing peak RAM usage on a single machine (sequential streaming, not distributed cluster processing).",
+    "example": "for i, chunk in enumerate(pd.read_csv(path, chunksize=250)): process(chunk)"
+  },
+  {
+    "term": "DataFrame.to_csv(..., mode, header)",
+    "unit": 3,
+    "subtopicId": "3.3.2",
+    "definition": "Exports DataFrames to CSV cleanly. In chunked pipelines, chunk 0 uses mode='w', header=True and chunks 1+ use mode='a', header=False with index=False to prevent repeated headers or unnamed index columns."
+  },
+  {
+    "term": "DataFrame.apply() vs. Vectorization",
+    "unit": 3,
+    "subtopicId": "3.4.1",
+    "definition": "apply() invokes custom Python callbacks row- or series-wise (useful for review-tier flags), whereas vectorized arithmetic executes in compiled array loops and is normally much faster on numeric transforms."
+  },
+  {
+    "term": "StandardScaler().transform()",
+    "unit": 3,
+    "subtopicId": "3.4.2",
+    "definition": "Applies fitted training attributes via z = (x - mean_) / scale_ (ddof=0; zero-variance features divide by 1.0). Never re-fit on inference inputs and never scale again before a Pipeline that already scales."
+  },
+  {
+    "term": "Atomic Batch Output (.tmp + os.replace)",
+    "unit": 3,
+    "subtopicId": "3.3.3",
+    "definition": "Writing chunked CSV results into a temporary file first and calling os.replace() only after all batches succeed guarantees downstream consumers never observe partial/corrupted files."
+  },
+  {
+    "term": "ML Prediction API vs. GUI",
+    "unit": 4,
+    "subtopicId": "4.1.1",
+    "definition": "A GUI serves visual screens for humans; a stateless ML HTTP API exchanges structured JSON payloads for software-to-software inference without shipping model weights to every client."
+  },
+  {
+    "term": "HTTP Status Codes (400 / 405 / 415 / 422 / 503)",
+    "unit": 4,
+    "subtopicId": "4.2.3",
+    "definition": "Semantic HTTP status contract for ML endpoints: 400 (malformed JSON, missing/unexpected fields, wrong field type, or missing JSON Content-Type), 405 (wrong HTTP verb), 413 (oversized request), 422 (out-of-range or non-finite features), 503 (model not ready/unloaded)."
+  },
+  {
+    "term": "Flask() & @app.route()",
+    "unit": 4,
+    "subtopicId": "4.4.1",
+    "definition": "Flask(__name__) instantiates the WSGI application object once; its route() method is used as the @app.route('/path', methods=[...]) decorator binding URL paths and HTTP methods to handler functions."
+  },
+  {
+    "term": "flask.request (Context Proxy)",
+    "unit": 4,
+    "subtopicId": "4.4.1",
+    "definition": "A thread/context-local proxy object (not a standalone callable function) exposing the active HTTP request's JSON payload via request.get_json(silent=True), headers, and HTTP method."
+  },
+  {
+    "term": "jsonify() & Native Python Types",
+    "unit": 4,
+    "subtopicId": "4.4.1",
+    "definition": "Constructs a Flask Response with Content-Type: application/json. Explicitly cast NumPy predictions/probabilities with str() and float() to ensure clean JSON encoding."
+  },
+  {
+    "term": "requests.get() & requests.post()",
+    "unit": 4,
+    "subtopicId": "4.4.2",
+    "definition": "HTTP client functions used to fetch metadata (/health, /model-info) or post JSON inference records (json=payload). Always pass timeout= and check response.status_code."
+  },
+  {
+    "term": "app.run() & Development Server Boundaries",
+    "unit": 4,
+    "subtopicId": "4.4.3",
+    "definition": "Launches Flask's single-process Werkzeug dev server (wrapped inside if __name__ == '__main__':). Never expose debug=True or Werkzeug dev servers to public production traffic; use Gunicorn/Waitress behind HTTPS."
+  }
+]

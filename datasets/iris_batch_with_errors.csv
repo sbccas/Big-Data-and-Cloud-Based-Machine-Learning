@@ -1,0 +1,9 @@
+record_id,sepal_length_cm,sepal_width_cm,petal_length_cm,petal_width_cm,case_note
+ERR-01,5.1,3.5,1.4,0.2,Valid baseline row
+ERR-02,6.0,,4.5,1.5,Missing sepal_width_cm
+ERR-03,abc,3.0,4.1,1.3,Non-numeric string value
+ERR-04,6.3,-2.5,5.1,1.9,Negative measurement
+ERR-05,0.0,3.1,1.5,0.2,Zero measurement boundary
+ERR-06,5.8,2.9,inf,1.4,Infinite float literal
+ERR-07,5.1,3.5,1.4,0.2,Duplicate features matching ERR-01
+ERR-08,6.9,3.1,5.4,2.1,Valid trailing row

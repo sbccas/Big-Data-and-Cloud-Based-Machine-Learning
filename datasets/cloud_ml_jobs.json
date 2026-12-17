@@ -1,0 +1,82 @@
+[
+  {
+    "job_id": "JOB-101",
+    "workload": "Batch Feature Ingestion",
+    "provider": "Google Cloud",
+    "compute_tier": "Colab T4 GPU",
+    "storage_source": "Google Drive",
+    "dataset_size_gb": 1.8,
+    "duration_minutes": 14,
+    "status": "completed"
+  },
+  {
+    "job_id": "JOB-102",
+    "workload": "Clickstream ETL",
+    "provider": "AWS",
+    "compute_tier": "EC2 m6i.xlarge",
+    "storage_source": "AWS S3",
+    "dataset_size_gb": 12.5,
+    "duration_minutes": 29,
+    "status": "completed"
+  },
+  {
+    "job_id": "JOB-103",
+    "workload": "Sensor Anomaly Prep",
+    "provider": "Microsoft Azure",
+    "compute_tier": "Azure ML Compute",
+    "storage_source": "Azure Blob",
+    "dataset_size_gb": 6.4,
+    "duration_minutes": 19,
+    "status": "completed"
+  },
+  {
+    "job_id": "JOB-104",
+    "workload": "Customer Churn Scoring",
+    "provider": "AWS",
+    "compute_tier": "EC2 c6i.large",
+    "storage_source": "AWS S3",
+    "dataset_size_gb": 4.2,
+    "duration_minutes": 11,
+    "status": "completed"
+  },
+  {
+    "job_id": "JOB-105",
+    "workload": "Student Lab CSV Exploration",
+    "provider": "Google Cloud",
+    "compute_tier": "Colab CPU Runtime",
+    "storage_source": "Google Drive",
+    "dataset_size_gb": 0.15,
+    "duration_minutes": 3,
+    "status": "completed"
+  },
+  {
+    "job_id": "JOB-106",
+    "workload": "Image Embedding Extraction",
+    "provider": "Google Cloud",
+    "compute_tier": "Vertex AI Workbench",
+    "storage_source": "Cloud Storage Bucket",
+    "dataset_size_gb": 24.0,
+    "duration_minutes": 42,
+    "status": "running"
+  },
+  {
+    "job_id": "JOB-107",
+    "workload": "Demand Forecast Aggregation",
+    "provider": "Microsoft Azure",
+    "compute_tier": "Azure Databricks",
+    "storage_source": "Azure Data Lake",
+    "dataset_size_gb": 18.7,
+    "duration_minutes": 33,
+    "status": "queued"
+  },
+  {
+    "job_id": "JOB-108",
+    "workload": "JSON Log Parsing",
+    "provider": "AWS",
+    "compute_tier": "SageMaker Studio",
+    "storage_source": "AWS S3",
+    "dataset_size_gb": 3.1,
+    "duration_minutes": 8,
+    "status": "completed"
+  }
+]

@@ -1,0 +1,6 @@
+Subject 603: Big Data and Cloud-Based Machine Learning
+Unit 1: Cloud Platforms and Big Data Storage
+Topic 1.4.2: File access commands using os.listdir() and open()
+Cloud storage decouples compute instances from persistent dataset storage.
+Google Colab mounts Google Drive under /content/drive/MyDrive for notebook access.
+Always verify dataset paths and close file handles cleanly using a with-statement.

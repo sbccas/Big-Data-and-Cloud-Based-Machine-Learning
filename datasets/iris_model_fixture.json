@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "1.0.0",
+  "metadata": {
+    "modelType": "Pipeline(StandardScaler + LogisticRegression)",
+    "datasetProvenance": {
+      "dataset": "UCI / Fisher Iris Dataset via sklearn.datasets.load_iris",
+      "rows": 150,
+      "features": [
+        "sepal_length_cm",
+        "sepal_width_cm",
+        "petal_length_cm",
+        "petal_width_cm"
+      ],
+      "classes": [
+        "setosa",
+        "versicolor",
+        "virginica"
+      ],
+      "license": "Scikit-learn BSD-3-Clause bundled public benchmark dataset"
+    },
+    "featureNames": [
+      "sepal_length_cm",
+      "sepal_width_cm",
+      "petal_length_cm",
+      "petal_width_cm"
+    ],
+    "classLabels": [
+      "setosa",
+      "versicolor",
+      "virginica"
+    ],
+    "randomState": 42,
+    "testSize": 0.2,
+    "trainRows": 120,
+    "testRows": 30,
+    "testAccuracy": 0.9333,
+    "softwareVersions": {
+      "python": "3.14.4",
+      "scikit_learn": "1.10.0",
+      "pandas": "3.1.2",
+      "numpy": "2.5.5",
+      "joblib": "1.6.0"
+    }
+  },
+  "preprocessing": {
+    "type": "StandardScaler",
+    "mean": [
+      5.841666666666667,
+      3.048333333333333,
+      3.77,
+      1.2049999999999998
+    ],
+    "scale": [
+      0.8374150039788449,
+      0.44665111913239647,
+      1.7611359970201053,
+      0.7594789880788891
+    ]
+  },
+  "classifier": {
+    "type": "LogisticRegression",
+    "probabilityMethod": "multinomial_softmax",
+    "classes": [
+      "setosa",
+      "versicolor",
+      "virginica"
+    ],
+    "coef": [
+      [
+        -1.088944939782986,
+        1.024207628102346,
+        -1.799056089268691,
+        -1.6862281947599091
+      ],
+      [
+        0.5363365389098381,
+        -0.3604869821175722,
+        -0.20407418434235078,
+        -0.8079570305810894
+      ],
+      [
+        0.552608400873148,
+        -0.6637206459847749,
+        2.0031302736110423,
+        2.4941852253409986
+      ]
+    ],
+    "intercept": [
+      -0.3055867217686772,
+      1.9085555441430202,
+      -1.6029688223743428
+    ]
+  },
+  "referenceCases": [
+    {
+      "sampleId": "IRIS-01",
+      "note": "Typical Setosa",
+      "input": [
+        5.1,
+        3.5,
+        1.4,
+        0.2
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9808127381969154,
+        0.019186992121987802,
+        2.6968109686918113e-07
+      ]
+    },
+    {
+      "sampleId": "IRIS-02",
+      "note": "Compact Setosa",
+      "input": [
+        4.6,
+        3.1,
+        1.5,
+        0.2
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.9727191492429859,
+        0.027280286027541175,
+        5.647294730260954e-07
+      ]
+    },
+    {
+      "sampleId": "IRIS-03",
+      "note": "Typical Versicolor",
+      "input": [
+        6.0,
+        2.9,
+        4.5,
+        1.5
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.014140139527357381,
+        0.7594441366930801,
+        0.2264157237795625
+      ]
+    },
+    {
+      "sampleId": "IRIS-04",
+      "note": "Short Versicolor",
+      "input": [
+        5.5,
+        2.4,
+        3.8,
+        1.1
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.02941040222572585,
+        0.9420547700547204,
+        0.02853482771955392
+      ]
+    },
+    {
+      "sampleId": "IRIS-05",
+      "note": "Typical Virginica",
+      "input": [
+        6.9,
+        3.1,
+        5.4,
+        2.1
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.00011014859735901278,
+        0.08254106259760338,
+        0.9173487888050377
+      ]
+    },
+    {
+      "sampleId": "IRIS-06",
+      "note": "Large Virginica",
+      "input": [
+        7.6,
+        3.0,
+        6.6,
+        2.1
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        1.5357400715104635e-06,
+        0.018099119589113956,
+        0.9818993446708145
+      ]
+    },
+    {
+      "sampleId": "IRIS-07",
+      "note": "Versicolor/Virginica boundary",
+      "input": [
+        6.2,
+        2.8,
+        4.8,
+        1.8
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.0018315692963031059,
+        0.3670676279583348,
+        0.6311008027453622
+      ]
+    },
+    {
+      "sampleId": "IRIS-08",
+      "note": "Close Versicolor/Virginica overlap",
+      "input": [
+        5.9,
+        3.0,
+        5.1,
+        1.8
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        0.003971663306437937,
+        0.3138675003573492,
+        0.6821608363362129
+      ]
+    },
+    {
+      "sampleId": "IRIS-09",
+      "note": "Small-petal borderline",
+      "input": [
+        5.0,
+        2.3,
+        3.3,
+        1.0
+      ],
+      "expectedClass": "versicolor",
+      "expectedProbabilities": [
+        0.09544499624029483,
+        0.8946186342261578,
+        0.009936369533547262
+      ]
+    },
+    {
+      "sampleId": "IRIS-10",
+      "note": "Very small flower edge",
+      "input": [
+        4.3,
+        2.0,
+        1.0,
+        0.1
+      ],
+      "expectedClass": "setosa",
+      "expectedProbabilities": [
+        0.7882563251314654,
+        0.21174049346623933,
+        3.181402295322471e-06
+      ]
+    },
+    {
+      "sampleId": "IRIS-11",
+      "note": "Very large flower edge",
+      "input": [
+        7.9,
+        4.4,
+        6.9,
+        2.5
+      ],
+      "expectedClass": "virginica",
+      "expectedProbabilities": [
+        9.922304355232581e-06,
+        0.005685440095326595,
+        0.9943046376003182
+      ]
+    }
+  ]
+}

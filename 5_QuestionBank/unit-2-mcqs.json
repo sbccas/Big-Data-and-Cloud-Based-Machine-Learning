@@ -1,0 +1,609 @@
+{
+  "id": "unit-2-quiz",
+  "unit": 2,
+  "title": "Unit 2 Self-Assessment Quiz — Model Deployment, Pickle, Joblib & Predictions",
+  "status": "faculty_approved",
+  "facultyApproved": true,
+  "questions": [
+    {
+      "id": "U2-Q01",
+      "unit": 2,
+      "subtopicId": "2.1.1",
+      "difficulty": "foundational",
+      "prompt": "Why is a trained Scikit-learn model inside a Jupyter notebook usually insufficient for real-world end users?",
+      "options": [
+        "Apps need predictions without opening or re-running training notebooks",
+        "Notebooks forbid storing Python dicts alongside models",
+        "Scikit-learn clears fitted weights after ten predict() calls",
+        "Jupyter runtimes cannot read CSV payloads over local paths"
+      ],
+      "correctIndex": 0,
+      "explanation": "Deployment packages a trained model so downstream scripts, apps, or batch jobs can generate predictions without re-training."
+    },
+    {
+      "id": "U2-Q02",
+      "unit": 2,
+      "subtopicId": "2.1.1",
+      "difficulty": "foundational",
+      "prompt": "What is the primary operational benefit of saving a trained model once and loading it for inference?",
+      "options": [
+        "Saving expands dataset row counts automatically on reload",
+        "Inference reuses saved weights rapidly without re-training",
+        "Deserialization removes the need to validate input schemas",
+        "Exported artifacts convert Python models into static HTML"
+      ],
+      "correctIndex": 1,
+      "explanation": "Once parameters are fitted, scoring new observations reuses learned weights instead of re-training."
+    },
+    {
+      "id": "U2-Q03",
+      "unit": 2,
+      "subtopicId": "2.1.1",
+      "difficulty": "applied",
+      "prompt": "Which prediction mode runs a deployed model on a schedule over thousands of stored cloud CSV rows and saves results back to storage?",
+      "options": [
+        "Manual spreadsheet sorting",
+        "Interactive notebook re-fitting",
+        "Offline batch prediction",
+        "Syntax highlighting"
+      ],
+      "correctIndex": 2,
+      "explanation": "Batch prediction scores stored collections of records on a schedule and writes prediction outputs to storage."
+    },
+    {
+      "id": "U2-Q04",
+      "unit": 2,
+      "subtopicId": "2.1.2",
+      "difficulty": "foundational",
+      "prompt": "How do the inputs during ML training differ from inputs during deployment (inference)?",
+      "options": [
+        "Both training and inference pipelines invoke model.fit(X, y)",
+        "Deployment requires true labels y before calling predict()",
+        "Training exclusively uses JSON while inference strictly reads TXT",
+        "Training uses (X, y) pairs; deployment scores unlabeled X_new"
+      ],
+      "correctIndex": 3,
+      "explanation": "During inference, target labels are unknown; the deployed model predicts them from incoming feature records."
+    },
+    {
+      "id": "U2-Q05",
+      "unit": 2,
+      "subtopicId": "2.1.2",
+      "difficulty": "applied",
+      "prompt": "Why is calling StandardScaler().fit_transform(X_new) during model deployment a critical bug?",
+      "options": [
+        "It computes new batch statistics instead of reusing training scaling",
+        "Because StandardScaler rejects floating-point NumPy arrays",
+        "Because fit_transform() truncates columns from CSV DataFrames",
+        "Because it converts supervised classifiers into clustering models"
+      ],
+      "correctIndex": 0,
+      "explanation": "Classifier weights were fitted on training-scaled features; inference must apply the saved training scaler via .transform()."
+    },
+    {
+      "id": "U2-Q06",
+      "unit": 2,
+      "subtopicId": "2.1.2",
+      "difficulty": "analytical",
+      "prompt": "Which Scikit-learn exception is raised if an inference script calls predict(X_new) on a newly instantiated LogisticRegression() that was neither fitted nor loaded?",
+      "options": [
+        "FileNotFoundError",
+        "NotFittedError",
+        "UnboundLocalError",
+        "JSONDecodeError"
+      ],
+      "correctIndex": 1,
+      "explanation": "Calling predict() on an unfitted Scikit-learn estimator raises sklearn.exceptions.NotFittedError."
+    },
+    {
+      "id": "U2-Q07",
+      "unit": 2,
+      "subtopicId": "2.1.2",
+      "difficulty": "applied",
+      "prompt": "Which set of libraries belongs in a minimal local deployment runtime compared to an exploratory notebook environment?",
+      "options": [
+        "Hardware GPU compiler toolchains and video rendering SDKs",
+        "Interactive notebook plotting & markdown widgets exclusively",
+        "Lean inference libraries: python, numpy, pandas, scikit-learn, joblib",
+        "Zero dependencies, since .pkl embeds its own OS interpreter"
+      ],
+      "correctIndex": 2,
+      "explanation": "Deployment environments stay lean by pinning only the dependencies needed to restore and run the model."
+    },
+    {
+      "id": "U2-Q08",
+      "unit": 2,
+      "subtopicId": "2.1.3",
+      "difficulty": "foundational",
+      "prompt": "In a standard ML deployment workflow, what step occurs immediately after evaluating a fitted pipeline on the held-out test split?",
+      "options": [
+        "Deleting all held-out test records to free disk space",
+        "Shuffling target species strings randomly before export",
+        "Calling predict() on uninitialized weights prior to fit()",
+        "Serializing the fitted pipeline and recording version metadata"
+      ],
+      "correctIndex": 3,
+      "explanation": "Once evaluation confirms acceptable quality, the fitted pipeline and companion metadata are serialized for reuse."
+    },
+    {
+      "id": "U2-Q09",
+      "unit": 2,
+      "subtopicId": "2.1.3",
+      "difficulty": "applied",
+      "prompt": "What does a complete ML deployment package include besides the binary .pkl or .joblib file?",
+      "options": [
+        "Feature names/order, class labels, and package version metadata",
+        "Private faculty credentials and OAuth refresh secret tokens",
+        "Full copies of every training row appended to every response",
+        "Static CSS stylesheets and browser favicon binary assets"
+      ],
+      "correctIndex": 0,
+      "explanation": "Explicit schema contracts and pinned dependency metadata keep restored inference consistent and reproducible."
+    },
+    {
+      "id": "U2-Q10",
+      "unit": 2,
+      "subtopicId": "2.1.3",
+      "difficulty": "analytical",
+      "prompt": "How does Unit 2 local deployment prepare students for Unit 4 (Flask ML APIs)?",
+      "options": [
+        "By migrating Scikit-learn weights into relational SQL schemas",
+        "By teaching artifact saving, validation, and scoring that Flask APIs wrap",
+        "By skipping feature preprocessing inside API prediction handlers",
+        "By requiring cloud GPU clusters for single-row HTTP calls"
+      ],
+      "correctIndex": 1,
+      "explanation": "Flask APIs in Unit 4 load the exact same serialized artifacts and inference validation patterns mastered locally in Unit 2."
+    },
+    {
+      "id": "U2-Q11",
+      "unit": 2,
+      "subtopicId": "2.2.1",
+      "difficulty": "foundational",
+      "prompt": "What does model serialization achieve in Python Machine Learning?",
+      "options": [
+        "Translating Python classifiers automatically into Java bytecode",
+        "Rendering Iris decision boundaries into portable PNG graphics",
+        "Converting a fitted in-memory object into a storable byte stream",
+        "Sorting multi-class target columns alphabetically on disk"
+      ],
+      "correctIndex": 2,
+      "explanation": "Serialization persists the fitted Python object's parameters and structure to bytes so it survives process exit."
+    },
+    {
+      "id": "U2-Q12",
+      "unit": 2,
+      "subtopicId": "2.2.1",
+      "difficulty": "applied",
+      "prompt": "Which learned state attributes of a fitted StandardScaler + LogisticRegression Pipeline are preserved during serialization?",
+      "options": [
+        "Only raw file paths and training script execution timestamps",
+        "Jupyter keyboard shortcuts and cell theme configuration",
+        "Only untrained hyperparameter defaults prior to model fitting",
+        "Fitted scaler mean_/scale_ and classifier coef_/intercept_/classes_"
+      ],
+      "correctIndex": 3,
+      "explanation": "Serialization captures both hyperparameters and fitted trailing-underscore state attributes."
+    },
+    {
+      "id": "U2-Q13",
+      "unit": 2,
+      "subtopicId": "2.2.2",
+      "difficulty": "foundational",
+      "prompt": "Which file modes must be passed to open() when saving and loading a model with Python's pickle module?",
+      "options": [
+        "'wb' and 'rb'",
+        "'w' and 'r'",
+        "'a' and 'r+'",
+        "'wt' and 'rt'"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pickle reads and writes raw binary bytes, requiring binary write ('wb') and binary read ('rb') modes."
+    },
+    {
+      "id": "U2-Q14",
+      "unit": 2,
+      "subtopicId": "2.2.2",
+      "difficulty": "applied",
+      "prompt": "What exception occurs if you open a file with mode 'w' (text mode) and pass it to pickle.dump(model, fh)?",
+      "options": [
+        "KeyError while looking up 'wb' mode",
+        "TypeError: write() argument must be str, not bytes",
+        "ZeroDivisionError from empty file size",
+        "ImportError loading standard pickle module"
+      ],
+      "correctIndex": 1,
+      "explanation": "Text mode expects strings (`str`), whereas `pickle.dump()` writes `bytes`, raising `TypeError`."
+    },
+    {
+      "id": "U2-Q15",
+      "unit": 2,
+      "subtopicId": "2.2.2",
+      "difficulty": "analytical",
+      "prompt": "What is the effect of passing protocol=pickle.HIGHEST_PROTOCOL to pickle.dump()?",
+      "options": [
+        "It encrypts serialized models using 256-bit AES keys",
+        "It exports readable plain-text tables viewable inside CSV editors",
+        "It chooses the newest efficient binary protocol in this Python",
+        "It prevents arbitrary code execution when loading untrusted files"
+      ],
+      "correctIndex": 2,
+      "explanation": "HIGHEST_PROTOCOL uses the latest supported Pickle protocol (e.g., Protocol 5 in modern Python 3) for efficient binary encoding."
+    },
+    {
+      "id": "U2-Q16",
+      "unit": 2,
+      "subtopicId": "2.2.3",
+      "difficulty": "foundational",
+      "prompt": "Why is Joblib commonly used alongside Scikit-learn for model persistence?",
+      "options": [
+        "It eliminates deserialization code-execution risks on untrusted data",
+        "It compiles models directly into browser WebAssembly modules",
+        "It repairs corrupted feature schemas automatically during loading",
+        "It takes file paths, compresses natively, and handles NumPy well"
+      ],
+      "correctIndex": 3,
+      "explanation": "Joblib simplifies saving Scikit-learn models with direct file-path arguments, NumPy buffer handling, and compression."
+    },
+    {
+      "id": "U2-Q17",
+      "unit": 2,
+      "subtopicId": "2.2.3",
+      "difficulty": "applied",
+      "prompt": "What tradeoff happens when you pass compress=3 (or higher) to joblib.dump(model, path, compress=3)?",
+      "options": [
+        "Smaller disk artifacts in exchange for extra save/load CPU time",
+        "Larger binary artifacts alongside reduced CPU compression time",
+        "Reduced class cardinality by dropping low-frequency labels",
+        "Plaintext HTML encoding instead of binary file bytes"
+      ],
+      "correctIndex": 0,
+      "explanation": "Compression shrinks disk storage at the cost of compression/decompression CPU time."
+    },
+    {
+      "id": "U2-Q18",
+      "unit": 2,
+      "subtopicId": "2.2.3",
+      "difficulty": "analytical",
+      "prompt": "Which statement comparing Pickle and Joblib artifact size and speed is technically accurate?",
+      "options": [
+        "Joblib is always smaller and faster than Pickle for every object",
+        "Size and speed depend on object structure, compression, and runtime",
+        "Pickle always produces smaller files than compressed Joblib",
+        "Neither library supports serializing Scikit-learn Pipelines"
+      ],
+      "correctIndex": 1,
+      "explanation": "For tiny objects without compression, Pickle can even be smaller than Joblib; actual performance depends on payload and settings."
+    },
+    {
+      "id": "U2-Q19",
+      "unit": 2,
+      "subtopicId": "2.2.2",
+      "difficulty": "analytical",
+      "prompt": "What is the critical security rule regarding pickle.load() and joblib.load()?",
+      "options": [
+        "Adding compress=3 neutralizes malicious bytecodes cleanly",
+        "Joblib safely sandboxes untrusted code while Pickle does not",
+        "Load only trusted files—untrusted artifacts can execute code",
+        "Opening files with binary mode 'rb' prevents code execution"
+      ],
+      "correctIndex": 2,
+      "explanation": "Both Pickle and Joblib can execute arbitrary Python code during deserialization of malicious files; never load untrusted artifacts."
+    },
+    {
+      "id": "U2-Q20",
+      "unit": 2,
+      "subtopicId": "2.2.3",
+      "difficulty": "applied",
+      "prompt": "What risk arises if you save a Scikit-learn model under version 1.10.0 and load it years later under a significantly changed Scikit-learn release?",
+      "options": [
+        "Binary model formats stay guaranteed unchanged across all decades",
+        "Scikit-learn re-trains the classifier automatically from Iris data",
+        "Joblib converts outdated artifacts cleanly into JSON schemas",
+        "InconsistentVersionWarning or AttributeError on changed classes"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pickle/Joblib artifacts depend on matching class paths and internal attributes; always pin library versions in metadata."
+    },
+    {
+      "id": "U2-Q21",
+      "unit": 2,
+      "subtopicId": "2.3.1",
+      "difficulty": "foundational",
+      "prompt": "Why should you wrap StandardScaler and LogisticRegression inside a single Scikit-learn Pipeline before saving?",
+      "options": [
+        "Fitted scaling weights travel with the estimator cleanly",
+        "Pipeline removes any need for stratified train/test splitting",
+        "Bundled Pipelines execute natively without Python installed",
+        "LogisticRegression raises SyntaxError unless wrapped in Pipeline"
+      ],
+      "correctIndex": 0,
+      "explanation": "A Pipeline bundles preprocessing and estimator together, ensuring inference applies exact training scaling."
+    },
+    {
+      "id": "U2-Q22",
+      "unit": 2,
+      "subtopicId": "2.3.1",
+      "difficulty": "applied",
+      "prompt": "When splitting the Iris dataset before fitting StandardScaler + LogisticRegression, why do we pass stratify=y and random_state=42?",
+      "options": [
+        "To sort input features alphabetically",
+        "To keep class ratios balanced & splits reproducible",
+        "To drop extreme numeric outlier rows automatically",
+        "To enable built-in gzip artifact compression"
+      ],
+      "correctIndex": 1,
+      "explanation": "Stratification keeps balanced class counts in train/test, while a fixed seed makes splits deterministic."
+    },
+    {
+      "id": "U2-Q23",
+      "unit": 2,
+      "subtopicId": "2.3.2",
+      "difficulty": "foundational",
+      "prompt": "How should you verify after saving and restoring a model that serialization preserved behavior accurately?",
+      "options": [
+        "Invoke fit() again immediately after calling joblib.load()",
+        "Inspect only that the file extension cleanly matches .pkl",
+        "Verify predictions and probabilities match original model outputs",
+        "Check whether binary header bytes start with UTF-8 BOM text"
+      ],
+      "correctIndex": 2,
+      "explanation": "Round-trip parity checks confirm identical predicted classes and negligible/zero probability drift."
+    },
+    {
+      "id": "U2-Q24",
+      "unit": 2,
+      "subtopicId": "2.3.2",
+      "difficulty": "applied",
+      "prompt": "In a standalone inference script (predict_cli.py) running in a separate Python process, does the script need the original training CSV?",
+      "options": [
+        "Only when scoring borderline Virginica/Versicolor samples",
+        "Yes—it must reload and re-fit on the training dataset every run",
+        "Yes—unless the model was compressed using compress=0",
+        "No—the restored Pipeline already carries all fitted parameters"
+      ],
+      "correctIndex": 3,
+      "explanation": "Once serialized, the fitted artifact is self-contained with respect to learned parameters and does not need the training data."
+    },
+    {
+      "id": "U2-Q25",
+      "unit": 2,
+      "subtopicId": "2.3.3",
+      "difficulty": "foundational",
+      "prompt": "What happens if a new CSV passed to a deployed model has its four Iris feature columns in reversed order and is converted to a raw NumPy array without re-indexing?",
+      "options": [
+        "Weights multiply swapped columns, yielding silent wrong outputs",
+        "NumPy inspects string units and fixes reversed columns silently",
+        "Python raises SyntaxError when column positions differ",
+        "StandardScaler ignores column positioning inside arrays"
+      ],
+      "correctIndex": 0,
+      "explanation": "Models bind weights to positional feature indices; always re-index DataFrames using the exact ordered FEATURE_COLUMNS list."
+    },
+    {
+      "id": "U2-Q26",
+      "unit": 2,
+      "subtopicId": "2.3.3",
+      "difficulty": "applied",
+      "prompt": "Which input condition should an inference validation function reject before calling model.predict()?",
+      "options": [
+        "Numeric measurements supplied inside a Pandas DataFrame",
+        "Missing columns, non-numeric text, NaN/Inf, or negative lengths",
+        "Batch CSV inputs containing more than ten valid records",
+        "Consistent feature values measured in floating-point centimeters"
+      ],
+      "correctIndex": 1,
+      "explanation": "Explicit schema and domain validation prevents cryptic runtime crashes and silent garbage predictions."
+    },
+    {
+      "id": "U2-Q27",
+      "unit": 2,
+      "subtopicId": "2.3.3",
+      "difficulty": "applied",
+      "prompt": "A student loads new_samples.csv containing columns ['sample_id', 'sepal_length_cm', 'sepal_width_cm', 'petal_length_cm', 'petal_width_cm'] and passes the whole DataFrame to pipeline.predict(). What happens?",
+      "options": [
+        "Test accuracy rises cleanly by including sample_id features",
+        "Scikit-learn drops extra non-numeric ID columns silently",
+        "ValueError: estimator expects 4 features but received 5 columns",
+        "StandardScaler maps string IDs onto numeric Iris species"
+      ],
+      "correctIndex": 2,
+      "explanation": "Extra ID or metadata columns must be excluded by selecting df[FEATURE_COLUMNS] before calling predict()."
+    },
+    {
+      "id": "U2-Q28",
+      "unit": 2,
+      "subtopicId": "2.3.1",
+      "difficulty": "analytical",
+      "prompt": "Why should generated .pkl and .joblib model binaries generally be ignored in Git (.gitignore) unless specifically approved?",
+      "options": [
+        "Binary streams cannot open inside standard Python scripts",
+        "Git rejects commits containing binary files over 10 KB",
+        "Git deletes .joblib files automatically during local commits",
+        "Binaries bloat Git, tie to versions, and regenerate from code"
+      ],
+      "correctIndex": 3,
+      "explanation": "Source scripts + deterministic seeds reproduce models cleanly without polluting Git with large version-coupled binaries."
+    },
+    {
+      "id": "U2-Q29",
+      "unit": 2,
+      "subtopicId": "2.3.2",
+      "difficulty": "analytical",
+      "prompt": "Why should a web or CLI application never allow untrusted users to upload arbitrary .pkl/.joblib model files to be loaded on a server?",
+      "options": [
+        "Deserializing untrusted Pickle/Joblib permits arbitrary code execution",
+        "Web browsers cannot transmit multipart binary file uploads",
+        "Scikit-learn blocks inference calls inside Flask API workers",
+        "HTTP requests strip binary headers during localhost transfer"
+      ],
+      "correctIndex": 0,
+      "explanation": "Accepting untrusted Pickle/Joblib uploads creates a remote code execution vulnerability."
+    },
+    {
+      "id": "U2-Q30",
+      "unit": 2,
+      "subtopicId": "2.3.3",
+      "difficulty": "applied",
+      "prompt": "Which fitted attribute on a Scikit-learn Pipeline or estimator stores the exact column names seen when fitted on a Pandas DataFrame?",
+      "options": [
+        "raw_csv_path_",
+        "feature_names_in_",
+        "columns_dict_",
+        "predict_columns_"
+      ],
+      "correctIndex": 1,
+      "explanation": "Scikit-learn records DataFrame input feature names in `estimator.feature_names_in_`."
+    },
+    {
+      "id": "U2-Q31",
+      "unit": 2,
+      "subtopicId": "2.4.1",
+      "difficulty": "foundational",
+      "prompt": "What is the correct Python syntax to serialize `model` into `iris.pkl` using Pickle?",
+      "options": [
+        "with open('iris.pkl', 'w') as f: pickle.dump(model, f)",
+        "pickle.dump('iris.pkl', model, mode='wb')",
+        "with open('iris.pkl', 'wb') as f: pickle.dump(model, f)",
+        "model.pickle_dump('iris.pkl', protocol=5)"
+      ],
+      "correctIndex": 2,
+      "explanation": "pickle.dump(obj, file) takes the object first, then an open binary ('wb') file handle."
+    },
+    {
+      "id": "U2-Q32",
+      "unit": 2,
+      "subtopicId": "2.4.1",
+      "difficulty": "foundational",
+      "prompt": "Which exception does pickle.load(f) raise if the target .pkl file is completely empty (0 bytes)?",
+      "options": [
+        "IndentationError",
+        "ZeroDivisionError",
+        "KeyError",
+        "EOFError"
+      ],
+      "correctIndex": 3,
+      "explanation": "Reading an empty or truncated Pickle file hits unexpected end-of-file and raises EOFError."
+    },
+    {
+      "id": "U2-Q33",
+      "unit": 2,
+      "subtopicId": "2.4.2",
+      "difficulty": "foundational",
+      "prompt": "How do you load a trusted model saved at `'artifacts/iris.joblib'` using Joblib?",
+      "options": [
+        "model = joblib.load('artifacts/iris.joblib')",
+        "model = joblib.read_csv('artifacts/iris.joblib')",
+        "model = joblib.dump('artifacts/iris.joblib')",
+        "model = pickle.joblib('artifacts/iris.joblib')"
+      ],
+      "correctIndex": 0,
+      "explanation": "joblib.load(filename) accepts a file path directly and returns the restored Python object."
+    },
+    {
+      "id": "U2-Q34",
+      "unit": 2,
+      "subtopicId": "2.4.2",
+      "difficulty": "applied",
+      "prompt": "If a model was saved with `joblib.dump(model, 'm.joblib', compress=3)`, what extra argument is required when calling `joblib.load('m.joblib')`?",
+      "options": [
+        "Pass decompress=3 explicitly inside every joblib.load() call",
+        "None—joblib.load() detects and decompresses automatically",
+        "Unzip the .joblib file manually with gzip before loading",
+        "Use pickle.load() when decompressing compress=3 artifacts"
+      ],
+      "correctIndex": 1,
+      "explanation": "joblib.load() automatically identifies the compression header and decompresses transparently."
+    },
+    {
+      "id": "U2-Q35",
+      "unit": 2,
+      "subtopicId": "2.4.3",
+      "difficulty": "foundational",
+      "prompt": "What does `model.predict(X)` return for a 3-class Iris classifier given `X` with 5 samples?",
+      "options": [
+        "A single scalar float giving accuracy on the 5 rows",
+        "A 2D array of shape (5, 3) with class probabilities",
+        "A 1D array of shape (5,) with predicted labels",
+        "A Python dictionary mapping indices to feature lists"
+      ],
+      "correctIndex": 2,
+      "explanation": "predict() returns one discrete predicted label per sample: shape (n_samples,)."
+    },
+    {
+      "id": "U2-Q36",
+      "unit": 2,
+      "subtopicId": "2.4.3",
+      "difficulty": "applied",
+      "prompt": "What shape does `model.predict_proba(X)` return for 5 Iris samples and 3 target classes, and what do the columns represent?",
+      "options": [
+        "Shape (1, 1), containing test accuracy",
+        "Shape (3, 5), ordered by dataset file size",
+        "Shape (5,), containing integer row IDs",
+        "Shape (5, 3), where column j corresponds to class `model.classes_[j]`"
+      ],
+      "correctIndex": 3,
+      "explanation": "predict_proba(X) returns (n_samples, n_classes) probabilities aligned strictly with model.classes_."
+    },
+    {
+      "id": "U2-Q37",
+      "unit": 2,
+      "subtopicId": "2.4.3",
+      "difficulty": "analytical",
+      "prompt": "For a sample row `probs[i]` returned by `predict_proba(X)`, which property holds?",
+      "options": [
+        "Finite, nonnegative (>= 0), and sum approximately to 1.0",
+        "Signed floats allowed between -1.0 and 100.0 per class",
+        "Guaranteed proof that the top predicted label is 100% right",
+        "Fixed uniform values equal to 0.5 across all three classes"
+      ],
+      "correctIndex": 0,
+      "explanation": "Class probabilities are nonnegative values summing to 1.0, representing model estimates rather than guaranteed truth."
+    },
+    {
+      "id": "U2-Q38",
+      "unit": 2,
+      "subtopicId": "2.4.3",
+      "difficulty": "analytical",
+      "prompt": "Which statement about `predict_proba()` availability across Scikit-learn classifiers is true?",
+      "options": [
+        "Every Scikit-learn classifier exposes predict_proba() directly",
+        "Some classifiers (like LinearSVC) omit it unless calibrated",
+        "Only DecisionTreeClassifier implements predict_proba() in sklearn",
+        "predict_proba() may only be invoked prior to model fitting"
+      ],
+      "correctIndex": 1,
+      "explanation": "Estimators like LinearSVC or SVC(probability=False) do not provide predict_proba() by default."
+    },
+    {
+      "id": "U2-Q39",
+      "unit": 2,
+      "subtopicId": "2.4.3",
+      "difficulty": "applied",
+      "prompt": "A boundary flower receives `predict_proba()` = `[0.0018, 0.3671, 0.6311]` with `classes_ = ['setosa', 'versicolor', 'virginica']`. What does `predict()` output and how should you interpret the result?",
+      "options": [
+        "Output proves with 100% certainty the sample is not versicolor",
+        "Output is 'versicolor' because it sits at the middle index",
+        "Output is 'virginica', while 36.7% versicolor shows uncertainty",
+        "Output is rejected because max class confidence stays below 0.9"
+      ],
+      "correctIndex": 2,
+      "explanation": "predict() chooses the highest-probability class ('virginica'), while predict_proba() exposes boundary ambiguity."
+    },
+    {
+      "id": "U2-Q40",
+      "unit": 2,
+      "subtopicId": "2.4.3",
+      "difficulty": "applied",
+      "prompt": "Why does `model.predict([5.1, 3.5, 1.4, 0.2])` fail in Scikit-learn?",
+      "options": [
+        "predict() requires files opened in binary read mode 'rb'",
+        "Iris measurements must be integer values before scoring",
+        "LogisticRegression only accepts single-column Series inputs",
+        "predict() expects a 2D array (n, features), not a 1D list"
+      ],
+      "correctIndex": 3,
+      "explanation": "Scikit-learn predictors require 2D inputs of shape (n_samples, n_features)."
+    }
+  ]
+}

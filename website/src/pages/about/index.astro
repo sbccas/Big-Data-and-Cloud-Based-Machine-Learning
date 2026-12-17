@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { loadSyllabus } from "../../lib/contentLoader";
+
+const syllabus = loadSyllabus();
+---
+
+<BaseLayout title="About & Attribution" breadcrumbs={[{ label: "About" }]}>
+  <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-4">
+    <h1 class="text-2xl font-bold text-[var(--text-primary)]">
+      About CloudML Learning Lab (Subject 603)
+    </h1>
+    <p class="text-sm text-[var(--text-secondary)]">
+      <strong>{syllabus.course.title}</strong> is an academic learning
+      repository and static web platform developed for{" "}
+      <strong>{syllabus.course.programmeShort}</strong> at{" "}
+      <strong>{syllabus.course.institution}</strong>, affiliated with{" "}
+      <strong>{syllabus.course.university}</strong>.
+    </p>
+    <div class="grid gap-4 sm:grid-cols-2 text-xs">
+      <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]/60 p-4">
+        <h2 class="font-bold text-[var(--text-primary)]">
+          Academic Governance
+        </h2>
+        <ul class="mt-2 space-y-1 text-[var(--text-secondary)]">
+          <li>• Project Owner: Asst. Prof. Hitesh P. Patel</li>
+          <li>
+            • Authoritative Syllabus:{" "}
+            <code>
+              1_Syllabus/603 Big Data and Cloud-Based Machine Learning.pdf
+            </code>
+          </li>
+          <li>
+            • Theory Code: <code>{syllabus.course.theorySubjectCode}</code>
+          </li>
+          <li>
+            • Practical Code:{" "}
+            <code>{syllabus.course.practicalSubjectCode}</code>
+          </li>
+        </ul>
+      </div>
+      <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]/60 p-4">
+        <h2 class="font-bold text-[var(--text-primary)]">
+          Technical &amp; Security Commitments
+        </h2>
+        <ul class="mt-2 space-y-1 text-[var(--text-secondary)]">
+          <li>• Zero-backend static site suitable for GitHub Pages</li>
+          <li>
+            • Browser simulations clearly labeled as simulations (no live
+            OAuth/billing)
+          </li>
+          <li>
+            • Progress stored locally in browser <code>localStorage</code> with
+            zero PII
+          </li>
+          <li>• Production releases gated by explicit faculty approval</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]/60 p-4 text-xs">
+      <h2 class="font-bold text-[var(--text-primary)]">
+        Licensing, Attribution &amp; Curriculum Boundaries
+      </h2>
+      <ul class="mt-2 space-y-1 text-[var(--text-secondary)]">
+        <li>
+          • <strong>Software Source Code:</strong> Licensed under the{" "}
+          <strong>MIT License</strong> (<code>LICENSE</code>).
+        </li>
+        <li>
+          • <strong>Original Academic Content:</strong> Licensed under{" "}
+          <strong>CC BY-NC-SA 4.0</strong> (<code>LICENSE-CONTENT.md</code>),
+          attributed to SBCCAS, Amroli SFI Colleges, Surat &amp; Asst. Prof.
+          Hitesh P. Patel.
+        </li>
+        <li>
+          • <strong>Third-Party &amp; Syllabus Boundaries:</strong> Scikit-learn
+          Iris derivatives carry <code>BSD-3-Clause</code> (
+          <code>THIRD_PARTY_NOTICES.md</code>); the official VNSGU syllabus PDF
+          remains © VNSGU and is excluded from public redistribution.
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

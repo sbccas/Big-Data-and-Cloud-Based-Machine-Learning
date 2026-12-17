@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { L12EndToEndArchitectureExplorer } from "../../components/labs/L12EndToEndArchitectureExplorer";
+import {
+  isCategoryItemVisible,
+  loadIrisFixture,
+} from "../../lib/contentLoader";
+
+const visible = isCategoryItemVisible("labs", "L12");
+const fixture = visible ? loadIrisFixture() : null;
+---
+
+<BaseLayout
+  title="L12 — End-to-End Cloud ML Architecture Explorer"
+  breadcrumbs={[
+    { label: "Interactive Labs", href: "labs/" },
+    { label: "L12 End-to-End Cloud ML Architecture Explorer" },
+  ]}
+>
+  {visible && fixture ? (
+    <L12EndToEndArchitectureExplorer client:load fixture={fixture} />
+  ) : (
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-sm text-[var(--text-muted)]">
+      Interactive Lab L12 is awaiting faculty approval for production
+      publication.
+    </div>
+  )}
+</BaseLayout>

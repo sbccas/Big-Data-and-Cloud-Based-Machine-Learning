@@ -1,0 +1,13 @@
+dataset_id,dataset_name,cloud_provider,storage_tier,file_format,size_mb,row_count,region,public_access,last_updated
+DS-001,customer_churn_history.csv,AWS S3,Standard,CSV,145.2,250000,ap-south-1,false,2026-10-12
+DS-002,retail_transactions_q1.parquet,Google Cloud Storage,Standard,Parquet,680.5,4200000,asia-south1,false,2026-11-02
+DS-003,sensor_telemetry_batch.json,Azure Blob Storage,Hot,JSON,92.4,180000,centralindia,false,2026-11-18
+DS-004,iris_benchmark_clean.csv,Google Drive,MyDrive,CSV,0.01,150,global,true,2026-09-05
+DS-005,weather_hourly_archive.csv,AWS S3,Infrequent Access,CSV,1240.0,8500000,ap-south-1,true,2026-08-29
+DS-006,credit_risk_features.parquet,Google Cloud Storage,Nearline,Parquet,410.8,1950000,asia-south1,false,2026-10-25
+DS-007,ecommerce_clickstream.json,AWS S3,Standard,JSON,530.1,3100000,us-east-1,false,2026-11-28
+DS-008,student_exam_scores_sample.csv,Google Drive,Shared Drive,CSV,0.25,2400,global,false,2026-12-01
+DS-009,air_quality_india_2025.csv,Azure Blob Storage,Cool,CSV,312.6,1120000,centralindia,true,2026-07-14
+DS-010,fraud_alerts_stream.json,Google Cloud Storage,Standard,JSON,78.9,145000,asia-south1,false,2026-12-05
+DS-011,inventory_forecast_daily.csv,Azure Blob Storage,Hot,CSV,54.3,96000,centralindia,false,2026-11-21
+DS-012,colab_quickstart_metrics.csv,Google Drive,MyDrive,CSV,0.08,850,global,true,2026-12-10

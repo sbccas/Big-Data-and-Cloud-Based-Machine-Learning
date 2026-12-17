@@ -1,0 +1,41 @@
+{
+  "modelVersion": "iris-logreg-v1.0.0",
+  "singleResponse": {
+    "predicted_class": "setosa",
+    "probabilities": {
+      "setosa": 0.9808127381969154,
+      "versicolor": 0.019186992121987812,
+      "virginica": 2.6968109686918113e-07
+    },
+    "model_version": "iris-logreg-v1.0.0"
+  },
+  "batchResponses": [
+    {
+      "index": 0,
+      "predicted_class": "setosa",
+      "probabilities": {
+        "setosa": 0.9808127381969154,
+        "versicolor": 0.019186992121987802,
+        "virginica": 2.6968109686918113e-07
+      }
+    },
+    {
+      "index": 1,
+      "predicted_class": "versicolor",
+      "probabilities": {
+        "setosa": 0.014140139527357381,
+        "versicolor": 0.7594441366930801,
+        "virginica": 0.2264157237795625
+      }
+    },
+    {
+      "index": 2,
+      "predicted_class": "virginica",
+      "probabilities": {
+        "setosa": 0.0018315692963031059,
+        "versicolor": 0.3670676279583348,
+        "virginica": 0.6311008027453622
+      }
+    }
+  ]
+}

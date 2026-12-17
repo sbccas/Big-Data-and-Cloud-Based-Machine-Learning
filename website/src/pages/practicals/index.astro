@@ -1,0 +1,209 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  loadAllPracticals,
+  loadDatasetDownloads,
+  readRepoTextFile,
+} from "../../lib/contentLoader";
+import { withBase } from "../../lib/paths";
+import path from "node:path";
+
+const practicals = loadAllPracticals();
+const datasets = loadDatasetDownloads();
+const withSource = practicals.map((p) => ({
+  ...p,
+  filename: path.basename(p.filePath),
+  sourceCode: readRepoTextFile(p.filePath),
+}));
+
+const unitGroups = [
+  {
+    unit: 4,
+    label: "Unit 4 — ML APIs with Flask & Requests (P31–P40)",
+    items: withSource.filter((p) => p.unit === 4),
+    zipName: "unit-4-practicals-package.zip",
+    zipSummary:
+      "Includes p31–p40, iris_batch_valid.csv, API JSON fixtures, requirements.txt, and README.md (Python 3.10–3.14 & Colab compatible).",
+  },
+  {
+    unit: 3,
+    label:
+      "Unit 3 — Cloud Datasets, Preprocessing & Batch Prediction (P21–P30)",
+    items: withSource.filter((p) => p.unit === 3),
+    zipName: "unit-3-practicals-package.zip",
+    zipSummary:
+      "Includes p21–p30, Unit 3 valid/error/1,000-row datasets, requirements.txt, and README.md (Python 3.10–3.14 & Colab compatible).",
+  },
+  {
+    unit: 2,
+    label: "Unit 2 — Model Deployment, Serialization & Inference (P11–P20)",
+    items: withSource.filter((p) => p.unit === 2),
+    zipName: "unit-2-practicals-package.zip",
+    zipSummary:
+      "Includes p11–p20, iris_new_samples.csv, requirements.txt, and README.md (Python 3.10–3.14 & Colab compatible).",
+  },
+  {
+    unit: 1,
+    label: "Unit 1 — Cloud Storage, Notebooks & File Access (P01–P10)",
+    items: withSource.filter((p) => p.unit === 1),
+    zipName: null,
+    zipSummary: "",
+  },
+];
+---
+
+<BaseLayout
+  title="Practical Programs & Sample Datasets"
+  breadcrumbs={[{ label: "Practical Programs" }]}
+>
+  <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+    <h1 class="text-2xl font-bold text-[var(--text-primary)]">
+      Recommended Practical Programs (Units 1–4: P01–P40) &amp; Sample Datasets
+    </h1>
+    <p class="mt-2 text-sm text-[var(--text-secondary)]">
+      Forty project-authored Python practicals reinforcing official Unit 1–4
+      syllabus commands (<code>P01</code>–<code>P40</code>). These are
+      supplementary exercises, not an official university-prescribed practical
+      list.
+    </p>
+
+    {datasets.length > 0 && (
+      <div class="mt-4 grid gap-3 md:grid-cols-3">
+        {unitGroups
+          .filter((g) => g.items.length > 0 && g.zipName)
+          .map((g) => (
+            <div class="flex flex-col justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]/60 p-3.5 text-xs">
+              <div>
+                <p class="font-bold text-[var(--text-primary)]">
+                  Standalone Unit {g.unit} Package (<code>.zip</code>)
+                </p>
+                <p class="mt-1 text-[var(--text-secondary)]">{g.zipSummary}</p>
+              </div>
+              <a
+                href={withBase(`resources/packages/${g.zipName}`)}
+                download={g.zipName}
+                class="inline-block rounded-lg bg-sky-700 px-3 py-1.5 text-center font-semibold text-white hover:bg-sky-800"
+              >
+                Download Unit {g.unit} Package (.zip)
+              </a>
+            </div>
+          ))}
+      </div>
+    )}
+  </section>
+
+  <!-- Sample Datasets Section -->
+  <section class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+    <h2 class="text-lg font-bold text-[var(--text-primary)]">
+      Deterministic Sample Datasets &amp; Model Fixtures (<code>datasets/</code>
+      )
+    </h2>
+    <p class="mt-1 text-xs text-[var(--text-secondary)]">
+      Download these deterministic sample files to run practicals locally or in
+      Google Colab.
+    </p>
+    {datasets.length === 0 ? (
+      <p class="mt-3 text-xs text-[var(--text-muted)]">
+        Datasets are pending faculty approval for production release.
+      </p>
+    ) : (
+      <div class="mt-3 grid gap-3 sm:grid-cols-2">
+        {datasets.map((ds) => (
+          <div class="flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]/60 p-3.5 text-xs">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="break-all font-mono font-bold text-[var(--text-primary)]">
+                  {ds.filename}
+                </span>
+                <span class="shrink-0 rounded bg-[var(--accent-soft)] px-2 py-0.5 font-semibold text-[var(--accent-primary)]">
+                  {ds.format} · {ds.sizeBytes} B
+                </span>
+              </div>
+              <p class="mt-1 text-[var(--text-secondary)]">{ds.description}</p>
+            </div>
+            <div class="mt-3">
+              <a
+                href={withBase(ds.downloadHref)}
+                download={ds.filename}
+                class="inline-block rounded-lg bg-sky-700 px-3 py-1.5 font-semibold text-white hover:bg-sky-800"
+              >
+                Download {ds.filename}
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+  </section>
+
+  {unitGroups.map((group) => (
+    <section class="space-y-4">
+      <h2 class="text-lg font-bold text-[var(--text-primary)]">
+        {group.label}
+      </h2>
+      {group.items.length === 0 ? (
+        <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-sm text-[var(--text-muted)]">
+          Unit {group.unit} practical programs are awaiting faculty approval for
+          production publication.
+        </div>
+      ) : (
+        <div class="space-y-4">
+          {group.items.map((p) => (
+            <article class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono font-bold text-[var(--accent-primary)]">
+                  {p.id}
+                </span>
+                <div class="flex flex-wrap items-center gap-2 text-[var(--text-muted)]">
+                  <span>Subtopics: {p.subtopics.join(", ")}</span>
+                  <span>·</span>
+                  <span>
+                    Mode:{" "}
+                    {p.executionMode === "local"
+                      ? "Local Python"
+                      : "Colab + Local Fixture"}
+                  </span>
+                </div>
+              </div>
+              <h3 class="mt-2 text-lg font-bold text-[var(--text-primary)]">
+                {p.title}
+              </h3>
+              <p class="mt-1 text-sm text-[var(--text-secondary)]">
+                {p.objective}
+              </p>
+              <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+                <span class="min-w-0 break-words">
+                  Source Path: <code class="break-all">{p.filePath}</code> ·
+                  Functions: <code>{p.functionsUsed.join(", ")}</code>
+                </span>
+                <a
+                  href={withBase(`resources/practicals/${p.filename}`)}
+                  download={p.filename}
+                  class="rounded-lg border border-[var(--accent-primary)] px-3 py-1 font-semibold text-[var(--accent-primary)] hover:bg-[var(--accent-soft)]/40"
+                >
+                  Download {p.filename}
+                </a>
+              </div>
+
+              <details class="mt-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]/50 p-3">
+                <summary class="cursor-pointer text-xs font-semibold text-[var(--accent-primary)]">
+                  View Complete Source Code &amp; Expected Output Summary
+                </summary>
+                <p class="mt-2 text-xs text-[var(--text-secondary)]">
+                  <strong>Expected Output Summary:</strong>{" "}
+                  {p.expectedOutputSummary}
+                </p>
+                <pre
+                  tabindex="0"
+                  aria-label={`${p.id} source code`}
+                  data-copyable="true"
+                  class="mt-2 overflow-x-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-code)] p-3 font-mono text-xs text-[var(--text-primary)]"
+                ><code>{p.sourceCode}</code></pre>
+              </details>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  ))}
+</BaseLayout>

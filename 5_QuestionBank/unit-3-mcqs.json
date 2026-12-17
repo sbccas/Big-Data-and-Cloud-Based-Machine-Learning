@@ -1,0 +1,609 @@
+{
+  "id": "unit-3-quiz",
+  "unit": 3,
+  "title": "Unit 3 Self-Assessment Quiz — Cloud Datasets, Preprocessing & Batch Prediction",
+  "status": "faculty_approved",
+  "facultyApproved": true,
+  "questions": [
+    {
+      "id": "U3-Q01",
+      "unit": 3,
+      "subtopicId": "3.1.1",
+      "difficulty": "foundational",
+      "prompt": "After mounting Google Drive in Google Colab via drive.mount('/content/drive'), where are files from 'My Drive' typically located?",
+      "options": [
+        "/content/drive/MyDrive/",
+        "/usr/local/drive/MyDrive",
+        "C:/GoogleDrive/MyDrive/",
+        "/var/colab/drive/"
+      ],
+      "correctIndex": 0,
+      "explanation": "Google Colab maps the authenticated user's Google Drive root under /content/drive/MyDrive/."
+    },
+    {
+      "id": "U3-Q02",
+      "unit": 3,
+      "subtopicId": "3.1.1",
+      "difficulty": "applied",
+      "prompt": "Why should students provide a local dataset fallback alongside Google Drive paths in reusable ML scripts?",
+      "options": [
+        "Because Google Drive deletes CSV headers automatically",
+        "Because local execution, CI tests, and offline machines do not have /content/drive mounted",
+        "Because pandas.read_csv() cannot open local files",
+        "Because Colab prohibits relative file paths"
+      ],
+      "correctIndex": 1,
+      "explanation": "A local fixture path allows the exact same preprocessing and inference logic to be tested reproducibly offline without Drive OAuth."
+    },
+    {
+      "id": "U3-Q03",
+      "unit": 3,
+      "subtopicId": "3.1.1",
+      "difficulty": "foundational",
+      "prompt": "What distinguishes accessing a dataset inside Google Drive from accessing an object stored in AWS S3 or GCS?",
+      "options": [
+        "Drive compiles Spark SQL locally inside browser widgets",
+        "Object storage cannot host standard comma-delimited CSV data",
+        "Drive uses mounted POSIX paths while object storage uses bucket URIs",
+        "S3 automatically trains LogisticRegression during file uploads"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mounted Drive exposes folder-style filesystem paths inside Colab, while cloud object stores organize blobs under bucket namespaces accessed via SDKs or HTTP URLs."
+    },
+    {
+      "id": "U3-Q04",
+      "unit": 3,
+      "subtopicId": "3.1.2",
+      "difficulty": "applied",
+      "prompt": "Which security risk arises if a team shares an inference dataset via an unrestricted public bucket URL?",
+      "options": [
+        "Pandas silently casts decimal floats into booleans on remote URLs",
+        "Scikit-learn predict() drops the first CSV record over HTTPS",
+        "Remote CSV downloads automatically duplicate numeric feature columns",
+        "Public URLs expose potentially sensitive records to unauthorized clients"
+      ],
+      "correctIndex": 3,
+      "explanation": "Public URLs expose data globally; private datasets require scoped credentials, IAM roles, or short-lived signed URLs."
+    },
+    {
+      "id": "U3-Q05",
+      "unit": 3,
+      "subtopicId": "3.1.2",
+      "difficulty": "applied",
+      "prompt": "Why do remote dataset fetches commonly wrap HTTP or cloud reads in timeout and retry/exception handling?",
+      "options": [
+        "Remote calls risk latency, DNS drops, or HTTP 404/403",
+        "Local drives require HTTP headers before opening files",
+        "StandardScaler rejects remote CSVs without 3 retries",
+        "HTTP streams prohibit newline characters inside CSVs"
+      ],
+      "correctIndex": 0,
+      "explanation": "Remote storage depends on network availability and permissions, so pipelines must fail loudly or retry cleanly on HTTP/timeout errors."
+    },
+    {
+      "id": "U3-Q06",
+      "unit": 3,
+      "subtopicId": "3.1.2",
+      "difficulty": "foundational",
+      "prompt": "What does dataset provenance metadata record for a cloud inference job?",
+      "options": [
+        "HTML stylesheets, custom button layouts, and browser viewport widths",
+        "Source URI, dataset version, row count, license, and known limitations",
+        "Browser LocalStorage tokens, active cookies, and UI animation speeds",
+        "Local Flask listening ports, Python PATH entries, and IDE font sizes"
+      ],
+      "correctIndex": 1,
+      "explanation": "Provenance tracks where data originated, when it was produced, and what schema/constraints apply so predictions remain auditable."
+    },
+    {
+      "id": "U3-Q07",
+      "unit": 3,
+      "subtopicId": "3.1.3",
+      "difficulty": "foundational",
+      "prompt": "Why can loading a multi-gigabyte cloud CSV directly with pd.read_csv(path) fail on a standard notebook VM?",
+      "options": [
+        "Cloud CSV exports cannot store IEEE floating-point numbers safely",
+        "pd.read_csv() enforces a hardcoded ceiling of 1,000 rows per file",
+        "Pandas expands CSV text into full RAM buffers, causing OOM crashes",
+        "Joblib automatically deletes DataFrames exceeding one megabyte in RAM"
+      ],
+      "correctIndex": 2,
+      "explanation": "In-memory DataFrames typically consume more RAM than the raw compressed or text CSV file on disk, exhausting container memory."
+    },
+    {
+      "id": "U3-Q08",
+      "unit": 3,
+      "subtopicId": "3.1.3",
+      "difficulty": "applied",
+      "prompt": "How many batches are produced when reading a 1,000-row CSV with pd.read_csv(..., chunksize=300)?",
+      "options": [
+        "3 chunks total (300, 300, and 400 rows)",
+        "ValueError raised since 1,000 mismatches 300",
+        "300 small chunks holding 4 records each",
+        "4 chunks (300, 300, 300, and final 100 rows)"
+      ],
+      "correctIndex": 3,
+      "explanation": "ceil(1000 / 300) = 4; the first three chunks hold 300 rows and the fourth holds the remaining 100 rows."
+    },
+    {
+      "id": "U3-Q09",
+      "unit": 3,
+      "subtopicId": "3.1.3",
+      "difficulty": "analytical",
+      "prompt": "Which statement accurately compares Pandas chunksize streaming with distributed Big Data processing (such as Apache Spark)?",
+      "options": [
+        "Pandas chunksize streams in one process; clusters split work",
+        "Pandas chunksize distributes tasks across 50 worker nodes",
+        "Distributed Spark frameworks cannot parse CSV datasets",
+        "Chunked Pandas requires Hadoop HDFS configuration first"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chunking lowers peak RAM on a single host, whereas true distributed processing scales horizontally across a cluster when single-host I/O or CPU becomes a bottleneck."
+    },
+    {
+      "id": "U3-Q10",
+      "unit": 3,
+      "subtopicId": "3.1.3",
+      "difficulty": "applied",
+      "prompt": "Which pd.read_csv() options help reduce memory usage and parsing work on large cloud CSV files?",
+      "options": [
+        "Setting index_col=False on read_csv() calls",
+        "Using usecols & compact numeric dtypes (float32)",
+        "Passing chunksize=None alongside verbose=True",
+        "Casting numeric feature columns to Python object dtype"
+      ],
+      "correctIndex": 1,
+      "explanation": "Reading only needed feature columns with usecols and narrower numeric dtypes saves substantial memory before scaling/prediction."
+    },
+    {
+      "id": "U3-Q11",
+      "unit": 3,
+      "subtopicId": "3.2.1",
+      "difficulty": "foundational",
+      "prompt": "Why must inference preprocessing mirror training preprocessing using identical validation rules and transformations?",
+      "options": [
+        "Because CSV parsers strip empty trailing header fields",
+        "Because Scikit-learn drops NaN columns silently on inference",
+        "Weights bind to training feature scale, order & numeric types",
+        "Because StandardScaler sorts feature names alphabetically"
+      ],
+      "correctIndex": 2,
+      "explanation": "Training-serving skew occurs if inference data undergoes different cleaning, column ordering, or scaling statistics than training data."
+    },
+    {
+      "id": "U3-Q12",
+      "unit": 3,
+      "subtopicId": "3.2.1",
+      "difficulty": "applied",
+      "prompt": "Suppose datasets/iris_batch_with_errors.csv contains a non-numeric string 'abc' in petal_length_cm and -1.2 in sepal_width_cm. What is the safest batch policy?",
+      "options": [
+        "Re-fit LogisticRegression directly on corrupted batch rows",
+        "Silently replace invalid text cells with 9999.0 placeholders",
+        "Drop failing feature columns and pass fewer than 4 columns",
+        "Validate types/bounds cleanly, log invalid rows, and score valid ones"
+      ],
+      "correctIndex": 3,
+      "explanation": "Explicit validation + quarantine/error reporting preserves traceability without passing corrupt data or dropping required features."
+    },
+    {
+      "id": "U3-Q13",
+      "unit": 3,
+      "subtopicId": "3.2.1",
+      "difficulty": "applied",
+      "prompt": "What happens if an incoming CSV contains features in reverse column order (petal_width_cm first instead of sepal_length_cm) and you pass raw .to_numpy() to a Numpy-trained estimator?",
+      "options": [
+        "Weights multiply wrong features, giving silent errors",
+        "Scikit-learn reorders columns inside plain NumPy arrays",
+        "Joblib reverses feature ordering automatically on load()",
+        "StandardScaler raises HTTP 404 during array transforms"
+      ],
+      "correctIndex": 0,
+      "explanation": "Plain NumPy arrays lack column names, so positional swaps feed petal measurements into sepal weights unless columns are explicitly selected/reordered by name first."
+    },
+    {
+      "id": "U3-Q14",
+      "unit": 3,
+      "subtopicId": "3.2.2",
+      "difficulty": "foundational",
+      "prompt": "Which formula does Scikit-learn's StandardScaler apply to transform feature value x during inference?",
+      "options": [
+        "z = (x - min) / (max - min)",
+        "z = (x - mean_) / scale_",
+        "z = x * mean_ + scale_",
+        "z = log(x + 1) / scale_"
+      ],
+      "correctIndex": 1,
+      "explanation": "StandardScaler centers each feature by its fitted training mean_ and divides by its fitted training population standard deviation scale_."
+    },
+    {
+      "id": "U3-Q15",
+      "unit": 3,
+      "subtopicId": "3.2.2",
+      "difficulty": "analytical",
+      "prompt": "How does Scikit-learn StandardScaler avoid division by zero if a training feature had zero variance (std == 0)?",
+      "options": [
+        "It raises ZeroDivisionError during fit()",
+        "It deletes the zero-variance column from X",
+        "It substitutes 1.0 as the effective divisor in scale_ when variance is 0",
+        "It replaces the column with random Gaussian noise"
+      ],
+      "correctIndex": 2,
+      "explanation": "StandardScaler keeps the feature centered (`x - mean`) and uses an effective divisor of `1.0` so non-finite NaN/Inf values cannot arise."
+    },
+    {
+      "id": "U3-Q16",
+      "unit": 3,
+      "subtopicId": "3.2.2",
+      "difficulty": "analytical",
+      "prompt": "Why is calling scaler.fit_transform(X_new) on a single incoming prediction batch or single row a severe deployment bug?",
+      "options": [
+        "Automatically rewrites CSV extensions into Parquet files",
+        "Erases all class labels from model.classes_ during loading",
+        "Causes fit_transform() to always return None on DataFrames",
+        "Replaces training mean_/scale_ with batch stats, skewing predictions"
+      ],
+      "correctIndex": 3,
+      "explanation": "Refitting on 1 row yields mean=x so transformed output becomes [0, 0, 0, 0], erasing actual measurement magnitudes."
+    },
+    {
+      "id": "U3-Q17",
+      "unit": 3,
+      "subtopicId": "3.2.2",
+      "difficulty": "foundational",
+      "prompt": "Which method pair is used on StandardScaler during training versus during inference?",
+      "options": [
+        "fit() or fit_transform() on training data ONLY; transform() on validation and inference data",
+        "transform() on training data; fit() on inference data",
+        "fit_transform() at every step of deployment",
+        "predict() on StandardScaler followed by fit() on the classifier"
+      ],
+      "correctIndex": 0,
+      "explanation": "Only the training split determines mean_ and scale_; validation, test, and deployment inputs strictly use transform()."
+    },
+    {
+      "id": "U3-Q18",
+      "unit": 3,
+      "subtopicId": "3.2.3",
+      "difficulty": "applied",
+      "prompt": "If a deployed Scikit-learn Pipeline already contains ('scaler', StandardScaler()), what happens if your client code manually calls scaler.transform(X) BEFORE passing X into pipeline.predict(...) ?",
+      "options": [
+        "Scikit-learn skips the duplicate scaling transform cleanly",
+        "Features get scaled twice, distorting model predictions",
+        "Prediction accuracy improves automatically on double scaling",
+        "Chunked batch inference automatically speeds up by 2x"
+      ],
+      "correctIndex": 1,
+      "explanation": "A Pipeline runs its internal scaler step on whatever array you pass to pipeline.predict(raw_df); pre-scaling first applies the transform twice."
+    },
+    {
+      "id": "U3-Q19",
+      "unit": 3,
+      "subtopicId": "3.2.3",
+      "difficulty": "applied",
+      "prompt": "When preparing a cloud CSV containing extra columns such as sample_id, source, and sepal_length_cm..petal_width_cm for prediction, what must happen before inference?",
+      "options": [
+        "Pass all six CSV columns directly into the four-feature model",
+        "Cast string sample_id identifiers into floats and scale them",
+        "Retain sample_id separately while slicing df[FEATURE_COLUMNS] in order",
+        "Drop every observation row containing a non-null sample_id string"
+      ],
+      "correctIndex": 2,
+      "explanation": "ID columns trace predictions back to source records, while the model matrix must contain only the exact expected feature columns in order."
+    },
+    {
+      "id": "U3-Q20",
+      "unit": 3,
+      "subtopicId": "3.2.3",
+      "difficulty": "applied",
+      "prompt": "In batch validation, what does np.isfinite(numeric_array).all() catch that .isna() alone might miss?",
+      "options": [
+        "Exact duplicate row entries",
+        "Malformed JSON syntax strings",
+        "Trailing whitespace in headers",
+        "Non-finite inf or -inf floats"
+      ],
+      "correctIndex": 3,
+      "explanation": "np.isfinite returns False for both NaN and +/-Infinity, ensuring non-finite arithmetic errors cannot enter the model."
+    },
+    {
+      "id": "U3-Q21",
+      "unit": 3,
+      "subtopicId": "3.3.1",
+      "difficulty": "foundational",
+      "prompt": "Before loading a serialized .joblib or .pkl model downloaded or stored in a cloud folder, which two checks protect system safety and runtime compatibility?",
+      "options": [
+        "Verify artifact trust provenance and inspect companion metadata",
+        "Edit weights inside Notepad and call fit() again on test rows",
+        "Rename .joblib extensions manually into .csv text format files",
+        "Set Pickle protocol=0 globally before calling built-in open()"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pickle/Joblib artifacts can execute arbitrary code on load if untrusted, and companion metadata confirms schema and version alignment."
+    },
+    {
+      "id": "U3-Q22",
+      "unit": 3,
+      "subtopicId": "3.3.1",
+      "difficulty": "applied",
+      "prompt": "Why should a long-running batch prediction script load the serialized model ONCE at startup rather than inside the chunk loop?",
+      "options": [
+        "joblib.load() fails if called more than once",
+        "Loading once avoids repeated disk I/O and deserialization overhead across every chunk",
+        "Loading inside the loop clears predictions",
+        "Scikit-learn requires one model per 100 rows"
+      ],
+      "correctIndex": 1,
+      "explanation": "Deserializing the trusted model artifact once before iterating chunks keeps per-chunk latency and I/O low."
+    },
+    {
+      "id": "U3-Q23",
+      "unit": 3,
+      "subtopicId": "3.3.2",
+      "difficulty": "applied",
+      "prompt": "When writing chunked batch predictions incrementally to a CSV file, why must subsequent chunks pass header=False and mode='a' to to_csv()?",
+      "options": [
+        "header=False automatically compresses the CSV with gzip",
+        "mode='a' sorts all predictions alphabetically",
+        "Without header=False, pandas repeats the column-header row inside the data file between chunks",
+        "pandas.to_csv() rejects more than 2 chunks without mode='a'"
+      ],
+      "correctIndex": 2,
+      "explanation": "Only the first written chunk emits the CSV header (`mode='w', header=True`); subsequent chunks append data rows cleanly (`mode='a', header=False`)."
+    },
+    {
+      "id": "U3-Q24",
+      "unit": 3,
+      "subtopicId": "3.3.2",
+      "difficulty": "analytical",
+      "prompt": "For deterministic classification using a fixed fitted model, how should chunked predictions compare with loading and predicting the same valid dataset in one full pass?",
+      "options": [
+        "Chunked inference shifts StandardScaler fitted statistics",
+        "Full-pass scoring appends twice as many probability columns",
+        "Chunked processing skips records below 0.60 confidence",
+        "Both emit numerically matching outputs in input row order"
+      ],
+      "correctIndex": 3,
+      "explanation": "Because transform() and predict() on a frozen pipeline are row-independent, batching rows into chunks must yield identical per-row results."
+    },
+    {
+      "id": "U3-Q25",
+      "unit": 3,
+      "subtopicId": "3.3.2",
+      "difficulty": "applied",
+      "prompt": "Why does writing chunked outputs to a temporary staging file and using os.replace() upon completion protect downstream consumers?",
+      "options": [
+        "Prevents half-written outputs from replacing valid CSVs on mid-run errors",
+        "Automatically syncs temporary CSV buffers to public cloud object buckets",
+        "Converts comma-delimited CSV outputs directly into Apache Parquet format",
+        "Serializes an extra backup Scikit-learn model after each finished batch"
+      ],
+      "correctIndex": 0,
+      "explanation": "Atomic replacement after all chunks succeed guarantees that consumers never observe a truncated output artifact on mid-run failure."
+    },
+    {
+      "id": "U3-Q26",
+      "unit": 3,
+      "subtopicId": "3.3.3",
+      "difficulty": "foundational",
+      "prompt": "Which columns make a stored batch-prediction CSV most useful for auditing and downstream analytics?",
+      "options": [
+        "Only raw zero-based row indices paired with timestamp strings",
+        "Record IDs, predicted_species, mapped prob_* columns, and model_version",
+        "Encoded pickle binary bytes concatenated inside an audit text column",
+        "Filtered prediction rows keeping only confidence scores above 0.99"
+      ],
+      "correctIndex": 1,
+      "explanation": "Including record IDs, predicted label, mapped probabilities, and model version makes every prediction traceable to source data and model release."
+    },
+    {
+      "id": "U3-Q27",
+      "unit": 3,
+      "subtopicId": "3.3.3",
+      "difficulty": "applied",
+      "prompt": "What should an automated batch scoring log record versus omit?",
+      "options": [
+        "Print full raw 100,000-row CSV DataFrames directly to stderr logs",
+        "Record client credentials alongside access tokens inside audit logs",
+        "Record row counts, rejects, and model_version while omitting secrets",
+        "Disable batch failure reporting whenever missing rows are detected"
+      ],
+      "correctIndex": 2,
+      "explanation": "Operational logs capture counts, timings, validation failures, and model version while protecting secrets and sensitive customer data."
+    },
+    {
+      "id": "U3-Q28",
+      "unit": 3,
+      "subtopicId": "3.3.3",
+      "difficulty": "applied",
+      "prompt": "Why should a batch pipeline avoid silently overwriting an existing output CSV unless an explicit overwrite option is requested?",
+      "options": [
+        "Overwriting existing CSV files clears StandardScaler.mean_ weights",
+        "Pandas prohibits replacing existing CSV paths on Windows machines",
+        "DataFrame.to_csv() raises FileExistsError unless delete() runs first",
+        "Silent overwrites can erase audit reports or verified batch outputs"
+      ],
+      "correctIndex": 3,
+      "explanation": "Requiring explicit permission (or versioned/timestamped filenames) prevents silent loss of earlier prediction outputs."
+    },
+    {
+      "id": "U3-Q29",
+      "unit": 3,
+      "subtopicId": "3.4.1",
+      "difficulty": "foundational",
+      "prompt": "Which return type does pd.read_csv('data.csv', chunksize=250) produce?",
+      "options": [
+        "A TextFileReader iterator yielding up to 250-row DataFrame chunks",
+        "A single Pandas DataFrame holding strictly the first 250 rows",
+        "A 3D NumPy array padded uniformly to 250 feature dimensions",
+        "A Python dictionary mapping CSV line indices to raw strings"
+      ],
+      "correctIndex": 0,
+      "explanation": "Specifying chunksize makes read_csv() return an iterable TextFileReader rather than eagerly loading the whole file."
+    },
+    {
+      "id": "U3-Q30",
+      "unit": 3,
+      "subtopicId": "3.4.1",
+      "difficulty": "applied",
+      "prompt": "What does passing index=False to df.to_csv('predictions.csv', index=False) prevent?",
+      "options": [
+        "Suppresses writing the header names cleanly above data columns",
+        "Omits Pandas' extra unnamed integer row-index column (0, 1, 2...)",
+        "Deletes rows containing missing NaN or null cell markers automatically",
+        "Strips quotation marks around string species labels in output CSVs"
+      ],
+      "correctIndex": 1,
+      "explanation": "By default to_csv() writes the DataFrame index as the first column (`Unnamed: 0` on re-read); `index=False` keeps schema clean."
+    },
+    {
+      "id": "U3-Q31",
+      "unit": 3,
+      "subtopicId": "3.4.1",
+      "difficulty": "analytical",
+      "prompt": "How does Series.apply() or DataFrame.apply(axis=1) compare with vectorized NumPy/Pandas column arithmetic on 100,000 rows?",
+      "options": [
+        "apply(axis=1) compiles Python callbacks into GPU kernels",
+        "apply() exclusively parses JSON strings and ignores DataFrames",
+        "Vectorized C-level ops run much faster than Python apply() loops",
+        "Vectorized Pandas ops cannot combine two numeric columns"
+      ],
+      "correctIndex": 2,
+      "explanation": "apply(axis=1) invokes a Python function once per row, whereas vectorized expressions like `df['sepal_length_cm'] * df['sepal_width_cm']` run in native array loops."
+    },
+    {
+      "id": "U3-Q32",
+      "unit": 3,
+      "subtopicId": "3.4.1",
+      "difficulty": "applied",
+      "prompt": "When is DataFrame.apply() / Series.apply() appropriate in an ML preprocessing or postprocessing pipeline?",
+      "options": [
+        "Mounting Google Drive inside interactive Google Colab notebook cells",
+        "Sorting CSV feature headers in alphabetical order prior to modeling",
+        "Deserializing trusted .pkl or .joblib estimator files from cloud paths",
+        "Applying custom multi-column business rules cleanly across readable batches"
+      ],
+      "correctIndex": 3,
+      "explanation": "apply() excels for expressive custom row or element mappings (like flagging low-confidence predictions), while pure math prefers vectorization."
+    },
+    {
+      "id": "U3-Q33",
+      "unit": 3,
+      "subtopicId": "3.4.2",
+      "difficulty": "foundational",
+      "prompt": "What error does calling StandardScaler().transform(X_new) raise on a brand-new unfitted instance?",
+      "options": [
+        "NotFittedError",
+        "FileNotFoundError",
+        "ZeroDivisionError",
+        "KeyError"
+      ],
+      "correctIndex": 0,
+      "explanation": "An unfitted StandardScaler lacks learned mean_ and scale_ attributes, so Scikit-learn raises NotFittedError."
+    },
+    {
+      "id": "U3-Q34",
+      "unit": 3,
+      "subtopicId": "3.4.2",
+      "difficulty": "applied",
+      "prompt": "After fitting StandardScaler on the Iris training split (120 rows), approximately what will scaled_X_new look like for an average Iris flower versus an extreme Setosa flower?",
+      "options": [
+        "Scaled values stay strictly bounded inside [0.0, 1.0]",
+        "Scaled values center near 0.0 in signed training std units",
+        "Scaled outputs cast into nonnegative whole integers",
+        "Scaled features turn directly into target indices 0, 1, 2"
+      ],
+      "correctIndex": 1,
+      "explanation": "Z-score standardization measures how many training standard deviations above (+) or below (-) the training mean each feature lies—unbounded, not [0, 1]."
+    },
+    {
+      "id": "U3-Q35",
+      "unit": 3,
+      "subtopicId": "3.4.2",
+      "difficulty": "applied",
+      "prompt": "What is the key difference between fitting StandardScaler with ddof=0 (Scikit-learn population std) and Pandas Series.std() (default ddof=1 sample std)?",
+      "options": [
+        "StandardScaler replaces arithmetic mean with feature median values",
+        "Pandas std() excludes negative values before computing variance",
+        "Pandas std() divides by N-1 while StandardScaler divides by N (ddof=0)",
+        "Both formulas yield identical numbers for small N=10 training splits"
+      ],
+      "correctIndex": 2,
+      "explanation": "Scikit-learn StandardScaler computes population standard deviation (`ddof=0`), which differs slightly from Pandas default sample `std(ddof=1)`."
+    },
+    {
+      "id": "U3-Q36",
+      "unit": 3,
+      "subtopicId": "3.4.3",
+      "difficulty": "foundational",
+      "prompt": "If batch_df has shape (1000, 4), what shape and meaning does pipeline.predict(batch_df) return?",
+      "options": [
+        "2D probability matrix of shape (1000, 3) across classes",
+        "1D four-element feature mean summary vector across columns",
+        "Single scalar accuracy float comparing true and inferred classes",
+        "1D predicted-label array of shape (1000,) matching input order"
+      ],
+      "correctIndex": 3,
+      "explanation": "predict() returns one predicted label per row, preserving the 1,000-row order."
+    },
+    {
+      "id": "U3-Q37",
+      "unit": 3,
+      "subtopicId": "3.4.3",
+      "difficulty": "applied",
+      "prompt": "Why does a classroom benchmark predicting 1,000 or 100,000 Iris rows in Pandas not automatically prove production web-scale readiness?",
+      "options": [
+        "Production systems also face concurrency, network timeouts, and schema drift",
+        "Scikit-learn caps local CSV predict() throughput at 10 rows per second",
+        "Pandas automatically disables predict() when batch sizes pass 10,000 rows",
+        "StandardScaler stops preserving precision after scoring 50,000 observations"
+      ],
+      "correctIndex": 0,
+      "explanation": "Single-host synthetic timing excludes distributed I/O, network contention, monitoring, and petabyte-scale data engineering."
+    },
+    {
+      "id": "U3-Q38",
+      "unit": 3,
+      "subtopicId": "3.1.1",
+      "difficulty": "applied",
+      "prompt": "Which Pandas encoding option prevents UnicodeDecodeError when reading cloud CSV exports containing Windows/UTF-8 BOM or international characters?",
+      "options": [
+        "Setting chunksize=1 during CSV ingestion",
+        "Passing encoding='utf-8' (or 'utf-8-sig' for BOM)",
+        "Passing index=False to pd.read_csv() options",
+        "Enabling binary mode inside StandardScaler transform"
+      ],
+      "correctIndex": 1,
+      "explanation": "Specifying UTF-8 (or `utf-8-sig` for BOM-prefixed exports) ensures cross-OS character decoding and clean header matching."
+    },
+    {
+      "id": "U3-Q39",
+      "unit": 3,
+      "subtopicId": "3.2.1",
+      "difficulty": "applied",
+      "prompt": "How can duplicate IDs or identical measurement rows impact a batch prediction dataset?",
+      "options": [
+        "Duplicate rows force joblib.load() / pickle.load() to return None",
+        "Duplicate feature vectors raise ZeroDivisionError inside predict()",
+        "Explicitly decide whether to deduplicate by ID or preserve 1:1 mapping",
+        "Pandas silently deletes duplicate input rows during read_csv() calls"
+      ],
+      "correctIndex": 2,
+      "explanation": "Duplicate handling must be an intentional policy—deduplicate upstream or retain row traceability without silent alteration."
+    },
+    {
+      "id": "U3-Q40",
+      "unit": 3,
+      "subtopicId": "3.3.2",
+      "difficulty": "applied",
+      "prompt": "What happens if your batch script filters out 2 invalid rows from a 1,000-row CSV before calling predict(), and then tries to assign the 998 predictions back onto the unfiltered 1,000-row DataFrame?",
+      "options": [
+        "StandardScaler trims 2 rows cleanly across the batch",
+        "Pandas pads missing predictions using default 'setosa'",
+        "Scikit-learn appends 2 synthetic fallback class names",
+        "Pandas raises a length mismatch error (998 vs 1,000 rows)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Assigning 998 predictions to a 1,000-row DataFrame fails alignment; assign predictions onto the filtered valid DataFrame and log rejected rows separately."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { L02CloudStorageSimulator } from "../../components/labs/L02CloudStorageSimulator";
+import { isCategoryItemVisible } from "../../lib/contentLoader";
+
+const visible = isCategoryItemVisible("labs", "L02");
+---
+
+<BaseLayout
+  title="L02 — Cloud Storage Simulator"
+  breadcrumbs={[
+    { label: "Interactive Labs", href: "labs/" },
+    { label: "L02 Cloud Storage Simulator" },
+  ]}
+>
+  {visible ? (
+    <L02CloudStorageSimulator client:load />
+  ) : (
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-sm text-[var(--text-muted)]">
+      Interactive Lab L02 is awaiting faculty approval for production
+      publication.
+    </div>
+  )}
+</BaseLayout>
